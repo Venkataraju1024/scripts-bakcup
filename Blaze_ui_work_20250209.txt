@@ -1,0 +1,87 @@
+server,id,    oldUi-port ,newui-port
+43,    59,    3006       ,3012
+43,    42,    3012        ,3006
+
+
+50    26,     3012	 ,3006
+50    35      3006       ,3012
+
+72    35      3006       ,3012		   
+72     3      3012	 ,3006	
+
+116.8 ui ids and name and pwd
+MCX_UI_NEW,23,PWD/home/prod/react-projects/new_mcx_ui/mcx-test-build
+
+aauthenticator,9,PWD/home/prod/blaze_incRelease/aauthenticator
+addStrategy,2,PWD/home/prod/blaze_incRelease/addStrategy
+get_near_ltp,19,PWD/home/prod/near_fut_token
+kafkaSocket,10,PWD/home/prod/blaze_incRelease/kafkaSocket
+ksqlPullSocket,0,PWD/home/prod/blaze_incRelease/kaqlQueryData
+open_positio_ui,8,PWD/home/prod/react-projects/open-positions-ui
+open_position_check,7,PWD/home/prod/open-position-check-server
+platformHB,20,PWD/home/prod/blaze_platform_HB/engine_health
+redisMarketDataSocket,1,PWD/home/prod/blaze_incRelease/redisSocketServer
+redis_service,22,PWD/home/prod/blaze_incRelease/redis-service
+rmq_ContractPositions,13,PWD/home/prod/rabitmq_dep/rabbitMqToKafka_ContractPositions
+rmq_StrategyParameter,14,PWD/home/prod/rabitmq_dep/rabbitMqToKafka_StrategyParameter
+rmq_StrategyPositions,15,PWD/home/prod/rabitmq_dep/rabbitMqToKafka_StrategyPositions
+rmq_StrategyRmsParams,16,PWD/home/prod/rabitmq_dep/rabbitMqToKafka_StrategyRmsParams
+rmq_StrategyStaticParams,17,PWD/home/prod/rabitmq_dep/rabbitMqToKafka_StrategyStaticParams
+rmq_StrategyTrades,18,PWD/home/prod/rabitmq_dep/rabbitMqToKafka_StrategyTrades
+rmq_UIStrategyLookup,12,PWD/home/prod/rabitmq_dep/rabbitMqToKafka_UIStrategyLookup
+rmq_strategyTrades,3,PWD/home/prod/blaze_incRelease/rabbitMqToKafka_StrategyTrades
+rmsComputer,4,PWD/home/prod/blaze_incRelease/RMSComputer
+routing,21,PWD/home/prod/blaze_incRelease/routing_middleware
+userAdminActions,5,PWD/home/prod/blaze_incRelease/userAdminActions
+userRms,6,PWD/home/prod/blaze_incRelease/userRms
+
+
+113.17 ui details 
+addStrategy_MCX_live,2,/home/prod/blaze_live/BlazeMiddleWare/addStrategy
+auth_MCX_live,3,/home/prod/blaze_live/BlazeMiddleWare/authenticator
+ksql_get_MCX_live,5,/home/prod/blaze_live/BlazeMiddleWare/ksqlService_get
+ksql_socket_MCX_live,4,/home/prod/blaze_live/BlazeMiddleWare/ksqlService
+mtmMarginService_MCX_live,8,/home/prod/blaze_live/margin_service
+open-pos-ui,9,/home/prod/react-projects/open-positions-ui
+platformHB,10,/home/prod/blaze_platform_HB/engine_health
+redisService_MCX_live,6,/home/prod/blaze_live/BlazeMiddleWare/redis-service
+rmq_ContractPositions,14,/home/prod/rabitmq_dep/rabbitMqToKafka_ContractPositions
+rmq_StrategyParameter,15,/home/prod/rabitmq_dep/rabbitMqToKafka_StrategyParameter
+rmq_StrategyPositions,16,/home/prod/rabitmq_dep/rabbitMqToKafka_StrategyPositions
+rmq_StrategyRmsParams,17,/home/prod/rabitmq_dep/rabbitMqToKafka_StrategyRmsParams
+rmq_StrategyStaticParams,18,/home/prod/rabitmq_dep/rabbitMqToKafka_StrategyStaticParams
+rmq_StrategyTrades,19,/home/prod/rabitmq_dep/rabbitMqToKafka_StrategyTrades
+rmq_UIStrategyLookup,13,/home/prod/rabitmq_dep/rabbitMqToKafka_UIStrategyLookup
+rmq_strategyTrades,24,/home/prod/blaze_incRelease/rabbitMqToKafka_StrategyTrades
+rmsComputer,25,/home/prod/blaze_incRelease/RMSComputer
+routing_MCX_live,7,/home/prod/blaze_live/BlazeMiddleWare/routing_middleware
+test_mcx_ui,11,/home/prod/react-projects/dev-build-ag-grid
+userAdminActions,26,/home/prod/blaze_incRelease/userAdminActions
+userRms,27,/home/prod/blaze_incRelease/userRms
+
+
+aauthenticator,/home/prod/blaze_incRelease/aauthenticator
+addStrategy,/home/prod/blaze_incRelease/addStrategy
+get_near_ltp,/home/prod/near_fut_token
+kafkaSocket,/home/prod/blaze_incRelease/kafkaSocket
+ksqlPullSocket,/home/prod/blaze_incRelease/kaqlQueryData
+open_positio_ui,/home/prod/react-projects/open-positions-ui
+open_position_check,/home/prod/open-position-check-server
+platformHB,/home/prod/blaze_platform_HB/engine_health
+redisMarketDataSocket,/home/prod/blaze_incRelease/redisSocketServer
+redis_service,/home/prod/blaze_incRelease/redis-service
+rmq_ContractPositions,/home/prod/rabitmq_dep/rabbitMqToKafka_ContractPositions
+rmq_StrategyParameter,/home/prod/rabitmq_dep/rabbitMqToKafka_StrategyParameter
+rmq_StrategyPositions,/home/prod/rabitmq_dep/rabbitMqToKafka_StrategyPositions
+rmq_StrategyRmsParams,/home/prod/rabitmq_dep/rabbitMqToKafka_StrategyRmsParams
+rmq_StrategyStaticParams,/home/prod/rabitmq_dep/rabbitMqToKafka_StrategyStaticParams
+rmq_StrategyTrades,/home/prod/rabitmq_dep/rabbitMqToKafka_StrategyTrades
+rmq_UIStrategyLookup,/home/prod/rabitmq_dep/rabbitMqToKafka_UIStrategyLookup
+rmq_strategyTrades,/home/prod/blaze_incRelease/rabbitMqToKafka_StrategyTrades
+rmsComputer,/home/prod/blaze_incRelease/RMSComputer
+routing,/home/prod/blaze_incRelease/routing_middleware
+userAdminActions,/home/prod/blaze_incRelease/userAdminActions
+userRms,/home/prod/blaze_incRelease/userRms
+
+
+

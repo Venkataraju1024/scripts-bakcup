@@ -1,0 +1,66 @@
+mirror testing_mirror
+  output A16
+  port A6
+
+
+ 
+module X
+  function mux
+
+
+configure module X function mux
+ configure module X function mux
+
+admin@C6-Exablaze> configure mirror testing_mirror output A16
+ admin@C6-Exablaze> configure mirror testing_mirror port A6 
+configure mirror testing_mirror output A16
+configure mirror testing_mirror port A6
+
+
+configure mirror testing_mirror timestamp append
+
+ 
+admin@C6-Exablaze> configure mirror testing_mirror timestamp append
+
+admin@C6-Exablaze> configure copy running-config startup-config
+
+
+
+
+
+monitor session 1 
+  source interface Ethernet1/17 both
+  destination interface Ethernet1/16
+  no shut
+interface Ethernet1/17
+switchport monitor  
+ 
+  
+switchport monitor
+|||||||||||||||||||||||||||||||||||||||||||||||||||||||||
+nohup tcpdump -i eth0 -nnn -B1024000 -w fpga-cap.pcap &
+
+2 is cisco 14
+port 5 destina
+
+lsusb 
+sudo apt-get install ifuse 
+ifuse
+mkdir ~/iphone
+ifuse ~/iphone
+
+mirror my_mirror
+  output B13
+  port A3
+module X
+  function mux
+
+example exblaze switch 
+mirror m1
+  output A16
+  port A1
+  port A15
+  port A4
+  timestamp append
+
+

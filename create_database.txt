@@ -1,0 +1,4 @@
+create database bid_124_1;
+create database bid_124_2;
+create database bid_124_3;
+create database liner_db_124;

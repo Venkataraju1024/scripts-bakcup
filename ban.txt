@@ -1,0 +1,81 @@
+select strategy_name,valid from strategy_lookup_params where symbol1 ='CENTURYTEX'OR  symbol1 ='IDEA' OR  symbol1 ='L&TFH'  OR symbol1='SUNTV' OR symbol1 ='M&MFIN' OR symbol1 ='CANBK' OR sumbol1='ADANIENT' OR symbol1='BHEL' OR symbol1='GLENMARK' OR symbol1='NATIONALUM';
+
+
+select strategy_name,valid from strategy_lookup_params where symbol1 ='GMRINFRA' OR symbol1 ='IDEA' OR symbol1='LICHSGFIN' OR symbol1='SAIL' OR symbol1='IBULHSGFIN' OR symbol1='PNB'  OR symbol1='CANBK' OR symbol1='VEDL' OR symbol1='BHEL' OR symbol1='ASHOKLEY';
+ 
+  
+
+ select strategy_name,valid from strategy_lookup_params where symbol1 ='IBULHSGFIN' OR symbol1 ='JINDALSTEL'  OR  symbol1='BHEL' OR  symbol1='ADANIENT' OR symbol1='CANBK' OR symbol1='VEDL' OR symbol1 ='IDEA' OR symbol1='TATACHEM' OR  symbol1='L&TFH' OR symbol1='SAIL';
+
+select strategy_name,valid from strategy_lookup_params where  symbol1='COFORGE' OR symbol1='ESCORTS' OR  symbol1='NATIONALUM' OR  symbol1='IDEA' OR symbol1='VEDL';
+CANCELLED
+
+select strategy_name,valid from strategy_lookup_params where  symbol1='ADANIENT' OR  symbol1='FEDERALBNK' OR symbol1='TATAMOTORS' OR symbol1='NATIONALUM' OR symbol1='SAIL' OR symbol1='SUNTV' OR symbol1='TATASTEEL';
+
+Securities in Ban For Trade Date 24-NOV-2020:
+1,ADANIENT
+2,BANKBARODA
+3,FEDERALBNK
+4,IBULHSGFIN
+5,NATIONALUM
+6,SAIL
+
+
+
+
+Securities in Ban For Trade Date 25-NOV-2020:
+1,ADANIENT
+2,FEDERALBNK
+3,NATIONALUM
+4,SAIL
+5,TATAMOTORS
+
+
+
+s
+https://www.facebook.com/photo.php?fbid=119959332681577&set=pcb.465962087579018&type=3&theater
+
+
+ADANIPORTS
+AUROPHARMA
+BHARATFORG
+TATAPOWER
+CMI
+ASHOKLEY
+BPCL
+TATASTEEL
+SRT
+PFC
+HEROMOTOCO
+GAIL
+GRASIM
+BALKRISIND
+
+NSEFNO-CONTRACTMASTER.csv   
+20200901-NSEFNO-CONTRACTMASTER.csv
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+

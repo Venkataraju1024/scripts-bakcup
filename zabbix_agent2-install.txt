@@ -1,0 +1,72 @@
+Install and configure Zabbix for your platform
+a. Become root user
+Start new shell session with root privileges.
+
+$ sudo -s
+b. Install Zabbix repository
+Documentation
+wget https://repo.zabbix.com/zabbix/6.0/ubuntu/pool/main/z/zabbix-release/zabbix-release_latest_6.0+ubuntu18.04_all.deb
+dpkg -i zabbix-release_latest_6.0+ubuntu18.04_all.deb
+apt update
+c. Install Zabbix agent 2
+#Install zabbix-agent2 package.
+
+apt install zabbix-agent2
+d. Install Zabbix agent 2 plugins
+Documentation
+You may want to install Zabbix agent 2 plugins.
+
+# apt install zabbix-agent2-plugin-mongodb zabbix-agent2-plugin-mssql zabbix-agent2-plugin-postgresql
+e. Start Zabbix agent 2 process
+Start Zabbix agent 2 process and make it start at system boot.
+
+systemctl restart zabbix-agent2
+systemctl enable zabbix-agent2
+
+/etc/apt/sources.list.d/zabbix.list    ---https i change to http
+egrep -e "User|Group" /lib/systemd/system/zabbix-agent2.service
+User=root
+Group=root
+vim /lib/systemd/system/zabbix-agent2.service
+systemctl daemon-reload 
+systemctl restart zabbix-agent2.service 
+systemctl status zabbix-agent2.service
+systemctl enable zabbix-agent2.service
+
+
+---zabbix -agent config 
+
+cat /etc/zabbix/zabbix_agent2.conf 
+	PidFile=/var/run/zabbix/zabbix_agent2.pid
+	LogFile=/var/log/zabbix/zabbix_agent2.log
+	LogFileSize=0
+
+	# Zabbix Server IPs (passive and active)
+	Server=192.168.101.186
+	ServerActive=192.168.101.186
+
+	# Hostname used to identify this agent in Zabbix frontend
+	HostnameItem=system.hostname
+	HostMetadata=linux
+
+	# Include additional config files
+	Include=/etc/zabbix/zabbix_agent2.d/*.conf
+	Include=/etc/zabbix/zabbix_agent2.d/plugins.d/*.conf
+
+	# Agent2 plugin sockets
+	PluginSocket=/run/zabbix/agent.plugin.sock
+	ControlSocket=/run/zabbix/agent.sock
+
+	# Allow system.run (only for explicitly defined commands)
+	AllowKey=system.run[*]
+
+
+
+###################
+
+
+export http_proxy=http://132.1.16.1:3128
+export https_proxy=http://132.1.16.1:3128
+export ftp_proxy=ftp://132.1.16.1:3128
+
+

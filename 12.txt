@@ -1,0 +1,37 @@
+Exanic Card Found. Starting with exasock
+Full Version: v2.6.0-911-g24089f2-dirty, Short Version: 2.6.0, Branch: encryption_dev
+Code is compiled using these define flags: -DEXA_2.6.1;-g;-DPROFILING_LEVEL=1;-DDISABLE_RMS;-DENABLE_TICK_QUEUE;-DENABLE_PEHLIB;-DFPGA_FILTERING
+PEH Commandline arguments:
+-c 0-b 1-f-L-t /var/growth/contracts/latest/tokens.txt-o 98-G 1-z 3-T 1
+peh_main: Getting called!!!
+-c 0-b 1-f-L-t /var/growth/contracts/latest/tokens.txt-o 98-G 1-z 3-T 1
+Token file:  /var/growth/contracts/latest/tokens.txtpeh_main: ZC(3) Enabled!!!
+peh_main: TLP(1) enabled!!!
+PEH: Initializing card(0)
+piranha_iactive_open: filename(/dev/iactive00) index(0)
+piranha_peh_init: (3) registering iactive device with ZC!!!
+piranha_peh_init: registering iactive device with ZC!!!
+Got device info!!!
+gdf_zc_init: device(/dev/iactive00) fd(15) flags(43)
+gdf_zc_init: device(/dev/iactive00) flags(43)
+__zc_mmap_init: RX: mem_regs(0x7f2e38c55000) mem_region(33800000) base_os(204) head_os(210) tail_os(218)!!!
+__zc_mmap_init: TX(1): mem_regs(0x7f2e38c55000) mem_region(9e200000) base_os(404) head_os(410) tail_os(418)!!!
+piranha_feed_open: filename(/dev/feed00) index(0)
+piranha_peh_init: (3) registering tlp device with ZC!!!
+piranha_peh_init: registering tlp device with ZC!!!
+Got device info!!!
+gdf_zc_init: device(/dev/tlp00) fd(17) flags(41)
+gdf_zc_init: device(/dev/tlp00) flags(41)
+__zc_mmap_init: TX(1): mem_regs(0x7f2e38c55000) mem_region(9e204000) base_os(444) head_os(450) tail_os(458)!!!
+piranha_load_tokens: 
+piranha_load_tokens:  /var/growth/contracts/latest/tokens.txt
+filter_token_load: Filter token load!!!!!
+filter_token_populate: System command(cut -d ' ' -f 1  /var/growth/contracts/latest/tokens.txt | sort -nu > /tmp/sub_token.csv)
+csvtoarray: Filname(/tmp/sub_token.csv)
+filter_token_load: Tokens: FULL(0) SUB(992)
+piranha_load_tokens: Loaded filter tokens
+PEH configuration done
+DEFAULT CLIENT INFO STORED AT:0
+NSK: KEY AND IV DUMP
+NSK: PAYLOAD DUMP
+

@@ -1,0 +1,43 @@
+blaze_user_id,blaze_group,ioc_soft_engine,ioc_hardware_engine1,ioc_hardware_engine2,bidding_software_engine,allowed_contracts,(starting letter of ),client_code,ctcl,NNF,startegy_enbled,last_logged_in time	
+
+
+per user in details symbol and allowed strikes 
+
+engine wise contracts filter engine_id,allowed_contracts 
+
+
+pusing contracts db need alert in zabbix --
+
+
+3,cwd,/home/prod/spread-fno-v1/ag-grid-43
+35,cwd,/home/prod/spread-fno-v2
+4,cwd,/home/prod/open-position-check-server
+5,cwd,/home/prod/frontend/open-positions-ui
+6,cwd,/home/prod/blaze_merged/addStrategy
+7,cwd,/home/prod/blaze_merged/aauthenticator
+8,cwd,/home/prod/blaze_merged/test_blaze/routing
+31,cwd,/home/prod/blaze_test/near_fut_token_c_f
+9,cwd,/home/prod/blazeIncRelease/kafkaSocket
+10,cwd,/home/prod/blazeIncRelease/kaqlQueryData
+11,cwd,/home/prod/blaze_merged/ksqlGet
+12,cwd,/home/prod/blaze_merged/ksqlSocket
+13,cwd,/home/prod/blaze_platform_HB/engine_health
+14,cwd,/home/prod/blazeIncRelease/redisSocketServer
+30,cwd,/home/prod/depthUI/redisSocketServer
+15,cwd,/home/prod/blaze_merged/redisService
+16,cwd,/home/prod/blaze_merged/rmqtok_ContractPositions
+17,cwd,/home/prod/blaze_merged/rmqtok_StrategyParameter
+18,cwd,/home/prod/blaze_merged/rmqtok_StrategyPositions
+19,cwd,/home/prod/blaze_merged/rmqtok_StrategyRmsParams
+20,cwd,/home/prod/blaze_merged/rmqtok_StrategyStaticParams
+21,cwd,/home/prod/blaze_merged/rmqtok_StrategyTrades
+33,cwd,/home/prod/blaze_merged/rmqtok_UIStrategyLookup
+23,cwd,/home/prod/blaze_merged/rmqtok_orders
+24,cwd,/home/prod/blaze_merged/rmqtok_trades
+25,cwd,/home/prod/blaze_merged/RMSComputer
+26,cwd,/home/prod/blaze_merged/routing_middleware
+27,cwd,/home/prod/blaze_merged/routing
+29,cwd,/home/prod/blaze_merged/userAdminActions
+28,cwd,/home/prod/blaze_merged/userRms
+
+

@@ -1,0 +1,9 @@
+1)checking hardware ptp will supoort or not 
+2)stop ptpl4 and phc2sys service 
+3)create cfg files in /etc/ptpd2.conf
+4)check interface and update 1G interface in /etc/ptpd2.conf
+5)copy service files to servers 
+reload daemon services 
+enable service
+start service 
+check serice is running 

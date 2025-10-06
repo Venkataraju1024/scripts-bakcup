@@ -1,0 +1,73 @@
+start UI 
+pm2 start --name UI_BLAZE_F2F_TEST --namespace stage --log-date-format 'DD-MM HH:mm:ss.SSS' npm -- start
+pm2 save
+
+pm2 start getData.js --name getData --namespace test --log /home/prod/.pm2/logs/getData.log --log-date-format 'YYYYMMDD HH:mm:ss.SSS'
+
+
+changing name space of current UI
+pm2 restart 22 --name BLAZE_UI
+
+pm2 resurrect
+
+  757  pm2 resurrect 
+  758  pm2 start mcx 
+  759  pm2 startup
+
+UI start 
+pm2 start --name UI_BLAZE_F2F_TEST --namespace test --log /home/prod/.pm2/logs/NEW-UI-BLAZE-F2F-TEST.log --log-date-format 'DD-MM HH:mm:ss.SSS' npm -- start
+
+FLASK_APP=admin_ui.py  FLASK_DEBUG=1  PYTHONPATH=$PWD   pm2 start admin_ui.py --name Admin_UI_Backend --namespace live --log-date-format 'DD-MM-HH:mm:ss.SSS'
+FLASK_APP=app/routes.py FLASK_DEBUG=1 PYTHONPATH=$PWD pm2 start app/routes.py --name Contract_Master --namespace live --log-date-format 'DD-MM-HH:mm:ss.SSS'
+
+pm2 start --name Admin_UI --namespace live --log-date-format 'DD-MM HH:mm:ss.SSS' npm -- start
+
+16-05 09:22:18.722: 81a1906d-472a-40f3-bc17-43f1c596be52: blaze_344: canceling for ui_row_id: 608070, strategy_id: 32472
+
+npm config set https-proxy http://132.1.16.1:3128
+
+
+pip install --force-reinstall -v  SQLAlchemy==1.3.12 --proxy 132.1.16.1:3128
+
+grep "blaze_218: update request from ui" routing-out.log > tmp_218_u3.log
+
+To increase the limit, follow these steps:
+Check the current limit: Run the following command to see the current file watcher limit:
+
+bash
+Copy code
+cat /proc/sys/fs/inotify/max_user_watches
+Temporarily increase the limit: You can temporarily increase the limit with this command (set a value higher than the current one, e.g., 524288):
+
+bash
+Copy code
+sudo sysctl fs.inotify.max_user_watches=524288
+Make the change persistent: To make the change persistent across reboots, add the following line to the /etc/sysctl.conf file:
+
+bash
+Copy code
+sudo echo 'fs.inotify.max_user_watches=524288' >> /etc/sysctl.conf
+sudo sysctl -p
+
+ APP_MODE=web PYTHONPATH=$PWD pm2 start "gunicorn -b 0.0.0.0:16008 wsgi:app --workers 4 --timeout 120" --name Contract_Master_Gunicorn --namespace live --log-date-format 'DD-MM-HH:mm:ss.SSS'
+
+ APP_MODE=web PYTHONPATH=$PWD pm2 start "gunicorn -w 4 -b 0.0.0.0:16008 'app:create_app()'" --name Contract_Master_Gunicorn --namespace live --log-date-format 'DD-MM-HH:mm:ss.SSS'
+ APP_MODE=web PYTHONPATH=$PWD pm2 start "gunicorn -b 0.0.0.0:16008 wsgi:app --workers 4 --timeout 120" --name Contract_Master_Gunicorn --namespace live --log-date-format 'DD-MM-HH:mm:ss.SSS'
+
+export FLASK_APP=app/routes.py;export FLASK_DEBUG=1;export PYTHONPATH=pwd; flask run -h 0.0.0.0 -p 1611
+FLASK_APP=app/routes.py FLASK_DEBUG=1 PYTHONPATH=$PWD pm2 start "flask run -h 0.0.0.0 -p 1611" --name CrTradeAnalysisBE --namespace live --log-date-format 'DD-MM-HH:mm:ss.SSS'
+export FLASK_APP=app/routes.py;export FLASK_DEBUG=1;export PYTHONPATH=pwd; flask run -h 0.0.0.0 -p 1610
+
+FLASK_APP=app/routes.py FLASK_DEBUG=1 PYTHONPATH=$PWD pm2 start "flask run -h 0.0.0.0 -p 1610" --name TradeAnalysisBE --namespace live --log-date-format 'DD-MM-HH:mm:ss.SSS'
+
+FLASK_APP=app/routes.py FLASK_DEBUG=1 PYTHONPATH=$PWD pm2 start app/routes.py --name Contract_Master --namespace live --log-date-format 'DD-MM-HH:mm:ss.SSS'
+
+
+create stream  and topic on ksql
+
+RUN SCRIPT '/home/mcxui/BlazeBodScripts/lists/ksql_live.list';
+
+pm2 install pm2-server-monit
+pm2 install pm2-prometheus-exporter
+pm2 set pm2-prometheus-exporter:port 9209
+

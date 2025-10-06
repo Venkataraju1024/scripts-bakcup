@@ -1,0 +1,21 @@
+git init
+git fetch http://132.1.16.184:8080/source/OPS_Scripts.git
+mkdir feb_03
+cd feb_03/
+git clone http://132.1.16.184:8080/source/OPS_Scripts.git
+OPS_Scripts/ 
+git branch -a
+git checkout blazescripts
+cd BlazeBodScripts/
+git status
+git add -A
+git status
+git commit -m " added sync_apps_with_master.py for delete rows on strategy_contract_position_month where tokens in not in contracts master"
+git config --global user.email "venkataraju@arkastra.in"
+git config --global user.name "venkataraju"
+git commit -m " added sync_apps_with_master.py for delete rows on strategy_contract_position_month where tokens in not in contracts master"
+git status
+git push origin blazescripts
+git status 
+
+L3X@qfJ8HVjL8iU

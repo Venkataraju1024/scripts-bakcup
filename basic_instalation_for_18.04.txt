@@ -1,0 +1,417 @@
+
+# Ansible
+"ansible" user should only be member of "ansible" group only - no other groups should be attached to this user
+
+# For NSE machines, set timezone to Asia/Kolkata using below command
+# Remeber to restart cron service after this
+sudo dpkg-reconfigure tzdata
+
+or
+
+sudo echo "Asia/Kolkata" > /etc/timezone
+sudo dpkg-reconfigure --frontend noninteractive tzdata
+
+sudo service cron restart
+
+
+# BIOS:
+# Make sure HYPERTHREADING is disabled unless specifically requested
+
+
+# Do not add entries to /etc/apt/sources.list manually
+# Entry for SSSD is not needed - do not add it. 
+sudo add-apt-repository ppa:freeipa/ppa
+
+# Do not install ptpd, Remove ptpd and install linuxptp instead
+sudo apt-get install linuxptp moreutils
+
+# Edit ptp4l and phc2sys service file to ensure independent log files and avoid logs in syslog
+# Ensure "sudo apt-get install moreutils" is done 
+# Edit "ExecStart" in /lib/systemd/system/ptp4l.service (edit interface name as needed)
+ExecStart=/bin/bash -c "/usr/sbin/ptp4l -f /etc/linuxptp/ptp4l.conf -i eth3 -q -m 2>&1 | ts >> /var/log/ptp4l.console.log"
+# Edit "ExecStart" in /lib/systemd/system/phc2sys.service  (edit interface name as needed)
+ExecStart=/bin/bash -c "/usr/sbin/phc2sys -w -s eth3 -q -m 2>&1 | ts >> /var/log/phc2sys.console.log"
+# To make the change take effect run following commands
+sudo systemctl daemon-reload
+sudo systemctl enable phc2sys.service
+sudo systemctl enable ptp4l.service
+sudo systemctl restart phc2sys.service
+sudo systemctl restart ptp4l.service
+# More details in https://phabricator.acceletrade.com/w/it_operations/monitoring/ptp_monitoring/
+
+
+# This is weirdly needed to set metric for interfaces
+sudo apt-get install ifmetric
+# It is better to set metrics via /etc/rc.local - exa drivers seems to ignore values in /etc/network/interfaces
+
+
+# Additional packages
+sudo apt-get install -y python python-pip python3 python3-pip python-dev python3-dev bc --reinstall
+sudo apt-get install build-essential dkms python-dev i7z
+
+# Packages needed for platform
+# GCC/G++/LIBSTDC++
+sudo add-apt-repository -y ppa:ubuntu-toolchain-r/test
+sudo apt update
+sudo apt-get install -y g++-7 gcc-7 g++-6 gcc-6 g++-5 gcc-5 g++-4.8 gcc-4.8 gdb libstdc++-7-dev libstdc++-6-dev libstdc++-5-dev libstdc++-4.8-dev
+sudo update-alternatives --remove-all gcc
+sudo update-alternatives --remove-all g++
+sudo update-alternatives  --install /usr/bin/gcc gcc /usr/bin/gcc-4.8 40 --slave /usr/bin/g++ g++ /usr/bin/g++-4.8
+sudo update-alternatives  --install /usr/bin/gcc gcc /usr/bin/gcc-5   50 --slave /usr/bin/g++ g++ /usr/bin/g++-5
+sudo update-alternatives  --install /usr/bin/gcc gcc /usr/bin/gcc-6   60 --slave /usr/bin/g++ g++ /usr/bin/g++-6
+sudo update-alternatives  --install /usr/bin/gcc gcc /usr/bin/gcc-7   70 --slave /usr/bin/g++ g++ /usr/bin/g++-7
+# DB
+sudo apt install -y libsoci-postgresql3.2v5 --reinstall
+# PTP
+sudo apt install -y linuxptp --reinstall
+# Misc
+sudo apt install -y socat htop tree bsdmainutils bc moreutils git lm-sensors libxml2-dev libxml2 --reinstall
+# Python
+sudo apt install -y python python-dev python3 python3-dev python-pip python3-pip --reinstall
+sudo -H pip2 install --upgrade pip
+sudo -H pip3 install --upgrade pip
+sudo -H pip2 install --upgrade pytz virtualenv psycopg2-binary
+sudo -H pip3 install --upgrade pytz virtualenv psycopg2-binary awscli boto3 mako lxml pandas numpy
+
+# Install zabbix
+wget http://repo.zabbix.com/zabbix/3.2/ubuntu/pool/main/z/zabbix-release/zabbix-release_3.2-1+xenial_all.deb
+sudo dpkg -i zabbix-release_3.2-1+xenial_all.deb
+sudo apt update
+sudo apt install -y zabbix-agent
+
+
+# Install telegraf
+curl -sL https://repos.influxdata.com/influxdb.key | sudo apt-key add -
+source /etc/lsb-release
+echo "deb https://repos.influxdata.com/${DISTRIB_ID,,} ${DISTRIB_CODENAME} stable" | sudo tee /etc/apt/sources.list.d/influxdb.list
+sudo apt update
+sudo apt install -y telegraf
+
+
+# Edit /etc/skel/.bashrc
+# Comment following two lines
+HISTSIZE=1000
+HISTFILESIZE=2000
+# Append following to /etc/skel/.bashrc
+export PS1="\[\033[01;33m\][\`printf %3d \$?\`]\[\033[00m\]$PS1"
+alias rm='rm -v'
+alias cp='cp -v'
+alias mv='mv -v'
+alias mkdir='mkdir -p -v'
+alias rmdir='rmdir -p -v'
+## BashHistory options
+## No duplicates in the history
+export HISTCONTROL=ignoredups:ignorespace
+export HISTSIZE=100000
+export HISTFILESIZE=100000
+## Timestamp history
+export HISTTIMEFORMAT="%b %d %a %T "
+## Don't Overwrite. Append to bash history.
+shopt -s histappend
+
+
+# Add users 'prod', 'archival'
+# Do NOT add them to sudo/admin group
+useradd -mU -s /bin/bash prod
+useradd -mU -s /bin/bash archival
+# Remove prod/archival from sudo group
+sudo gpasswd -d prod sudo
+sudo gpasswd -d archival sudo
+sudo gpasswd -d prod admin
+sudo gpasswd -d archival admin
+# Add them to 'adm' group to allow reading syslogs
+usermod -aG adm prod
+usermod -aG adm archival
+
+# Add following line to /etc/sudoers - gives access to raw sockets
+# Make sure these are after  %sudo, %admin lines
+archival,prod ALL=(ALL:ALL) NOPASSWD: /usr/sbin/tcpdump *, /sbin/setcap cap_net_admin\,cap_net_raw=eip *
+%monitoring_access ALL=(ALL) NOPASSWD: /bin/su - monitoring
+%prod_access ALL=(ALL) NOPASSWD: /bin/su - prod, /bin/su - archival
+
+
+# On archival servers
+# Create user 'aws' with the standard password.
+# 'aws' and 'archival' should be part of a group 'data'
+mkdir -p /data/DataRepository # This will typically be on separate harddisk 
+groupadd data
+usermod -aG data archival
+usermod -aG data aws
+chown root:data /data/ -R
+chown archival:data /data/DataRepository/ -R
+chmod g+rw /data/DataRepository/ -R
+chmod g+s /data/DataRepository/ -R
+
+
+#### Make sure Kernel 4.15.0-XX-generic is installed. - you have to reboot to make it active
+apt-get install --install-recommends linux-generic-hwe-16.04 linux-generic-lts-xenial
+
+
+# In /lib/systemd/set-cpufreq
+Replace *interactive* with *performance*
+
+case $governors in
+*interactive*)
+             GOVERNOR="interactive"
+             break
+ case $governors in
+        *performance*)
+                GOVERNOR="performance"
+
+#Disable Turbo Frequency in latest servers with os ubuntu 18.04
+
+#!/bin/bash -x 
+if [[ "$1" == "disable" && -f /sys/devices/system/cpu/intel_pstate/no_turbo ]]; then
+        echo 1 > /sys/devices/system/cpu/intel_pstate/no_turbo
+    elif [[ "$1" == "enable" && -f /sys/devices/system/cpu/intel_pstate/no_turbo ]]; then
+        echo 0 > /sys/devices/system/cpu/intel_pstate/no_turbo
+    else
+        echo 'illegal parameter'
+    fi
+
+
+
+####TO LIST AVAIALBLE KERNELS - TO UPDATE IN GRUB
+grep -A10000 submenu  /boot/grub/grub.cfg |grep menuentry
+
+Example In : /etc/default/grub
+GRUB_DEFAULT="gnulinux-advanced-f4e17741-cf2f-46d8-bd2a-a98d80570a92>ignulinux-4.15.18-112-custom-advanced-f4e17741-cf2f-46d8-bd2a-a98d80570a92"
+
+# In /etc/default/grub - ensures eth0/1/2/x like names
+GRUB_CMDLINE_LINUX="net.ifnames=0 biosdevname=0"
+# In /etc/default/grub - for max performance - !! FIX CPU LIST !!
+GRUB_CMDLINE_LINUX_DEFAULT="processor.max_cstate=0 intel_idle.max_cstate=0 idle=poll nohalt isolcpus=1-8 nohz_full=1-8"
+# If hyper threading is enabled, core count gets doubled. Make sure isolcpus is changed appropriately
+# eg: If a six core machines is used with hyperthreading isolcpus=1-4
+# eg: If a six core machines is used without hyperthreading isolcpus=1-10
+# If you are facing unexpected behaviour in terms of overclocking try adding 'dis_ucode_ldr' to 'GRUB_CMDLINE_LINUX_DEFAULT'
+
+# For Custom Kernel
+# In /etc/default/grub
+
+GRUB_CMDLINE_LINUX_DEFAULT="quiet splash isolcpus=1-6 nohz_full=1-6 rcu_nocbs=1-6 intel_idle.max_cstate=0 processor.max_cstate=0 idle=poll nohalt irqaffinity=0,7,8,9 selinux=0 audit=0 tsc=reliable"
+
+# Update grub
+update-grub
+update-grub2
+
+#Exanic Drivers via Source Code
+#While compling exanic drivers from source code to get exasock-stat tools, install the following pre-requisites 
+sudo apt-get install pkg-config libnl-3-dev libnl-genl-3-dev
+
+
+# Exanic drivers
+wget -qO- http://exablaze.com/downloads/GPG-KEY-exablaze |sudo apt-key add -
+sudo apt-add-repository http://exablaze.com/downloads/apt/ubuntu/
+sudo apt-get update
+sudo apt-get install exanic exanic-dev exanic-dkms exanic-utils
+rmmod exasock
+rmmod exanic
+modprobe exanic 
+# Make sure modules are unloaded and loaded after apt install/update
+# otherwise you will get a version mismatch error when running applications.
+
+
+# Solarflare drivers - Newer driver versions 201805/201805-u1/201811 cause high CPU loads by kworker
+wget https://www.openonload.org/download/openonload-201710-u1.1.tgz
+tar -zxvf openonload-201710-u1.1.tgz
+cd openonload-201710-u1.1/scripts
+sudo onload_uninstall # Uninstall older version if needed.
+sudo ./onload_install
+
+
+# Setup Exanic groups
+groupadd exanic
+echo 'KERNEL=="exanic*", GROUP="exanic", MODE="0660"' | sudo tee /etc/udev/rules.d/exanic.rules
+echo 'KERNEL=="exasock", GROUP="exanic", MODE="0660"' | sudo tee -a /etc/udev/rules.d/exanic.rules
+usermod -aG exanic prod
+usermod -aG exanic archival
+udevadm control --reload-rules && udevadm trigger
+rmmod exasock
+rmmod exanic
+modprobe exanic exasock
+# Verify correct permissions: ls -al /dev/exa*
+# Virtual ports on Exanic interfaces
+# - Avoid virtual IPs only on Port 1 interface
+# - If you create virtual IPs on port 0 interface - they get mapped to port 0 and port 1 when using with Exasock and cause failures in app.
+# - Best solution - swap port0/port1 cables so that virtual interfaces are on port 1
+# - To avoid this constraint.
+# -- first create Port 0 interface with virtual IPs only. Disable Port 1 interface in netplan
+# -- netplan apply and reload drivers. 
+# -- Make sure only Port0 interface is up
+# -- Now add Port1 interface in netplan and do netplan apply. 
+# - To avoid this constraint (Shorter version - may not always work)
+# -- sudo netplan apply
+# -- ifconfig <Port1 interface> down
+# -- sleep 2
+# -- ifconfig <Port1 interface> up
+# -- `exasock telnet` to exchange via port which is not connecting.
+# -- Start apps while this `exasock telnet` command is running.
+
+
+# In case of SFC cards
+onload_tool reload
+
+
+# Disable ntp - do not apt-remove as LDAP needs it
+systemctl disable ntp
+rm /etc/init.d/ntpd
+# Do not delete ntpd as that enables systemd-timesyncd.service instead run following
+echo | sudo tee /usr/sbin/ntpd
+
+# Do reverse setting in irqbalance
+# Ensure following in /etc/default/irqbalance
+ENABLED="0"
+ONESHOT="yes"
+IRQBALANCE_ONESHOT=yes
+
+
+# IRQ configurations in /etc/rc.local
+# The following ensures that SMP_AFFINITY is propagated to all irqs by irqbalance
+# irqbalance must be set up in ONESHOT mode as explained above
+# Any specific interrupt steering must be done after irqbalance has run in oneshot mode
+# SFC is used mainly for archival where irq steering is not needed. Default mapping done by onload_tool reload is sufficient.
+# For EXA interrupts need to be route to non-app cores (last two cores). Currently one of them is isolated - we might decide to make it non-isolated in future.
+# For SFC
+echo 801 > /proc/irq/default_smp_affinity # !! CHANGE CPU MASK !!
+service irqbalance restart # This ensure default_smp_affinity is propagated to other interrupts
+sleep 60
+onload_tool reload
+# For EXA
+echo 801 > /proc/irq/default_smp_affinity # !! CHANGE CPU MASK !!
+service irqbalance restart # This ensure default_smp_affinity is propagated to other interrupts
+sleep 60
+modprobe exasock
+sleep 30
+for i in `grep -i 'exanic0' /proc/interrupts|cut -d: -f1`; do echo "400" > /proc/irq/$i/smp_affinity ; done # !! CHANGE CPU MASK !! Map to second last core
+for i in `grep -i 'exanic1' /proc/interrupts|cut -d: -f1`; do echo "800" > /proc/irq/$i/smp_affinity ; done # !! CHANGE CPU MASK !! Map to last core
+sleep 30
+systemctl restart ptp4l.service
+systemctl restart phc2sys.service
+sleep 30
+systemctl restart ptp4l.service
+systemctl restart phc2sys.service
+
+
+# Pip packages
+sudo -H pip2 install --upgrade pip
+sudo -H pip3 install --upgrade pip
+sudo -H pip2 install --upgrade pytz virtualenv
+sudo -H pip3 install --upgrade pytz virtualenv awscli boto3
+
+# Ensure journalctl logs are preseved across boots.
+sudo mkdir -p /var/log/journal
+sudo systemd-tmpfiles --create --prefix /var/log/journal
+sudo systemctl restart systemd-journald
+
+
+# MAC address can be read using following command
+ls /sys/class/net/ | xargs -IX sh -c 'echo X $(cat /sys/class/net/X/address)'
+# Create /etc/udev/rules.d/70-persistent-net.rules !! FIX MAC ADDRESSES LIST !!
+SUBSYSTEM=="net", ACTION=="add", DRIVERS=="?*", ATTR{address}=="2c:4d:54:46:60:49", ATTR{dev_id}=="0x0", ATTR{type}=="1", KERNEL=="eth*", NAME="eth0"
+SUBSYSTEM=="net", ACTION=="add", DRIVERS=="?*", ATTR{address}=="2c:4d:54:46:60:4a", ATTR{dev_id}=="0x0", ATTR{type}=="1", KERNEL=="eth*", NAME="eth1"
+SUBSYSTEM=="net", ACTION=="add", DRIVERS=="?*", ATTR{address}=="64:3f:5f:01:2e:d8", ATTR{dev_id}=="0x0", ATTR{type}=="1", KERNEL=="eth*", NAME="eth2"
+SUBSYSTEM=="net", ACTION=="add", DRIVERS=="?*", ATTR{address}=="64:3f:5f:01:2e:d9", ATTR{dev_id}=="0x0", ATTR{type}=="1", KERNEL=="eth*", NAME="eth3"
+SUBSYSTEM=="net", ACTION=="add", DRIVERS=="?*", ATTR{address}=="64:3f:5f:01:2d:af", ATTR{dev_id}=="0x0", ATTR{type}=="1", KERNEL=="eth*", NAME="eth4"
+SUBSYSTEM=="net", ACTION=="add", DRIVERS=="?*", ATTR{address}=="64:3f:5f:01:2d:ae", ATTR{dev_id}=="0x0", ATTR{type}=="1", KERNEL=="eth*", NAME="eth5"
+# Update the system by running and then rebooting the machine
+sudo udevadm trigger --subsystem-match=net
+
+# Edit "post-up route add" lines in "/etc/network/interfaces" to specify route order
+# Use the "metric 10" field to specify order. lower metric is higher priority.
+# eg: 205.209.0.0 is routed to eth5 since it has lower metric
+post-up route add -net 205.209.0.0 netmask 255.255.0.0 gw 172.17.17.65 dev eth5 metric 10
+post-up route add -net 205.209.0.0 netmask 255.255.0.0 gw 172.17.17.65 dev eth4 metric 20
+
+# Make sure following lines exists for each interface in "/etc/network/interfaces"
+# No idea what these mean - no idea if they really make sense for both EXA and SFC - ask Nagu
+# Follow this for SFC Card only
+post-up ethtool -C ethX rx-usecs 0 adaptive-rx off
+post-up ethtool -G ethX rx 4096 tx 2048
+# rx-usecs - Number of microseconds to delay an RX interrupt after packet arrival.
+# If 0, only rx-max-frames is used. 
+# Do not set both rx-usecs and rx-max-frames to zero as this would cause RX interrupts to never be generated.
+# adaptive-rx - It dynamically adjusts the interrupt rate based on the packet size and the average throughput.
+# ethtool -G - To set ring buffer size
+
+# Follow consistent hostname conventions
+cme105 cme105.acceletrade.com
+
+
+# Core pattern
+- Edit `/etc/default/apport` to set `enabled=0`
+- Add `kernel.core_pattern=/cores/core.%e.%p.%h.%t` to `/etc/sysctl.d/60-sysctl_custom.conf`
+- To apply the changes run - `sysctl --system` 
+- `mkdir /cores` 
+- `chmod a+w /cores`
+- Test core file generation: `sleep 10 & killall -SIGSEGV sleep`
+
+# Remove IPC
+- Edit `/etc/systemd/logind.conf` to set `RemoveIPC=no`
+
+# Disable Ubuntu kernel auto upgrade
+- Edit `/etc/apt/apt.conf.d/20auto-upgrades` to set APT::Periodic::Update-Package-Lists "0";  
+# Change /etc/default/grub settings to boot with specific kernel version only
+
+# Disable audit logs
+sudo apt install auditd -y
+sudo auditctl -e 0
+sudo apt purge auditd -y
+
+## Ansible User Passworless Access and Contract Uploads
+Create passwordless access between root@192.168.101.11 to ansible@192.168.101.xxx
+
+Login to 192.168.101.11 as root a user
+ssh-copy-id -i .ssh/id_rsa.pub ansible@192.168.101.xxx
+
+Create folder structure for contracts uploads.
+
+mkdir -p /var/acceletrade/contracts/
+
+
+## Add CRON under root user for enabling & disabling cpuidle
+
+Copy the cpuidle script to /usr/bin/
+Add the below cron entries to root user
+
+################ Frequency Manage #####################
+00 7 * * * /usr/bin/cpuidle disable
+00 17 * * * /usr/bin/cpuidle enable
+######################################################
+
+
+################ For UI & DB Servers #####################
+Edit /etc/security/limits.conf
+
+* hard nofile 10000
+* soft nofile 10000
+
+################# For UI & DB Servers Change Ring Buffers for 1G Interface ##################
+Set Ring Buffers to Max Value for Rx and Tx
+ethtool -G eno1 rx 2047 tx 512
+###############################################################################################
+
+###############################Managing Ring Buffers in UBUNTU 18 SERVERS#####################
+Edit or create this file /etc/udev/rules.d/59-net.ring.rules with 755 Permission
+
+ACTION=="add|change", SUBSYSTEM=="net", KERNEL=="eth*|en*", RUN+="/sbin/ethtool -G enp4s0f1np1 rx 4096 tx 2048"
+
+###############################################################################################
+
+###Note ##############################################
+After copying crons of existing production servers, to a freshly installed operating, run the reboot crons manually once.
+
+Example-
+@reboot rm -f /home/prod/var/sqtpl/rsync/rsyncd.pid && rsync --daemon --config /home/prod/var/sqtpl/rsync/rsyncd.conf
+#####should run this above query manually once.
+########################
+
+## Network interface ordering
+- Feed interfaces should not be a virtual interface - otherwise EXA mode cannot be used. Keep feed IP as first entry in netplan
+- Virtual ports on Exanic interfaces
+-- make sure you create virtual IPs only on Port 1 interface
+--- If you create virtual IPs on port 0 interface - they get mapped to port 0 and port 1 when using with Exasock and cause failures in app
+
+
+## Restricting access to system information
+- If needed, implement https://phabricator.acceletrade.com/P97

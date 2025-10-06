@@ -1,0 +1,420 @@
+piranha@ubuntu-90-BD18:~$ ssh admin@192.168.101.201
+admin@192.168.101.201's password: 
+admin@EXABLAZE-BD18> show interface statys
+Error: Invalid port
+admin@EXABLAZE-BD18> show interface status
+Error: Invalid port
+admin@EXABLAZE-BD18> show interface 
+Port Status                Description
+---- --------------------- -----------
+A1   up
+A2   up
+A3   up
+A4   up
+A5   up
+A6   unused down (no SFP)
+A7   up
+A8   unused up
+A9   up
+A10  unused up
+A11  unused up
+A12  unused down (no SFP)
+A13  unused down (no SFP)
+A14  unused down (no SFP)
+A15  unused down (no SFP)
+A16  unused down (no SFP)
+B1   up
+B2   up
+B3   up
+B4   up
+B5   up
+B6   unused down (no link)
+B7   up
+B8   unused down (no link)
+B9   up
+B10  unused up
+B11  unused up
+B12  unused down (no SFP)
+B13  unused down (no SFP)
+B14  unused down (no SFP)
+B15  unused down (no SFP)
+B16  unused down (no SFP)
+admin@EXABLAZE-BD18> show running-config 
+hostname EXABLAZE-BD18
+management address static 192.168.101.201 255.255.255.0
+auto-config enable
+session-timeout 600
+mux NSE_PRI
+  mode raw
+  port upstream A1
+  port A2
+  port A3
+  port A4
+  port A5
+  port A7
+  port A9
+mux NSE_SEC
+  mode raw
+  port upstream B1
+  port B2
+  port B3
+  port B4
+  port B5
+  port B7
+  port B9
+module X
+  function fastmux
+telnet enable
+http enable
+admin@EXABLAZE-BD18> configure mux NSE_PRI 
+admin@EXABLAZE-BD18(config-mux:NSE_PRI)> port A8
+Added downstream port "A8" to mux "NSE_PRI"
+admin@EXABLAZE-BD18(config-mux:NSE_PRI)> port A10
+Added downstream port "A10" to mux "NSE_PRI"
+WARNING: Failed to allocate switch resources for port A10
+WARNING: The "optimize" command may help to resolve allocation failures
+admin@EXABLAZE-BD18(config-mux:NSE_PRI)> exit
+WARNING: Failed to allocate switch resources for port A10
+WARNING: The "optimize" command may help to resolve allocation failures
+admin@EXABLAZE-BD18(config)> exit
+WARNING: Failed to allocate switch resources for port A10
+WARNING: The "optimize" command may help to resolve allocation failures
+admin@EXABLAZE-BD18> show interface 
+Port Status                Description
+---- --------------------- -----------
+A1   up
+A2   up
+A3   up
+A4   up
+A5   up
+A6   unused down (no SFP)
+A7   up
+A8   up
+A9   up
+A10  up
+A11  unused up
+A12  unused down (no SFP)
+A13  unused down (no SFP)
+A14  unused down (no SFP)
+A15  unused down (no SFP)
+A16  unused down (no SFP)
+B1   up
+B2   up
+B3   up
+B4   up
+B5   up
+B6   unused down (no link)
+B7   up
+B8   unused down (no link)
+B9   up
+B10  unused up
+B11  unused up
+B12  unused down (no SFP)
+B13  unused down (no SFP)
+B14  unused down (no SFP)
+B15  unused down (no SFP)
+B16  unused down (no SFP)
+WARNING: Failed to allocate switch resources for port A10
+WARNING: The "optimize" command may help to resolve allocation failures
+admin@EXABLAZE-BD18> configure mux NSE_PRI
+WARNING: Failed to allocate switch resources for port A10
+WARNING: The "optimize" command may help to resolve allocation failures
+admin@EXABLAZE-BD18(config-mux:NSE_PRI)> no A6
+Command not found
+
+no igmp flood-unknown       Block unknown multicast groups
+no igmp mrouter             Remove port as multicast router port
+no igmp snooping            Disable IGMP snooping
+no igmp snooping fast-leave Disable IGMPv2/v3 fast leave optimization
+no igmp snooping querier    Disable IGMP snooping querier
+no igmp snooping version    Revert to default IGMP version
+no igmp static-group        Remove static multicast group membership
+no interface                Remove port from selected mux
+no mac-address-learning     Disable MAC address learning
+no mac-address-table static Remove static MAC address entry
+no port                     Remove port from selected mux
+no unknown-unicast          Disable transmission of unknown unicast frames on port
+no vlan-enable              Disable VLAN support
+WARNING: Failed to allocate switch resources for port A10
+WARNING: The "optimize" command may help to resolve allocation failures
+admin@EXABLAZE-BD18(config-mux:NSE_PRI)> no port A6
+Error: Port is not in the mux
+WARNING: Failed to allocate switch resources for port A10
+WARNING: The "optimize" command may help to resolve allocation failures
+admin@EXABLAZE-BD18(config-mux:NSE_PRI)> exit
+WARNING: Failed to allocate switch resources for port A10
+WARNING: The "optimize" command may help to resolve allocation failures
+admin@EXABLAZE-BD18(config)> interface A6
+WARNING: Failed to allocate switch resources for port A10
+WARNING: The "optimize" command may help to resolve allocation failures
+admin@EXABLAZE-BD18(config-port:A6)> 
+WARNING: Failed to allocate switch resources for port A10
+WARNING: The "optimize" command may help to resolve allocation failures
+admin@EXABLAZE-BD18(config-port:A6)> no port
+Command not found
+
+no alias         Remove current alias from current port
+no description   Clear the description of current port
+no lldp transmit Disable transmission of LLDP frames
+no mirror-tag    Remove VLAN tag for identifying the selected port in mirror output
+no tx-tuning     Remove tunable transmitter configuration
+WARNING: Failed to allocate switch resources for port A10
+WARNING: The "optimize" command may help to resolve allocation failures
+admin@EXABLAZE-BD18(config-port:A6)> exit
+WARNING: Failed to allocate switch resources for port A10
+WARNING: The "optimize" command may help to resolve allocation failures
+admin@EXABLAZE-BD18(config)> exit
+WARNING: Failed to allocate switch resources for port A10
+WARNING: The "optimize" command may help to resolve allocation failures
+admin@EXABLAZE-BD18> show interface 
+Port Status                Description
+---- --------------------- -----------
+A1   up
+A2   up
+A3   up
+A4   up
+A5   up
+A6   unused down (no SFP)
+A7   up
+A8   up
+A9   up
+A10  up
+A11  unused up
+A12  unused down (no SFP)
+A13  unused down (no SFP)
+A14  unused down (no SFP)
+A15  unused down (no SFP)
+A16  unused down (no SFP)
+B1   up
+B2   up
+B3   up
+B4   up
+B5   up
+B6   unused down (no link)
+B7   up
+B8   unused down (no link)
+B9   up
+B10  unused up
+B11  unused up
+B12  unused down (no SFP)
+B13  unused down (no SFP)
+B14  unused down (no SFP)
+B15  unused down (no SFP)
+B16  unused down (no SFP)
+WARNING: Failed to allocate switch resources for port A10
+WARNING: The "optimize" command may help to resolve allocation failures
+admin@EXABLAZE-BD18> show running-config 
+hostname EXABLAZE-BD18
+management address static 192.168.101.201 255.255.255.0
+auto-config enable
+session-timeout 600
+mux NSE_PRI
+  mode raw
+  port upstream A1
+  port A10
+  port A2
+  port A3
+  port A4
+  port A5
+  port A7
+  port A8
+  port A9
+mux NSE_SEC
+  mode raw
+  port upstream B1
+  port B2
+  port B3
+  port B4
+  port B5
+  port B7
+  port B9
+module X
+  function fastmux
+telnet enable
+http enable
+WARNING: Failed to allocate switch resources for port A10
+WARNING: The "optimize" command may help to resolve allocation failures
+admin@EXABLAZE-BD18> configure mux NSE_SEC 
+WARNING: Failed to allocate switch resources for port A10
+WARNING: The "optimize" command may help to resolve allocation failures
+admin@EXABLAZE-BD18(config-mux:NSE_SEC)> port B10
+Added downstream port "B10" to mux "NSE_SEC"
+WARNING: Failed to allocate switch resources for port A10
+WARNING: The "optimize" command may help to resolve allocation failures
+admin@EXABLAZE-BD18(config-mux:NSE_SEC)> exit
+WARNING: Failed to allocate switch resources for port A10
+WARNING: The "optimize" command may help to resolve allocation failures
+admin@EXABLAZE-BD18(config)> exit
+WARNING: Failed to allocate switch resources for port A10
+WARNING: The "optimize" command may help to resolve allocation failures
+admin@EXABLAZE-BD18> show interface 
+Port Status                Description
+---- --------------------- -----------
+A1   up
+A2   up
+A3   up
+A4   up
+A5   up
+A6   unused down (no SFP)
+A7   up
+A8   up
+A9   up
+A10  up
+A11  unused up
+A12  unused down (no SFP)
+A13  unused down (no SFP)
+A14  unused down (no SFP)
+A15  unused down (no SFP)
+A16  unused down (no SFP)
+B1   up
+B2   up
+B3   up
+B4   up
+B5   up
+B6   unused down (no link)
+B7   up
+B8   unused down (no link)
+B9   up
+B10  up
+B11  unused up
+B12  unused down (no SFP)
+B13  unused down (no SFP)
+B14  unused down (no SFP)
+B15  unused down (no SFP)
+B16  unused down (no SFP)
+WARNING: Failed to allocate switch resources for port A10
+WARNING: The "optimize" command may help to resolve allocation failures
+admin@EXABLAZE-BD18> configure mux NSE_SEC
+WARNING: Failed to allocate switch resources for port A10
+WARNING: The "optimize" command may help to resolve allocation failures
+admin@EXABLAZE-BD18(config-mux:NSE_SEC)> port B11
+Added downstream port "B11" to mux "NSE_SEC"
+WARNING: Failed to allocate switch resources for port A10
+WARNING: The "optimize" command may help to resolve allocation failures
+admin@EXABLAZE-BD18(config-mux:NSE_SEC)> exit
+WARNING: Failed to allocate switch resources for port A10
+WARNING: The "optimize" command may help to resolve allocation failures
+admin@EXABLAZE-BD18(config)> exit
+WARNING: Failed to allocate switch resources for port A10
+WARNING: The "optimize" command may help to resolve allocation failures
+admin@EXABLAZE-BD18> show interface 
+Port Status                Description
+---- --------------------- -----------
+A1   up
+A2   up
+A3   up
+A4   up
+A5   up
+A6   unused down (no SFP)
+A7   up
+A8   up
+A9   up
+A10  up
+A11  unused up
+A12  unused down (no SFP)
+A13  unused down (no SFP)
+A14  unused down (no SFP)
+A15  unused down (no SFP)
+A16  unused down (no SFP)
+B1   up
+B2   up
+B3   up
+B4   up
+B5   up
+B6   unused down (no link)
+B7   up
+B8   unused down (no link)
+B9   up
+B10  up
+B11  up
+B12  unused down (no SFP)
+B13  unused down (no SFP)
+B14  unused down (no SFP)
+B15  unused down (no SFP)
+B16  unused down (no SFP)
+WARNING: Failed to allocate switch resources for port A10
+WARNING: The "optimize" command may help to resolve allocation failures
+admin@EXABLAZE-BD18> configure mux NSE_PRI 
+WARNING: Failed to allocate switch resources for port A10
+WARNING: The "optimize" command may help to resolve allocation failures
+admin@EXABLAZE-BD18(config-mux:NSE_PRI)> port A11
+Added downstream port "A11" to mux "NSE_PRI"
+WARNING: Failed to allocate switch resources for ports A10 and A11
+WARNING: The "optimize" command may help to resolve allocation failures
+admin@EXABLAZE-BD18(config-mux:NSE_PRI)> exit
+WARNING: Failed to allocate switch resources for ports A10 and A11
+WARNING: The "optimize" command may help to resolve allocation failures
+admin@EXABLAZE-BD18(config)> exit
+WARNING: Failed to allocate switch resources for ports A10 and A11
+WARNING: The "optimize" command may help to resolve allocation failures
+admin@EXABLAZE-BD18> show interface 
+Port Status                Description
+---- --------------------- -----------
+A1   up
+A2   up
+A3   up
+A4   up
+A5   up
+A6   unused down (no SFP)
+A7   up
+A8   up
+A9   up
+A10  up
+A11  up
+A12  unused down (no SFP)
+A13  unused down (no SFP)
+A14  unused down (no SFP)
+A15  unused down (no SFP)
+A16  unused down (no SFP)
+B1   up
+B2   up
+B3   up
+B4   up
+B5   up
+B6   unused down (no link)
+B7   up
+B8   unused down (no link)
+B9   up
+B10  up
+B11  up
+B12  unused down (no SFP)
+B13  unused down (no SFP)
+B14  unused down (no SFP)
+B15  unused down (no SFP)
+B16  unused down (no SFP)
+WARNING: Failed to allocate switch resources for ports A10 and A11
+WARNING: The "optimize" command may help to resolve allocation failures
+
+
+command to check interface status
+
+show ip interface brief
+
+login to switch from 151 server
+
+telnet 10.231.96.1
+
+admin
+admin
+
+
+
+mirror testing_mirror
+  output A16
+  port A6
+  timestamp append
+
+
+
+imprtant commands
+sh int vlan 308
+sh int status
+sh ip int brie
+
+adding arp entry 
+
+1)config terminal
+2)interface vlan822
+3)ip arp 10.230.21.130 ACCE.7E65.0C80
+
+

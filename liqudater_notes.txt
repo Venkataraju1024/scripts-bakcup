@@ -1,0 +1,10 @@
+#start the liqudater apps
+./start-app.sh
+#Dump position from db using below scripts
+
+./dump_and_liquidate.sh 45179
+
+#run start fire trading 
+./fire_start_trading.sh
+#liqudiate with position files 
+./liquidate.sh positions_20230203_144424.csv

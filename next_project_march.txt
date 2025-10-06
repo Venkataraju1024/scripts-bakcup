@@ -1,0 +1,16 @@
+Tabel-
+	Engine_id ---> DB, APP, client, contract, strategy_filter
+Group_id   
+        ENGINE    type_of_executions
+	engine1   Bidding,Bidding1,Bidding2
+	   - 	  IOC
+	   -      piranha
+	   -      Spread
+	   -
+	   -
+	engine N
+
+
+user_id --group_id maping 
+	user_id --> Group_id
+	user_id , group_id , strattegy_id, Engine_id

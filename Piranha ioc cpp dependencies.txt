@@ -1,0 +1,67 @@
+Piranha Supports on kernel 3.13.0-32-generic &  Ubuntu 14.04 Only.
+
+# 0)
+sudo apt-get install cmake
+sudo apt-get install unzip
+sudo apt-get install build-essential
+sudo apt-get install autoconf cmake g++ make pkg-config libtool automake -y
+
+# 1) Install mysqlclient
+sudo apt-get install libmysqlclient-dev
+
+# 2) Install SOCI
+wget http://liquidtelecom.dl.sourceforge.net/project/soci/soci/soci-3.2.2/soci-3.2.2.zip
+unzip soci-3.2.2.zip
+mkdir soci-3.2.2/build/
+cd soci-3.2.2/build/
+cmake -G "Unix Makefiles" -DWITH_MYSQL=ON ../../soci-3.2.2
+make
+sudo make install
+
+# 3) Install libmicrohttpd-0.9.39/
+cd -
+wget http://ftp.gnu.org/gnu/libmicrohttpd/libmicrohttpd-0.9.39.tar.gz
+tar -xvzf libmicrohttpd-0.9.39.tar.gz
+mkdir libmicrohttpd-0.9.39/build
+cd libmicrohttpd-0.9.39/build
+../configure
+make
+sudo make install
+
+# 4) Install libhttpserver-master
+cd -
+wget https://github.com/acceletrade/libhttpserver/archive/master.zip
+unzip master.zip
+mkdir libhttpserver-master/build
+cd libhttpserver-master/
+make -f Makefile.cvs
+cd build
+../configure -enable-cpp11
+make
+sudo make install
+cd ../..
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+  <pro_or_client>1</pro_or_client>
+        <account_number>AF</account_number>
+        <settlor>GLOBE0000014</settlor>
+        <pan>ABLFA6190R</pan>

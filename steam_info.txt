@@ -1,0 +1,35 @@
+Stream ID	Contents	                                                             Multicast IP	                          Port
+1	Nifty options	                                                                        239.70.70.41	                          17741
+2       NIFTY Futures, FINNIFTY Futures and Options  contracts	                                239.70.70.42                              17742
+3	Stock Futures and Options (For symbol starting A to G and numeric)	                239.70.70.43	                          17743
+4	Stock Futures and Options (For symbol starting H to M)	                                230.70.70.44	                          17744
+5	BANKNIFTY options contracts	                                                        230.70.70.45	                          17745
+6	Stock Futures and Options (For symbol starting N to Z)	                                230.70.70.46                              17746
+7       BANKNIFTY Options                                                                       230.70.70.47                              17747
+8       BANKNIFTY Futures and Options                                                           230.70.70.48                              17748
+
+
+
+CM
+
+Stream ID	Contents	                                                             Multicast IP	                          Port
+1               As per Master Stream File                                                    239.60.60.41                                 16641
+2               As per Master Stream File                                                    239.60.60.42                                 16642
+3               As per Master Stream File                                                    239.60.60.43                                 16643
+4               As per Master Stream File                                                    239.60.60.44                                 16644
+
+CDS
+
+Stream ID	Contents	                                                             Multicast IP	                          Port
+1              All currency pairs and interest rate  futures                                 239.80.80.41                                 18841
+
+
+Trade Execution Range (TER) Broadcast:
+
+Security /                       Multicast Ip           Port            Segment
+Contracts            
+
+Trade Execution                  239.55.55.21           55021            FNO
+Range (TER)                      239.55.55.71           55071            CD
+                                 239.55.55.51           55051            CO
+

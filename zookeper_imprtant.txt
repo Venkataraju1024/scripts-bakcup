@@ -1,0 +1,56 @@
+# Create a screen session named 'zookeeper'
+screen -S zookeeper bin/zookeeper-server-start.sh config/zookeeper.properties
+
+# Detach zookeeper session by pressing ctrl + a + d
+ctrl + a + d
+
+# Create a screen session named broker
+screen -S broker bin/kafka-server-start.sh config/server.properties
+
+# Detach broker session by pressing ctrl + a + d
+ctrl + a + d
+
+
+verification
+/home/ansible/samba_opt/rabbitMqToKafka/check_share
+
+
+verification
+
+./kafka-topics.sh --create --bootstrap-server 192.168.101.192:9092 --replication-factor 1 --partitions 1 --topic consolidated_hprms_exchange_test
+
+./kafka-topics.sh --bootstrap-server 192.168.101.192:9092 --delete --topic consolidated_hprms_exchange_test
+
+./kafka-run-class.sh kafka.tools.GetOffsetShell --broker-list 192.168.101.192:9092 --topic consolidated_hprms_exchange_test
+
+
+
+
+
+
+
+
+[Unit]
+Requires=cassandra.service
+After=cassandra.service
+
+[Service]
+Environment=JAVA_HOME=/usr/java/jre
+ExecStart=@bringup.instance.path@/webapps/bringup-app/bin/bringup
+TimeoutStartSec=0
+ExecStop=
+PIDFile=@bringup.instance.path@/logs/bringup.pid
+Restart=always
+
+[Install]
+WantedBy=multi-user.target
+
+
+[Service]
+ExecStartPre=/bin/sleep 30
+
+
+
+[Timer]
+OnActiveSec=5sec
+AccuracySec=1s

@@ -1,0 +1,17 @@
+topics 		   	before now    running_port_verificatin 
+StrategyParameters 	5117   5116   5116
+StrategyPositions  	5118   5117   5117
+StrategyStaticParams    5119   5118   5118
+StrategyTrades		5120   5119   5119
+UIStrategyLookup	5121   5120   5120
+StrategyRmsParams	5122   5121   5121
+ContractPositions	5116   5123   5123
+
+
+pm2 start rmq_kafka.js --name rmq_StrategyParameters --namespace live --log /home/prod/.pm2/logs/rmq_StrategyParameters.log --log-date-format 'YYYYMMDD HH:mm:ss.SSS'
+pm2 start rmq_kafka.js --name rmq_StrategyPositions --namespace live --log /home/prod/.pm2/logs/rmq_StrategyPositions.log --log-date-format 'YYYYMMDD HH:mm:ss.SSS'
+pm2 start rmq_kafka.js --name rmq_StrategyStaticParams --namespace live --log /home/prod/.pm2/logs/rmq_StrategyStaticParams.log --log-date-format 'YYYYMMDD HH:mm:ss.SSS'
+pm2 start rmq_kafka.js --name rmq_StrategyTrades --namespace live --log /home/prod/.pm2/logs/rmq_StrategyTrades.log --log-date-format 'YYYYMMDD HH:mm:ss.SSS'
+pm2 start rmq_kafka.js --name rmq_UIStrategyLookup --namespace live --log /home/prod/.pm2/logs/rmq_UIStrategyLookup.log --log-date-format 'YYYYMMDD HH:mm:ss.SSS'
+pm2 start rmq_kafka.js --name rmq_StrategyRmsParams --namespace live --log /home/prod/.pm2/logs/rmq_StrategyRmsParams.log --log-date-format 'YYYYMMDD HH:mm:ss.SSS'
+pm2 start rmq_kafka.js --name rmq_ContractPositions --namespace live --log /home/prod/.pm2/logs/rmq_ContractPositions.log --log-date-format 'YYYYMMDD HH:mm:ss.SSS'

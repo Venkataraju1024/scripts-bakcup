@@ -1,0 +1,169 @@
+systemctl --type=service --state=active list-units
+
+
+
+View systemd information 
+
+Command	Description
+
+systemctl list-dependencies	show a units dependecies
+systemctl list-sockets	list the sockets
+systemctl list-jobs	View active systemd jobs
+systemctl list-unit-files	See unit files and their states
+systemctl list-units	Show if units are loaded/active
+systemctl get-default	List default target (like run level)
+
+
+Working with services
+
+ Command	Description
+
+systemctl stop service	Stop a running service
+systemctl start service	Start a service
+systemctl restart service	Restart a running service
+systemctl reload service	Reload all config files in service
+systemctl status service	See if service is running/enabled
+systemctl enable service	Enable a service to start on boot
+systemctl disable service	Disable servicewont start at boot
+systemctl show service	Show properties of a service (or other units)
+systemctl -H host status network	Run any systemctl command remotely
+
+Changing system states 
+
+Command	Description
+
+systemctl reboot	Reboot the system (reboot.target)
+systemctl poweroff	Power off the system (poweroff.target)
+systemctl emergency	Put in emergency mode (emergency.target)
+systemctl default	Back to default target (multi-user.target)
+ 
+Viewing log messages 
+
+ Command	Description
+
+journalctl	Show all collected log messages
+journalctl -u network.service	See network service messages
+journalctl -f	Follow messages as they appear
+journalctl -k	Show only kernel messages
+
+
+
+
+
+
+
+
+Start and Stop Service
+
+Use these options to start and stop any service using systemctl.
+
+sudo systemctl start mysql.service
+sudo systemctl stop mysql.service
+
+Start: To start stopped service
+Restart: To stop running service
+
+Restart or Reload Service
+
+Use this to reload or restart any service. It also provides reload-or-restart to restart service if reload is not available for any service.
+
+sudo systemctl reload mysql.service
+sudo systemctl restart mysql.service
+sudo systemctl reload-or-restart mysql.service
+
+Reload: Used to reload configuration of a running service
+Restart: Used to restart (Stop/Start) a running service
+reload-or-restart: Used to reload a service default, but if reload is not available for that service. It will restart it
+
+Status of Service
+
+Use this to check the status of any service.
+
+sudo systemctl status mysql.service
+Status: Used to check current status of a service
+
+Enable or Disable Service
+
+Use this to enable or disable any service on your system. The enabled service autostarts on system boot. This is the similar option for systemd than chkconfig for the SysV init.
+
+sudo systemctl enable mysql.service
+sudo systemctl disable mysql.service
+Enable: Used to enable service to start on system boot
+Disable: Used to disable service to not to start on system boot
+
+Check Service is Enabled or Disabled
+
+Use this to check if any service is currently active or enabled.
+
+sudo systemctl is-active mysql.service
+sudo systemctl is-enabled mysql.service
+is-active: Used to check if service current service status
+is-enabled: Used to check if service is enabled to start on system boot
+
+
+Listing dependencies: 
+To see dependencies of a service, use the list-dependencies option, as follows:
+
+# systemctl list-dependencies nfs-server.service
+nfs-server.service
++-nfs-idmap.service
++-nfs-mountd.service
++-nfs-rquotad.service
++-proc-fs-nfsd.mount
++-rpcbind.service
++-system.slice
++-var-lib-nfs-rpc_pipefs.mount
+
+Listing units in targets:
+
+ To see what services and other units (service, mount, path, socket, and so on) are associated with a particular target, type the following:
+
+# systemctl list-dependencies multi-user.target
+multi-user.target
++-abrt-ccpp.service
++-abrt-oops.service
++-abrt-vmcore.service
++-abrt-xorg.service
++-abrtd.service
++-atd.service
++-auditd.service
++-avahi-daemon.service
++-brandbot.path
++-chronyd.service
++-crond.service
+
+
+
+List specific types of units: Use the following command to list specific types of units (in these examples, service and mount unit types):
+
+# systemctl list-units --type service 
+UNIT                         LOAD   ACTIVE SUB     DESCRIPTION
+abrt-ccpp.service            loaded active exited  Install ABRT coredump hook
+abrt-oops.service            loaded active running ABRT kernel log watcher
+abrt-xorg.service            loaded active running ABRT Xorg log watcher
+abrtd.service                loaded active running ABRT Automated Bug Reporting 
+accounts-daemon.service      loaded active running Accounts Service
+...
+
+# systemctl list-units --type mount 
+UNIT                         LOAD   ACTIVE SUB     DESCRIPTION
+-.mount                      loaded active mounted /
+boot.mount                   loaded active mounted /boot
+dev-hugepages.mount          loaded active mounted Huge Pages File System
+dev-mqueue.mount             loaded active mounted POSIX Message Queue File Syst
+mnt-repo.mount               loaded active mounted /mnt/repo
+proc-fs-nfsd.mount           loaded active mounted RPC Pipe File System
+run-user-1000-gvfs.mount     loaded active mounted /run/user/1000/gvfs
+...
+Listing all units: To list all units installed on the system, along with their current states, type the following:
+
+# systemctl list-unit-files
+UNIT FILE                            STATE
+proc-sys-fs-binfmt_misc.automount    static
+dev-hugepages.mount                  static
+dev-mqueue.mount                     static
+proc-sys-fs-binfmt_misc.mount        static
+...
+arp-ethers.service                   disabled
+atd.service                          enabled
+auditd.service                       enabled

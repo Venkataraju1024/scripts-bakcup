@@ -1,0 +1,123 @@
+Item key	Description	Item group
+kernel.maxfiles	The maximum number of opened files supported by OS.	Kernel
+kernel.maxproc	The maximum number of processes supported by OS.
+kernel.openfiles	The number of currently open file descriptors.
+log	The monitoring of a log file.	Log monitoring
+log.count	The count of matched lines in a monitored log file.
+logrt	The monitoring of a log file that is rotated.
+logrt.count	The count of matched lines in a monitored log file that is rotated.
+modbus.get	Reads Modbus data.	Modbus
+net.dns	Checks if the DNS service is up.	Network
+net.dns.record	Performs a DNS query.
+net.if.collisions	The number of out-of-window collisions.
+net.if.discovery	The list of network interfaces.
+net.if.in	The incoming traffic statistics on a network interface.
+net.if.out	The outgoing traffic statistics on a network interface.
+net.if.total	The sum of incoming and outgoing traffic statistics on a network interface.
+net.tcp.listen	Checks if this TCP port is in LISTEN state.
+net.tcp.port	Checks if it is possible to make a TCP connection to the specified port.
+net.tcp.service	Checks if a service is running and accepting TCP connections.
+net.tcp.service.perf	Checks the performance of a TCP service.
+net.tcp.socket.count	Returns the number of TCP sockets that match parameters.
+net.udp.listen	Checks if this UDP port is in LISTEN state.
+net.udp.service	Checks if a service is running and responding to UDP requests.
+net.udp.service.perf	Checks the performance of a UDP service.
+net.udp.socket.count	Returns the number of UDP sockets that match parameters.
+proc.cpu.util	The process CPU utilization percentage.	Processes
+proc.get	The list of OS processes and their parameters.
+proc.mem	The memory used by the process in bytes.
+proc.num	The number of processes.
+sensor	Hardware sensor reading.	Sensors
+system.boottime	The system boot time.	System
+system.cpu.discovery	The list of detected CPUs/CPU cores.
+system.cpu.intr	The device interrupts.
+system.cpu.load	The CPU load.
+system.cpu.num	The number of CPUs.
+system.cpu.switches	The count of context switches.
+system.cpu.util	The CPU utilization percentage.
+system.hostname	The system host name.
+system.hw.chassis	The chassis information.
+system.hw.cpu	The CPU information.
+system.hw.devices	The listing of PCI or USB devices.
+system.hw.macaddr	The listing of MAC addresses.
+system.localtime	The system time.
+system.run	Run the specified command on the host.
+system.stat	The system statistics.
+system.sw.arch	The software architecture information.
+system.sw.os	The operating system information.
+system.sw.os.get	Detailed information about the operating system (version, type, distribution name, minor and major version, etc).
+system.sw.packages	The listing of installed packages.
+system.sw.packages.get	A detailed listing of installed packages.
+system.swap.in	The swap-in (from device into memory) statistics.
+system.swap.out	The swap-out (from memory onto device) statistics.
+system.swap.size	The swap space size in bytes or in percentage from total.
+system.uname	Identification of the system.
+system.uptime	The system uptime in seconds.
+system.users.num	The number of users logged in.
+vfs.dev.discovery	The list of block devices and their type.	Virtual file systems
+vfs.dev.read	The disk read statistics.
+vfs.dev.write	The disk write statistics.
+vfs.dir.count	The directory entry count.
+vfs.dir.get	The directory entry list.
+vfs.dir.size	The directory size.
+vfs.file.cksum	The file checksum, calculated by the UNIX cksum algorithm.
+vfs.file.contents	Retrieving the contents of a file.
+vfs.file.exists	Checks if the file exists.
+vfs.file.get	Returns information about a file.
+vfs.file.md5sum	The MD5 checksum of file.
+vfs.file.owner	Retrieves the owner of a file.
+vfs.file.permissions	Returns a 4-digit string containing the octal number with UNIX permissions.
+vfs.file.regexp	Retrieve a string in the file.
+vfs.file.regmatch	Find a string in the file.
+vfs.file.size	The file size.
+vfs.file.time	The file time information.
+vfs.fs.discovery	The list of mounted filesystems with their type and mount options.
+vfs.fs.get	The list of mounted filesystems with their type, available disk space, inode statistics and mount options.
+vfs.fs.inode	The number or percentage of inodes.
+vfs.fs.size	The disk space in bytes or in percentage from total.
+vm.memory.size	The memory size in bytes or in percentage from total.	Virtual memory
+web.page.get	Get the content of a web page.	Web monitoring
+web.page.perf	The loading time of a full web page.
+web.page.regexp	Find a string on the web page.
+agent.hostmetadata	The agent host metadata.	Zabbix
+agent.hostname	The agent host name.
+agent.ping	The agent availability check.
+agent.variant	The variant of Zabbix agent (Zabbix agent or Zabbix agent 2).
+agent.version	The version of Zabbix agent.
+zabbix.stats	Returns a set of Zabbix server or proxy internal metrics remotely.
+zabbix.stats	Returns the number of monitored items in the queue which are delayed on Zabbix server or proxy remotely.
+
+
+Running agent as root
+Since Zabbix 5.0.0, the systemd service file for Zabbix agent in official packages explicitly includes directives for User and Group. Both are set to zabbix.
+
+It is no longer possible to configure which user Zabbix agent runs as via zabbix_agentd.conf file, because the agent will bypass this configuration and run as the user specified in the systemd service file. To run Zabbix agent as root you need to make the modifications described below.
+
+Zabbix agent
+To override the default user and group for Zabbix agent, run:
+
+systemctl edit zabbix-agent
+Then, add the following content:
+
+[Service]
+User=root
+Group=root
+Reload daemons and restart the zabbix-agent service:
+
+systemctl daemon-reload
+systemctl restart zabbix-agent
+For Zabbix agent this re-enables the functionality of configuring user in the zabbix_agentd.conf file. Now you need to set User=root and AllowRoot=1 configuration parameters in the agent configuration file.
+
+Zabbix agent 2
+To override the default user and group for Zabbix agent 2, run:
+
+systemctl edit zabbix-agent2
+Then, add the following content:
+
+[Service]
+User=root
+Group=root
+Reload daemons and restart the zabbix-agent service:
+
+systemctl daemon-reload
+systemctl restart zabbix-agent2

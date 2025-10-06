@@ -1,0 +1,28 @@
+Installing PTPd2
+
+unzip ptp2.zip
+   # tar -xvf ptpd-2.3.1.tar.gz
+   # cd ptpd-2.3.1
+   # sudo ./configure --prefix=/usr/ --datadir=/etc/
+   # sudo make
+   # sudo make install
+The PTPd installation got completed.
+
+Now copy the ptpd binary from tar to below path.
+
+Ptpd binary location /etc/init.d/ptptd
+
+
+
+CONFIG FILE PATH : /etc/ntp.conf
+
+vim /etc/ptpd2.conf
+		  ptpengine:interface = eth0     ( Just enter the interface name)
+            	             
+	Copy the ptpd binary from our existing production machine from /etc/init.d/ptpd
+	Copy the ptpd file from ptpd-2.3.1/src/ptpd to /etc/init.d/ with 755 permission
+		Ptpd file from our servers other binary won’t work
+    # cp ptpd-2.3.1/src/ptpd2 /etc/init.d/
+	               #  chmod +x ptpd
+             Start the Service and Enable PTPd Service
+     		   #  sudo update-rc.d ptpd enable

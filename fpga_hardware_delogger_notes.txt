@@ -1,0 +1,8 @@
+ cd firmware/acceletrade-fpga.piranha-fw
+ git apply ~/hw_dbg_logger/0001-Driver-Support-for-logger-channel.patch ./
+ git apply ~/hw_dbg_logger/0002-Driver-Conditional-enabling-of-logger-RX-channel.patch ./
+ pdd
+ xp
+ make clean
+ cat ~/hw_dbg_logger/driver_comile_cmd 
+ make CFLAGS_MODULE=-DLOGGER_CHANNEL_ENABLE

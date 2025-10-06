@@ -1,0 +1,48 @@
+Please clear out.log in /home/ansible/touchlineserver/touchline/ and out.txt in /home/ansible/touchlineserver/publish_broadcast on 154.
+
+Once done, go to /home/ansible/UI/TEST/run/
+Here run ./daily_run.sh
+
+Run ps -ef| grep gunicorn after these steps to verify.
+
+There should be multiple instances running.
+
+Also check that broadcast publisher is running with ps -ef|grep acce, you should see acce-hft instance running.
+
+Then do ps -ef| grep marketbook.py to make sure that python touchline is running.
+
+
+145 admin ui start
+
+  cd ADMIN_UI/app/
+  export FLASK_APP=admin_ui.py 
+  export FLAKS_DEBUG=1
+  export PYTHONPATH=$PWD
+  flask run -h 0.0.0.0 -p 16000
+  flask run -h 0.0.0.0 -p 16000 &> /dev/null
+  bg
+  disown
+
+
+ps -ef|grep flask|grep 16000|awk -F' ' '{ print $2;}'
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+clearing disk space in 104.10
+This location we have to clear files. 192.168.104.10:/data/DataRepository/, but before that we have to check files are copied to OPG Server 192.168.101.190:/bse_market_data/.
+
+If the BSE Archival files are copied to 190 and size also matching means we can clear, while hitting 80% disk space.
+Mostly I will do. you also can do.  
+
+Note: after uploading to aws simply we can clear files in all places , but before uploading , it is safer to maintain files in 104.10 & 190. while clearing files clear 1day files, if space is not getting cleared means maximum 2 to 3days we can clear.

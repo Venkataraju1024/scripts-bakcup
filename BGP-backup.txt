@@ -1,0 +1,15 @@
+router bgp 66349
+  router-id 10.236.144.128
+  log-neighbor-changes
+  address-family ipv4 unicast
+    network 10.236.144.128/25
+  neighbor 10.32.16.129 remote-as 65500
+    remote-as 65500
+    description LINK_TO_PEER_10.32.16.129
+    password N$eC0L0!0g
+    address-family ipv4 unicast
+  neighbor 10.33.16.129 remote-as 65500
+    remote-as 65500
+    description LINK_TO_PEER_10.33.16.129
+    password N$eC0L0!0g
+    address-family ipv4 unicast

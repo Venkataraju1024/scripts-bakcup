@@ -1,0 +1,68 @@
+sudo yum install -y linuxptp
+	cp ptp4l.service  phc2sys.service /usr/lib/systemd/system/
+cp run-p* /usr/local/bin/;systemctl restart ptp4l.service ;systemctl restart phc2sys.service;systemctl status ptp4l.service;systemctl status phc2sys.service;systemctl enable ptp4l.service ;systemctl enable phc2sys.service
+
+
+ pmc -u -b 0 'GET CURRENT_DATA_SET'
+
+autoreconf -i
+./configure --enable-runtime-debug
+make
+make install
+systemctl status ptpd2.service ptp4l.service phc2sys.service
+
+nmcli connection show
+
+/etc/sysconfig/network-scripts/
+
+uuidgen
+
+Eth1/45       --                 connected 103       full    10G     SFP-H10GB-CU3.255M     on cascade switch 
+
+Eth1/45       --                 connected 103       full    10G     SFP-H10GB-CU3.255M    on L3 switch 
+
+telnet 172.28.124.30 10990 -b 10.230.59.16
+TYPE=Ethernet
+PROXY_METHOD=none
+BROWSER_ONLY=no
+BOOTPROTO=none
+DEFROUTE=yes
+IPADDR=10.231.60.11
+NETMASK=255.255.255.128
+GATEWAY=10.231.60.1
+IPV4_FAILURE_FATAL=no
+IPV6_DISABLED=yes
+IPV6INIT=no
+UUID=ba6c625c-2e2e-33b5-86ae-eb989838537d
+ONBOOT=yes
+
+route add -net 172.19.0.0 netmask 255.255.0.0 gw 10.231.60.1
+route add -net 172.18.0.0 netmask 255.255.0.0 gw 10.231.60.1
+route add -net 172.22.0.0 netmask 255.255.0.0 gw 10.231.60.1
+route add -net 172.28.0.0 netmask 255.255.0.0 gw 10.231.60.1
+
+
+rmmod sfc #remove driver 
+modprobe -r sfc  #remove driver
+modprobe sfc  #insert driver
+
+
+route add -net 172.19.0.0 netmask 255.255.0.0 gw 10.236.144.129 dev enp65s0f1
+route add -net 172.18.0.0 netmask 255.255.0.0 gw 10.236.144.129 dev enp65s0f1
+route add -net 172.22.0.0 netmask 255.255.0.0 gw 10.236.144.129 dev enp65s0f1
+route add -net 172.28.0.0 netmask 255.255.0.0 gw 10.236.144.129 dev enp65s0f1
+
+nmcli connection reload
+nmcli connection up enp65s0f1
+
+ nmcli connection reload
+nmcli connection down enp1s0 && nmcli connection up enp1s0
+
+
+
+
+
+
+
+
+

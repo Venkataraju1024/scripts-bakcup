@@ -1,0 +1,19 @@
+Status Code
+The status code comes next which tells the client if the request succeeded or failed.
+There are a lot of status codes:
+1xx codes fall in the informational category
+2xx codes fall in the success category
+3xx codes are for redirection
+4xx is client error
+5xx is server error
+Here is a list of some common status codes and their meanings:
+
+200 OK: the request was successful, and the result is appended with the response message.
+
+404 File Not Found: the requested object doesn’t exist on the server.
+
+400 Bad Request: generic error code that indicates that the request was in a format that the server could not comprehend.
+
+500 HTTP Internal Server Error: the request could not be completed because the server encountered some unexpected error.
+
+505 HTTP Version Not Supported: the requested HTTP version is not supported by the server.

@@ -1,0 +1,5 @@
+/opt/inventory/backup_logs/dropcopy_files_rsync.sh
+
+
+/opt/inventory/backup_logs/copy_files_from_local.sh
+

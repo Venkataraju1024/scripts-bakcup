@@ -1,0 +1,131 @@
+tar xvfz lib_mysqludf_amqp-2.0.0.tar.gz
+cd lib_mysqludf_amqp-2.0.0/
+tar xvfz rabbitmq_setup.tar.gz
+cd rabbitmq_setup
+cd libmd-1.0.1/
+make 
+sudo make install
+cd ../
+cd libbsd-0.9.1
+make 
+sudo apt-get install automake -y
+cd ../
+ls -lrt
+cd lib_mysqludf_amqp-2.0.0/
+./configure 
+sudo apt-get install rabbitmq-server
+cd 
+tar xvfz rabbitmq_fresh.tar.gz
+cd rabbitmq_fresh/rabbitmq-c-0.9.0/build/
+cmake .. 
+sudo apt-get install cmake -y
+cmake --build .
+cmake --build . --config Release
+cmake -DCMAKE_INSTALL_PREFIX=/usr/local ..
+cmake --build .  --target install
+cmake -DCMAKE_INSTALL_PREFIX=/usr ..
+cd ../build/
+autoreconf -i
+cmake .. -DENABLE_SSL_SUPPORT=False
+cmake --build .
+cmake -DCMAKE_INSTALL_PREFIX=/usr/local ..
+cmake --build . --target install
+sudo cmake --build . --target install
+cd 
+cd lib_mysqludf_amqp-2.0.0/
+./configure 
+make 
+ps -ef | grep -i mysql
+sudo apt-get install libmysqlclient-dev
+cd 
+cd rabbitmq_setup/libbsd-0.9.1
+sudo make 
+sudo make install
+./configure 
+make
+cd rabbitmq_fresh/lib_mysqludf_amqp-2.0.0
+./configure 
+make 
+sudo make install
+sudo service mysql.server stop
+sudo service mysql.server start
+ps -ef | grep -i mysql
+sudo make installdb
+sudo apt-get install -y libbsd-dev
+cd rabbitmq_fresh/lib_mysqludf_amqp-2.0.0
+make installdb
+locate lib_mysqludf_amqp.so
+cd /usr/lib/mysql/plugin/
+sudo chmod 777 *
+cd -
+make installdb
+mysql -uroot -pfatut77 -e"show variables like 'plugin_dir';"
+cd /usr/lib/mysql/plugin/
+sudo chown mysql:mysql *
+make installdb
+sudo service mysql.server restart
+mysql -uroot -pfatut77 -e"CREATE FUNCTION sys_exec RETURNS INT SONAME 'lib_mysqludf_sys.so'"
+sudo cp /usr/local/lib/x86_64-linux-gnu/librabbitmq.so /usr/lib/mysql/plugin/
+make installdb
+cd /usr/local/lib/x86_64-linux-gnu/
+locate librabbitmq.so.4
+sudo cp /home/ansible/rabbitmq_fresh/rabbitmq-c-0.9.0/build/librabbitmq/librabbitmq.so.4 .
+cd 
+cd rabbitmq_fresh/lib_mysqludf_amqp-2.0.0/
+sudo make installdb
+sudo apt-get install libbsd-dev -y
+cd /usr/lib/mysql/plugin
+sudo chmod 777 librabbitmq.so
+make installdb
+sudo ldconfig 
+make installdb
+cd /usr/local/lib/x86_64-linux-gnu
+sudo ldconfig
+cd rabbitmq_setup/libbsd-0.9.1/
+sudo ./autogen 
+sudo apt-get install Libtool
+sudo ./autogen 
+./configure 
+make
+sudo make install
+sudo ldconfig
+cd 
+cd rabbitmq_fresh/lib_mysqludf_amqp-2.0.0/
+ make installdb
+ sudo service mysql restart
+ make installdb
+
+
+
+#Let’s add RabbitMQ Repository to our Ubuntu system.
+
+curl -s https://packagecloud.io/install/repositories/rabbitmq/rabbitmq-server/script.deb.sh | sudo bash
+
+
+sudo apt update
+
+sudo apt install rabbitmq-server
+
+sudo systemctl enable rabbitmq-server
+sudo systemctl is-enable rabbitmq-server
+
+Step 4: Enable the RabbitMQ Management Dashboard (Optional)
+
+sudo rabbitmq-plugins enable rabbitmq_management
+
+The Web service should be listening on TCP port 15672
+
+
+sudo ss -tunelp | grep 15672
+
+
+sudo ufw allow proto tcp from any to any port 5672,15672
+
+
+Access it by opening the URL http://[server IP|Hostname]:15672
+
+To be able to login on the network, create an admin user like below:
+
+sudo rabbitmqctl add_user admin StrongPassword
+sudo rabbitmqctl set_user_tags admin administrator
+

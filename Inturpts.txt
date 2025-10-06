@@ -1,0 +1,83 @@
+To Change Interrupts
+
+//Exanic
+//Change Interface name 
+
+for i in `grep -i 'ahci\|nouveau\|em1' /proc/interrupts|cut -d: -f1`; do echo 1 > /proc/irq/$i/smp_affinity ; done
+-------------------------------------------------------------------------------------------------------------------------
+
+SFC
+
+watch -db -n0 "cat /proc/interrupts |grep -i exanic"
+
+for i in `grep -i 'p4p1\|p4p2' /proc/interrupts|cut -d: -f1`; do out=$(( $i % 2 )); if [ $out -eq 0 ] ; then echo 10 > /proc/irq/$i/smp_affinity ; else echo 20 > /proc/irq/$i/smp_affinity; fi; done
+--------------------------------------------------------------------------------------------------------------------------
+
+Again check interrupts , If you find anything change it manually
+To change manually
+
+echo 1 > /proc/irq/<value>/smp_affinity
+
+To verify
+
+watch -db cat /proc/interrupts 
+
+---------------------------------------------------------------------------------------------
+
+Core||||
+
+0  echo "1" > /proc/irq/89/smp_affinity
+1  echo "2" > /proc/irq/90/smp_affinity
+2  echo "4" > /proc/irq/91/smp_affinity
+3  echo "8" > /proc/irq/92/smp_affinity
+4  echo "10" > /proc/irq/93/smp_affinity
+5  echo "20" > /proc/irq/94/smp_affinity
+6  echo "40" > /proc/irq/95/smp_affinity
+7  echo "80" > /proc/irq/96/smp_affinity
+8  echo "100" > /proc/irq/97/smp_affinity
+9. echo "200" > /proc/irq/98/smp_affinity
+10 echo "400" > /proc/irq/99/smp_affinity
+11 echo "800" > /proc/irq/100/smp_affinity
+12 echo "1000" > /proc/irq/101/smp_affinity
+13 echo "2000" > /proc/irq/102/smp_affinity
+14 echo "4000" > /proc/irq/103/smp_affinity
+15 echo "8000" > /proc/irq/104/smp_affinity
+16 echo "10000" > /proc/irq/105/smp_affinity
+17 echo "20000" > /proc/irq/106/smp_affinity
+18 echo "40000" > /proc/irq/107/smp_affinity
+19 echo "80000" > /proc/irq/108/smp_affinity
+20 echo "100000" > /proc/irq/109/smp_affinity
+21 echo "200000" > /proc/irq/110/smp_affinity
+22 echo "400000" > /proc/irq/111/smp_affinity
+23 echo "800000" > /proc/irq/112/smp_affinity
+24 echo "1000000" > /proc/irq/113/smp_affinity
+25 echo "2000000" > /proc/irq/114/smp_affinity
+26 echo "4000000" > /proc/irq/115/smp_affinity
+27 echo "8000000" > /proc/irq/116/smp_affinity
+28 echo "10000000" > /proc/irq/117/smp_affinity
+29 echo "20000000" > /proc/irq/118/smp_affinity
+30 echo "40000000" > /proc/irq/119/smp_affinity
+31 echo "80000000" > /proc/irq/120/smp_affinity
+
+
+
+
+echo 80 > /proc/irq/`cat /proc/interrupts | grep exanic0 | cut -d: -f 1 | tr -d [:space:]`/smp_affinity;
+for i in `grep -i 'ahci\|nouveau\|nvme0q\|enp6s0\|nvkm\|,' /proc/interrupts|cut -d: -f1`; do echo 1 > /proc/irq/$i/smp_affinity ; done
+
+
+
+
+
+Sr No Security Name Symbol
+1 Can Fin Homes Limited CANFINHOME
+2 Dixon Technologies (India) Limited DIXON
+3 Hindustan Aeronautics Limited HAL
+4 Indian Energy Exchange Limited IEX
+5 Indiamart Intermesh Limited INDIAMART
+6 Ipca Laboratories Limited IPCALAB
+7 Multi Commodity Exchange of India Limited MCX
+8 Oracle Financial Services Software Limited OFSS
+9 Polycab India Limited POLYCAB
+10 Syngene International Limited SYNGENE 
+

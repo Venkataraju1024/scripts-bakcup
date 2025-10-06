@@ -1,0 +1,85 @@
+firs create partition using fdisk command
+
+ #pvcreate /dev/sdd
+  Device /dev/sdd excluded by a filter.
+If filter is correct (/etc/lvm/lvm.conf) and old partition table information found on the disk, you can wipe out the old partition information with "wipefs".
+
+# wipefs -a /dev/sdd
+/dev/sdd: 2 bytes were erased at offset 0x000001fe (dos): 55 aa
+/dev/sdd: calling ioclt to re-read partition table: Success
+
+
+Now, try pvcreate command again.
+
+# pvcreate /dev/sdd
+Physical volume "/dev/sdd" successfully created.
+
+add pysical volume to volume group 
+
+sudo vgcreate LVMVolGroup /dev/sda /dev/sdb
+
+We can see a brief summary of the volume group itself by typing:
+
+sudo vgs
+
+
+creating logical volume 
+
+
+sudo lvcreate -L 10G -n projects LVMVolGroup
+sudo lvcreate -L 5G -n www LVMVolGroup
+sudo lvcreate -L 20G -n db LVMVolGroup
+
+
+
+checking volume group and logical volume 
+
+	sudo vgs -o +lv_size,lv_name
+
+	Output
+  VG          #PV #LV #SN Attr   VSize   VFree   LSize  LV      
+  LVMVolGroup   2   3   0 wz--n- 299.99g 264.99g 10.00g projects
+  LVMVolGroup   2   3   0 wz--n- 299.99g 264.99g  5.00g www     
+  LVMVolGroup   2   3   0 wz--n- 299.99g 264.99g 20.00g db
+
+
+alocating rest memory to workspace group 
+
+sudo lvcreate -l 100%FREE -n workspace LVMVolGroup
+
+
+So to format our four logical volumes with the Ext4 filesystem, we can type:
+
+sudo mkfs.ext4 /dev/LVMVolGroup/projects
+sudo mkfs.ext4 /dev/LVMVolGroup/www
+sudo mkfs.ext4 /dev/LVMVolGroup/db
+sudo mkfs.ext4 /dev/LVMVolGroup/workspace
+
+After formatting, we can create mount points:
+
+sudo mkdir -p /mnt/{projects,www,db,workspace}
+
+
+extend logical volume 
+
+There are 4607 free PE available = 18GB Free space available. So we can expand our logical volume up-to 18GB more. Let us use the PE size to extend.
+
+# lvextend -l +4607 /dev/vg_tecmint/LogVol01
+Use + to add the more space. After Extending, we need to re-size the file-system using.
+
+# resize2fs /dev/vg_tecmint/LogVol01
+
+
+
+Then check for the file-system error using following command.
+
+# e2fsck -ff /dev/vg_tecmint_extra/tecmint_reduce_test
+
+
+
+
+
+
+
+
+

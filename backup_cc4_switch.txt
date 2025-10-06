@@ -1,0 +1,3 @@
+interface ap25
+    description Qstats Source
+    source et25

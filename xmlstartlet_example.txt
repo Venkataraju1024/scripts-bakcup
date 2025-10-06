@@ -1,0 +1,9 @@
+xmlstarlet ed --inplace -u '/task-arguments/argument[@name="protocol"]/@default-value' -x 'string("tcp")' file.xml
+xmlstarlet ed --inplace -u '/task-arguments/argument[@name="port"]/@default-value' -x 'string("7223")' file.xml
+xmlstarlet ed --inplace -u '/task-arguments/argument[@name="username"]/@default-value' -x 'string("test")' file.xml
+
+<task-arguments>
+    <argument name="protocol" is-required="false" default-value="ssl"/>
+    <argument name="port" is-required="true" default-value="7222"/>
+    <argument name="username" is-required="true" default-value="admin"/>
+</task-arguments>

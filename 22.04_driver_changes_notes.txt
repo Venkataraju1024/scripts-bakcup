@@ -1,0 +1,12 @@
+1) Added linux/pci-aspm.h header file in /usr/src/linux-headers-5.15.0-107-generic/include/linux
+comment on <linux/pci-aspm.h> /home/piranha/firmware/acceletrade-fpga.piranha-fw/driver/piranha_core.c
+2) Replaced ioremap_nocache with ioremap_cache on line 842 of piranha_core.c file
+3) Added 'for_primary_ifa' and 'endfor_ifa' macros in linux/inetdevice.h header file at line 218
+file /usr/src/linux-headers-5.15.0-112/include/linux/inetdevice.h
+#define for_primary_ifa(in_dev)	{ struct in_ifaddr *ifa; \
+  for (ifa = (in_dev)->ifa_list; ifa && !(ifa->ifa_flags&IFA_F_SECONDARY); ifa = ifa->ifa_next)
+#define endfor_ifa(in_dev) }
+4) Added #define MODULE_SUPPORTED_DEVICE(name) macro in linux/module.h header file
+file /usr/src/linux-headers-5.15.0-112/include/linux/module.h
+5) Added #include <asm-generic/iomap.h> in /home/piranha/firmware/acceletrade-fpga.piranha-fw/include/piranha.h file 
+6)comment (#include <linux/pci-aspm.h>) this lines in this files  /home/piranha/firmware/acceletrade-fpga.piranha-fw/driver/piranha_feed.c , /home/piranha/firmware/acceletrade-fpga.piranha-fw/driver/piranha_iactive.c /home/piranha/firmware/acceletrade-fpga.piranha-fw/driver/piranha_tlp.c

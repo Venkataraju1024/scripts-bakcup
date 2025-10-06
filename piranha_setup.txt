@@ -1,0 +1,763 @@
+setps for pirana setup
+
+1) first install ioc_cpp_dependencies.sh (for new server/new piranha app configuring ) 
+                   setps install IOC dependencies
+               # 0)
+                   sudo apt-get install cmake 
+                   sudo apt-get install unzip
+
+               # 1) Install mysqlclient
+                    sudo apt-get install libmysqlclient-dev
+
+               # 2) Install SOCI
+                    wget http://liquidtelecom.dl.sourceforge.net/project/soci/soci/soci-3.2.2/soci-3.2.2.zip
+                    unzip soci-3.2.2.zip
+                    mkdir soci-3.2.2/build/
+                    cd soci-3.2.2/build/
+                    cmake -G "Unix Makefiles" -DWITH_MYSQL=ON ../../soci-3.2.2
+                    make
+                    sudo make install
+
+               # 3) Install libmicrohttpd-0.9.39/
+                    cd -
+                    wget http://ftp.gnu.org/gnu/libmicrohttpd/libmicrohttpd-0.9.39.tar.gz
+                    tar -xvzf libmicrohttpd-0.9.39.tar.gz
+	            mkdir libmicrohttpd-0.9.39/build
+	            cd libmicrohttpd-0.9.39/build
+                    ../configure
+                    make
+                    sudo make install
+
+               # 4) Install libhttpserver-master
+                    cd -
+                    wget https://github.com/acceletrade/libhttpserver/archive/master.zip
+                    unzip master.zip
+                    mkdir libhttpserver-master/build
+                    cd libhttpserver-master/
+                    make -f Makefile.cvs
+                    cd build
+                    ../configure -enable-cpp11
+                    make
+                    sudo make install
+                    cd ../..
+
+             
+2)check library of piranha build
+ example :-
+ ldd acce-hft-main-2.6.0_tl_fix_20190730
+	linux-vdso.so.1 =>  (0x00007fff1c115000)
+	libsoci_core.so.3.2 => not found
+	libexasock_ext.so.1 => /usr/local/lib/libexasock_ext.so.1 (0x00007f826b2ad000)
+	libz.so.1 => /lib/x86_64-linux-gnu/libz.so.1 (0x00007f826b094000)
+	libcrypto.so.1.0.0 => /lib/x86_64-linux-gnu/libcrypto.so.1.0.0 (0x00007f826acb8000)
+	libpthread.so.0 => /lib/x86_64-linux-gnu/libpthread.so.0 (0x00007f826aa99000)
+	libstdc++.so.6 => /usr/lib/x86_64-linux-gnu/libstdc++.so.6 (0x00007f826a750000)
+	libm.so.6 => /lib/x86_64-linux-gnu/libm.so.6 (0x00007f826a44a000)
+	libgcc_s.so.1 => /lib/x86_64-linux-gnu/libgcc_s.so.1 (0x00007f826a231000)
+	libc.so.6 => /lib/x86_64-linux-gnu/libc.so.6 (0x00007f8269e6c000)
+	libdl.so.2 => /lib/x86_64-linux-gnu/libdl.so.2 (0x00007f8269c68000)
+	/lib64/ld-linux-x86-64.so.2 (0x00007f826b4bf000)
+
+copy build to amazon and UM directory and soft link to acce-hft-main-2.6.0
+ 
+ln -s piranha build acce-hft-main-2.6.0 
+example :-
+ ln -s acce-hft-main-2.6.0_i9_exanic_2.2.2 acce-hft-main-2.6.0
+
+in Both UM/ and amazon/ 
+3)configure piranha folder structer/copy folder structer from any existing piranha app server
+ Folders under piranha Home directory 
+/home/piranha---
+     1)UM/ ----contains 
+           piranha build and logs  
+          config-UM/  ---contains   
+                    credentials.xml
+                    log.config.xml
+                    infra.config.xml
+                    strategy.config.xml
+     2)amazon/
+               piranha build
+               config-PM/
+                         log.config.xml
+                         strategy.config.xml
+                         infra.config.xml
+                         credentials.xml
+     
+     3)bin/
+            contains -start-restart-stop-scripts-piranha
+     
+     4)checkHwData/
+                   hardaware status script and logs 
+     
+     5)live/
+             monitoring/status/
+             contains interactive_adapter_status logs 
+     
+     6)analysis/
+                contain hardware status script 
+                hw_status.pl  ---- we can check fpga card status 
+                
+                 ./hw_status.pl 0 ---- 0 means FPGA card number 0----
+
+               
+4)Pm Configuratin
+       1)Pricing                    --- Need To Configure Upr Data 
+       2)Non-Pricing/Unified Build Without Box Strategy  ---Lpr Upr Broadcast Data Not Requires 
+       3)Pricing/Non-Pricing With Box Strategy   -----Requires Both Lpr Upr Broadcast Data Need To Configure 
+
+          
+    <adapter>
+       <name>NSEBroadcastAdapter</name>
+       <enable>true</enable>
+       <exchange>NSE_FNO</exchange>
+       <multicast_info>
+          <ip>239.55.55.21</ip>
+          <port>55021</port>
+          <stream_id>1</stream_id>
+          <local_interface_ip>10.231.96.225</local_interface_ip>                ---please configure 10G interface IP/PM feed IP
+          <blocking>false</blocking>
+        </multicast_info>
+    </adapter> 
+         
+    above Broadcast/multicast data need to configure in Pricing and Non-Pricing with Box strategy 
+      
+
+   <adapter>
+       <name>NSEBroadcastAdapter</name>
+       <enable>true</enable>
+       <exchange>NSE_FNO</exchange>
+        <multicast_info>
+         <ip>239.50.50.27</ip>
+         <port>10827</port>
+         <stream_id>2</stream_id>
+         <local_interface_ip>10.231.96.225</local_interface_ip>                ----configure 10G interface IP/PM feed IP
+          <blocking>false</blocking>
+       </multicast_info>
+    </adapter>
+ 
+       if Box staregy is configured we need to configure Above broadcast/multicast feed 
+ 
+      
+        
+       for Non-pricing PEH details PEH app declaring in PM-Infra file   
+        Current Non-Pricing Build was unified build PEH+PM.
+------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+        <card>0</card>                                                                                    
+        <feedenable>1</feedenable>                                                                       
+        <tokenfile>/var/acceletrade/contracts/latest/tokens.txt</tokenfile>                               
+        <bram_mode>1</bram_mode>                                                    ----BRAM mode will supports only 4000 stratgeis----                                          
+        <strategy_limit_pm>1</strategy_limit_pm>                                                          
+        <oem_ops>98</oem_ops>                                                       ---OPS declaration in PM----                                                        
+        <oem_ops_win>0</oem_ops_win>
+         <gne_fire_order>3</gne_fire_order>                                         ----order per tick configuration in PM ,for pricing it should be 1 , non pricing it should be 3------
+--------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+ for Pricing peh app will run , peh will declare in start script /home/piranha/bin/start-peh.sh
+
+           PEH options
+
+              -p <start of port sequence>
+              -c <card num>
+              -e <Channel enable bit mask>
+              -f enable feed
+              -s <reprime SWDT interval>
+              -w <PM-PEH HBT interval>
+              -b <BRAM MODE> 
+              -P <Pricing Mode> 
+              -L <Strategy Limit from PM> 
+              -o <OPS> 
+              -O <OPS_WIN> 
+              -t <tokens list path>
+              -G <gne_fire_order>
+
+For Pricing Example
+
+./peh -i 127.0.0.1 -p 15555 -c 0 -f -t /var/acceletrade/contracts/latest/tokens.txt -b 1 -L -P -o 98
+
+
+BRAM mode will supports only 4000 stratgeis.                                                           
+----PEH Option phabrictor----
+https://phabricator.acceletrade.com/P87 
+--------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+*configure TAP-ip ,CTCL,box-id ,OPS, NNF-Number,PEH multicast-IP , PEH touch-line feed -IP ,check the rack and configure 10G default gateway
+ *IF box startegy is enabled , configure lpr , upr data details , configure strategy count (2leg,3leg)
+
+*)Declaring PM feed in infra file /input adapter 
+  
+      <name>NSEMCTAdapter</name>
+      <enable>true</enable>
+      <exchange>NSE_FNO</exchange>                                   
+      <max_permissible_miss_ticks>1</max_permissible_miss_ticks>
+      <exa_info>                                     
+      <device_name>exanic0</device_name>                              ---declaring exanic device
+      <hw_port>0</hw_port>                                            ----exaninc port number
+-------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+
+      <multicast_info>
+        <ip>239.70.70.41</ip>                                         ----multicast FNO stream number 1 IP
+        <port>17741</port>                                            ----Multicast FNO stream port number 
+        <stream_id>1</stream_id>                                      ----stream Id
+        <local_interface_ip>10.230.39.71</local_interface_ip>         ----declaring 10G feed interface for PM feed
+        <blocking>false</blocking>
+      </multicast_info>
+----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+ NSE Market Data Stream Broadcast Information   
+
+ Tick by Tick order and trade data via Multicast (MTBT) Multicast IP address and port are as
+below:
+
+Futures & Options Segment
+
+
+Stream ID	Contents	                                                             Multicast IP	                          Port
+1	Nifty options	                                                                        239.70.70.41	                          17741
+2	NIFTY futures, BANKNIFTY futures and all other Index (futures and option) contracts	239.70.70.42	                          17742
+3	Stock Futures and Options (For symbol starting A to G and numeric)	                239.70.70.43	                          17743
+4	Stock Futures and Options (For symbol starting H to M)	                                230.70.70.44	                          17744
+5	BANKNIFTY options contracts	                                                        230.70.70.45	                          17745
+6	Stock Futures and Options (For symbol starting N to Z)	                                230.70.70.46                              17746
+
+    NSE Market Data Stream Broadcast Information in phabricator link  
+     https://phabricator.acceletrade.com/P81
+
+-------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+*)declaring PEH in Non-pricing server and pricing server 
+      <name>PiranhaInteractiveAdapter</name>
+      <enable>true</enable>
+      <index>0</index>
+      <card>0</card>
+      <feedenable>1</feedenable>
+      <tokenfile>/var/acceletrade/contracts/latest/tokens.txt</tokenfile>
+      <bram_mode>1</bram_mode>
+      <strategy_limit_pm>1</strategy_limit_pm>
+      <oem_ops>98</oem_ops>
+      <oem_ops_win>0</oem_ops_win>
+      <gne_fire_order>3</gne_fire_order>
+      
+
+----declaring PEH in Pricing server --------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+   
+ <name>PiranhaInteractiveAdapter</name>
+      <enable>true</enable>
+      <index>0</index>
+      <exchange>NSE_FNO</exchange>
+      <order_threads>2</order_threads>
+       <bind_core_0>3</bind_core_0>
+       <bind_core_1>4</bind_core_1>
+      <max_2l_strategy>400</max_2l_strategy>
+      <max_3l_strategy>3600</max_3l_strategy>
+     <max_pricing_levels>4</max_pricing_levels>
+     <connection_info>
+        <ip>127.0.0.1</ip>
+        <port>15555</port>
+      </connection_info>
+      <channel> 
+
+-------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+*)interactive and Exchange connection configuration 
+
+ <channel>
+        <name>PiranhaChannel</name>
+        <enable>true</enable>
+        <index>0</index>
+        <exchange_network_info>
+          <src_port_num>9002</src_port_num>                                       -
+          <dst_port_num>10825</dst_port_num>                                      ---exchange FNO Port Number
+
+----------------------------------------configuring Tap ip in infra file-----------------------------------------------------------------------------------------------  
+          <src_ip_addr>10.230.42.27</src_ip_addr>                                 ---Tap ip 
+           ---FNO Exchange IP---
+          <dst_ip_addr>172.19.13.85</dst_ip_addr>
+-------------------------------gateway  10G ip /rack Gateway -----------------------------------
+          <src_gw_addr>10.230.42.1</src_gw_addr>
+          <src_addr_mask>255.255.0.0</src_addr_mask>
+`-----------------------------------------------------------------------------------------------
+          <src_mac_enable>true</src_mac_enable>
+           <src_addr_mac>00:1c:73:b4:1e:55</src_addr_mac>                        --card mac address 
+           <dst_mac_enable>true</dst_mac_enable>
+           <dst_addr_mac>88:f0:31:c3:30:bc</dst_addr_mac>                        --switch mac address 
+       </exchange_network_info>
+         
+--------------------------------------------------------------
+                  
+  ---------------------------GW IP & Port Number--------------------------------------------------
+
+                       FNO: 172.19.13.85:10825
+                       CM: 172.19.12.85:10815
+                       CDS: 172.19.18.85:10875
+
+   --------------------------------------Recovery Ip & Port Number-----------------------------------
+
+                       FNO: 172.28.124.30:10990
+                       CM: 172.28.124.34:10984
+                       CDS: 172.28.124.32:10970
+
+*)---------------------------------------- --------------------------login Credntial-------------------------------------------------------------------------------------  
+    check Account is pro / Client depends  configure the account details 
+                            link --  https://phabricator.acceletrade.com/P84
+       Pro-Client
+
+This field should contain one of the following values to specify whether the order is entered on behalf of a broker or a trader.
+
+1 means client order.
+2 means broker order. 
+
+          <login_info>
+          <pan>ABLFA6190R</pan>
+          <algo_id>47805</algo_id>
+          <broker_id>09217</broker_id>
+          <pro_or_client>1</pro_or_client>     ---AF client configuration 
+          <account_number>AF</account_number>
+          <settlor>GLOBE0000014</settlor>
+----------------------------------------------------------------------------
+         *)CTCL/User id  
+          <user_id>35896</user_id>                 -----ctcl /user id here 35896 is CTCL
+
+          <password>OpgSec@4</password>
+          <branch_id>3</branch_id>                 -----configuring Branch id     
+          *)Box id 
+          <box_id>21723</box_id>                    ------Box -id
+          *)NNF number /Terminal id
+          <terminal_id>110002003896000</terminal_id>
+           ------example how to take a NNF number ----
+          NNF Example For OPG
+
+          110002003148000
+
+          Pin Code: 110002
+          Branch  :003  (FNO 3 & CM 2)
+          terminal number: 148 (CTCL last 3 digits)
+          13th & 14th & 15th : 000
+          
+          <workstation_number>1234567</workstation_number>
+          <version_number>73800</version_number>                    ----Lattest version number 
+          </login_info>
+          <keep_alive_time_secs>30</keep_alive_time_secs>
+          <max_throttling_rate_normal>98</max_throttling_rate_normal>   ---ops 
+          </channel>
+-----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+
+5)configure strategy in /home/piranha/amazon/config-PM/strategy.config.xml
+   *)Startegy declartion in PM 
+<root>
+        <universe>
+                <name>All</name>
+                <tradable>1</tradable>
+                <contract_filter>
+                <exchange_info>eq(NSE_FNO)</exchange_info>      ----FNO segment 
+                </contract_filter>
+        </universe>
+        <universe>
+                <name>AllFUT</name>
+                <tradable>1</tradable>
+                <contract_filter>
+                <exchange_info>eq(NSE_FNO)</exchange_info>
+                <type>eq(FUT)</type>
+                </contract_filter>
+        </universe>
+
+<indicator>
+                <name>IocCommonIndicator</name>
+                <type>IocCommonIndicator</type>
+                <universe>All</universe>
+                <pm_server_ip>192.168.101.159</pm_server_ip>    ----declaring 1G IP 
+                <pm_server_port>15500</pm_server_port>           ----port number 
+                <price_levels>4</price_levels>                    ---declaring in Only Pricing server must declare /in Non-Pricing Server not required 
+         </indicator>
+
+declaring startegy :- Example BFLY strategy 
+          <strategy>
+                <name>BFLY_Master</name>                        ---BFLY strategy delarion 
+                <type>BFLY_Master</type>
+                <universe>All</universe>               ---all tokens 
+        </strategy>
+
+        <strategy>
+                <name>F2F_Master</name>
+                <type>F2F_Master</type>
+                <universe>AllFUT</universe>           ----All Fut token 
+        </strategy>
+
+``````````````````````````````````````````````````````````````````````````````````````````````````````````````````````````````````````````````````````````````````````````````````````````````````````````````````````````````````````````
+
+6)please set default password NEAT@FO1 in /home/piranha/amazon/config-PM/credentials.xml
+  
+`````    <?xml version="1.0" encoding="utf-8"?>
+<CredentialRepo>
+        <credentials>
+                <count>1</count>
+                <item>
+                        <exchange_info>NSE_FNO</exchange_info>           ----Plese Mention Segment Here we are Using FNO Segment 
+                        <password>Amazon@9</password>                    ---please configure Defalut Password for CTCL ( Default Password is Neat@FO1 ) 
+                        <new_password>Amazon@4</new_password>            ---take any password From <passwords_list> and menstion new_password ,
+                        <passwords_list>Amazon@1,Amazon@2,Amazon@3,Amazon@4,Amazon@5,Amazon@6,Amazon@7,Amazon@8,Amazon@9,Amazon@0</passwords_list>
+                        <password_changed_date>2020-08-25</password_changed_date>
+                        <password_expiry_days>6</password_expiry_days>       ---password expiry every 6 days 
+                        <user_id>38364</user_id>                          ---ctcl or user id 
+                </item>
+        </credentials>
+</CredentialRepo>  
+-----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+  
+7)configure startegy in /home/piranha/UM/config-UM/strategy.config.xml
+     Strategy Declaring in UM
+       configure db details, startegy details and its counts , enable startegy , configure 1G ip , configure dropcopy db details
+          <root>
+        <universe>
+                <name>All</name>
+                <tradable>1</tradable>
+        </universe>
+
+        <strategy>
+                <name>IocUMManager</name>
+                <type>IocUMManager</type>
+                <universe>All</universe>
+                <http_port>8080</http_port>                  ---http port configuring 
+                <drop_copy_enable>true</drop_copy_enable>
+                <drop_copy_host>192.168.101.31</drop_copy_host>    ---dropcopy IP configuring 
+                <drop_copy_db>dropcopy_test</drop_copy_db>          ---dropcopy DB name  
+                <drop_copy_user>root</drop_copy_user>
+                <drop_copy_password>fatut77</drop_copy_password>      ---user and crential for Drop-copy db 
+                <host>192.168.101.12</host>                       -----app DB IP
+                <db>piranha_f9_2</db>                             -----app db Name
+                <user>root</user>               
+                <password>fatut77</password>                        ----user and password for App-db                    
+                <broker_Id>09217</broker_Id>
+                <max_history_time_millis>20000</max_history_time_millis>
+                <max_orders_per_strategy>1</max_orders_per_strategy>
+                <max_tokens_count>15300</max_tokens_count>           ---maximumu token will support 15300
+                <max_f2f_strategy_count>600</max_f2f_strategy_count>   ---F2F startegy configuring , 600 F2F startegy will support 
+                <max_bfly_strategy_count>3400</max_bfly_strategy_count>
+                <max_strategies_per_token>100</max_strategies_per_token>
+                <allowed_strategies>F2F,BFLY</allowed_strategies>         Allow the Strategy 
+                <tokens_filter_file>/var/acceletrade/contracts/latest/tokens.txt</tokens_filter_file>
+                <amazon_connections>
+                    <amazon>
+                        <enable>true</pm>
+                        <ip>192.168.101.159</ip>           --App 1G ip
+                        <db_ip>192.168.101.159</db_ip>     --db_ip
+                        <port>15500</port>                 --port number 
+                        <local_interface_ip>192.168.101.159</local_interface_ip>        --local interface 1G IP
+                        <blocking>false</blocking>
+                    </amazon>
+              </amazon_connections>
+        </strategy>
+</root>
+
+-----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------                
+ *Crons configurtion for piranha app
+             
+ 
+             00 06 * * 1-5 service piranha stop-all
+             00 06 * * 1-6 /home/piranha/gen_filter.sh >> /home/piranha/filter.log
+             * 8-15 * * 1-5 /home/piranha/bin/interactive_adapter_status.sh
+             00 09 * * 1-5 sudo nohup /home/piranha/checkHwData/logHwStatus.sh >> /dev/null &
+             45 15 * * 1-5 sudo pkill logHwStatus.sh
+             35 15 * * 1-5 sudo nohup /home/piranha/checkHwData/logEodHwStatus.sh >> /dev/null &
+             35 15 * * 1-5 $HOME/count.sh 
+             05 07 * * 1-5 service piranha start-all >> /home/piranha/start_up.log
+             45 15 * * 1-5 /home/piranha/bin/load_piranha_into_db.sh
+             05 16 * * 1-5 service piranha stop
+             15 16 * * 1-5 /home/piranha/bin/backup_piranha.sh pm 0
+             20 16 * * 1-5 /home/piranha/bin/backup_piranha.sh peh 0
+             30 18 * * 1-5 service piranha stop-um
+             40 18 * * 1-5 /home/piranha/bin/backup_piranha.sh um 0
+
+
+       configure interctive log directory 
+         mkdir -p /home/piranha/live/monitoring/status/
+       create back-up log directory 
+          mkdir -p /data/piranha_backup
+-----------------Trade back-up logs -----
+          mkdir -p  /data/logs_backup
+
+-----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+
+*)add to db clean script , backup script , ban script 
+---------------------------------------------------
+     add app_db name entry in Trade back up script
+     script location in OPG ---  /home/ansible/trades_backup/create_trades_backup.sh   its in 192.168.101.13 in ansible user ------
+     example take piranha_f9_2  :-
+     mysqldump -u root -h192.168.101.12 -pfatut77 --skip-triggers piranha_f9_2 trades strategy_static_params | gzip -9 > piranha_f9_2.gz  ------ taking piranha_f9_2 db trades back-up
+---------------------------------------------------------------------------------------------- 
+     add app db name  entry in banned.sh
+loaction of script /db_data/cleanUp/banned.sh ----its in root user in 192.168.101.29
+mysql -uroot -pfatut77 -h192.168.101.12 piranha_f9_2 -e"update strategy_lookup_params set valid = 1; update strategy_lookup_params set valid = 0 where symbol1 in ($var) or symbol2 in ($var) or symbol3 in ($var) or symbol4 in ($var);"  -------here piranha_f9_2 is app db name please add entry in cleans script  
+       
+---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+----   add app db name entry in  /db_data/cleanUp/clean_merged_dbs.sh  for db clean-up  , script in 192.168.101.29 in root user 
+ 
+   /db_data/cleanUp/clean_db_new.sh 192.168.101.12 piranha_f9_2           --here  piranha_f9_2 app db name 
+---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+add app db Name in db back-up /db_data/fnoDbBkp.sh  , script in 192.168.101.29 in root user 
+
+    mysqldump -u root -h192.168.101.12 -pfatut77 piranha_f9_2 | gzip -9 > /backup/db_backups_`date "+%Y"`/`date '+%B'`/`date "+%Y%m%d"`/piranha_f9_2.gz     -----here piranha_f9_2 is the app db name 
+--------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+
+
+*Maping app db and user id and db id
+1) first check apps_list in merged_master_db 
+example:- 
+here app id=159 which is map to 192.168.101.159 with using port number 8080 
+ id   | app_ip          | port | name        | include_for_blocking_squareoff | status  | show_orders | info            |
++------+-----------------+------+-------------+--------------------------------+---------+-------------+-----------------+
+|  159 | 192.168.101.159 | 8080 | acceletrade | NO                             | RUNNING | NO          | cpp             |
+
+query for checking app id with app_ip
+    SELECT * FROM apps_list WHERE app_ip='192.168.101.159';
+
+2)check the database_list in merged_master_db
+check and find db is mapping with which id 
+
+example :- i will use piranha_f9_2 db here , 
+query for checking database id of piranha_f9_2 
+         SELECT * FROM database_list  WHERE db_name='piranha_f9_2';
+
++------+----------------+---------+--------------+-------------+-------------+-----------------+-------------+
+| id   | db_ip          | db_port | db_name      | db_username | db_password | db_alias        | terminal_id |
++------+----------------+---------+--------------+-------------+-------------+-----------------+-------------+
+| 1155 | 192.168.101.12 | 3306    | piranha_f9_2 | root        | fatut77     | v3_piranha_f9_2 | 000         |
++------+----------------+---------+--------------+-------------+-------------+-----------------+-------------+
+
+here database id is =1155 is mapped with piranha_f9_2 db , db is running in 192.168.101.12 
+
+
+3)check the userid in users table in merged master db 
+
+example:- 
+finding user info for 60411 user_id 
+
+SELECT * FROM users  WHERE user_id='60411' ;
+
+4)maping of user_id , app_id and db_id 
+   
+
+
+---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+
+
+**********************compile and load drivers for FPGA****************************************************************************************
+copy firmware/ directory from existing piranha app , for pricing setup copy from pricing-app, for Non-Pricing copy from Non-pricing server 
+check the card 
+lspci |grep -i xili
+a1:00.0 Memory controller: Xilinx Corporation Device 7018
+
+-----------------------------------------------------------------------------------------------------------------------------
+##switch to super user 
+sudo su -p
+pdd
+
+cd ../misc/
+
+##install the package_dependency.sh 
+
+sudo apt-get install libnl-dev
+sudo apt-get install libevent-dev
+sudo apt-get install libxml2-dev
+---------------------------------------------------------------------------------------------------------------------------------
+xp
+make clean 
+make 
+pdd
+vim piranha_core.c 
+   #define PCI_DEVICE_ID_XILINX_PCIE 0x7018 ---check the this line and change the card number 
+make clean 
+make
+
+cd ../misc/
+
+###run the scripts piranha_autoinstall.sh
+
+./piranha_autoinstall.sh
+
+###check driver 
+
+find / -name piranha.ko
+ example output:-
+##onboot should load piranha drivers 
+##below both files are match 
+/lib/modules/4.15.0-76-generic/kernel/drivers/pci/piranha.ko
+/home/piranha/firmware/acceletrade-fpga.piranha-fw/driver/piranha.ko
+
+##if both files are not matched 
+cp piranha.ko /lib/modules/4.15.0-76-generic/kernel/drivers/pci/piranha.ko
+
+
+
+
+###after come out super user and reload the drivers 
+##for Old cards 
+pdd
+rr
+kk
+
+##For New Cards 
+
+pdd 
+rr
+kknw
+---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+pricing configuration and non pricing configuration 
+
+Pricing setup 
+
+
+copy the existing pircing tar
+firmware_price.tar.gz 
+tar xvfz firmware_price.tar.gz 
+sudo su -p
+xp
+make clean 
+make 
+pdd
+make clean 
+make  CFLAGS_MODULE='-DPIRANHA_GNE_PRICING'
+
+cd ../misc/
+
+#####run the scripts piranha_autoinstall.sh
+
+./piranha_autoinstall.sh
+
+check driver 
+
+find / -name piranha.ko
+ example output:-
+onboot should load piranha drivers 
+below both files are match 
+/lib/modules/4.15.0-76-generic/kernel/drivers/pci/piranha.ko
+/home/piranha/firmware/acceletrade-fpga.piranha-fw/driver/piranha.ko
+
+if both files are not matched 
+cp piranha.ko /lib/modules/4.15.0-76-generic/kernel/drivers/pci/piranha.ko
+
+
+
+
+after come out super user and reload the drivers 
+########for Old cards 
+pdd
+rr
+kk
+
+################For New Cards 
+
+pdd 
+rr
+kknw
+
+############for Prcing to Non-Pricing 
+sudo su -p
+xp
+make clean 
+make 
+pdd
+make clean 
+make  
+
+cd ../misc/
+
+#####run the scripts piranha_autoinstall.sh
+
+./piranha_autoinstall.sh
+
+####check driver 
+
+find / -name piranha.ko
+## example output:-
+###onboot should load piranha drivers 
+####below both files are match 
+/lib/modules/4.15.0-76-generic/kernel/drivers/pci/piranha.ko
+/home/piranha/firmware/acceletrade-fpga.piranha-fw/driver/piranha.ko
+
+#####if both files are not matched 
+cp piranha.ko /lib/modules/4.15.0-76-generic/kernel/drivers/pci/piranha.ko
+
+
+
+
+after come out super user and reload the drivers 
+###for Old cards 
+pdd
+rr
+kk
+
+####For New Cards 
+
+pdd 
+rr
+kknw
+
+
+hwaddress ether a0:e0:af:45:31:c1 source mac address 
+post-up arp -s 10.32.3.1 84:b2:61:58:86:41 destin mac address 
+
+module a interctive
+module b feed
+
+
+------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+alias for piranha old card 
+
+/home/piranha/.bash_aliases
+alias px='cd /home/piranha/firmware/acceletrade-fpga.piranha-fw'
+alias xb='cd /home/piranha/firmware/acceletrade-fpga.piranha-fw/sw/build'
+alias xp='export XLT_HOME=/home/piranha/firmware/acceletrade-fpga.piranha-fw'
+alias c='sudo dmesg -c'
+alias kk='sudo insmod piranha.ko'
+alias rr='sudo rmmod piranha'
+alias d='sudo dmesg'
+alias pdd='cd /home/piranha/firmware/acceletrade-fpga.piranha-fw/driver'
+alias md='mount -t debugfs none /sys/kernel/debug'
+alias pd='cd /sys/kernel/debug/piranha'
+alias dbg='cd /sys/kernel/debug'
+alias pd0h='cd /sys/kernel/debug/piranha/piranha0/hw'
+alias pd1h='cd /sys/kernel/debug/piranha/piranha1/hw'
+alias pd0sf='cd /sys/kernel/debug/piranha/piranha0/sw/filter'
+alias pd1sf='cd /sys/kernel/debug/piranha/piranha1/sw/filter'
+alias pd0s='cd /sys/kernel/debug/piranha/piranha0/sw'
+alias pd1s='cd /sys/kernel/debug/piranha/piranha1/sw'
+------------------------------------------------------------------------------
+alias for piranha new card app 
+/home/piranha/.bash_aliases
+alias px='cd /home/piranha/firmware/acceletrade-fpga.piranha-fw'
+alias xb='cd /home/piranha/firmware/acceletrade-fpga.piranha-fw/sw/build' 
+alias xp='export XLT_HOME=/home/piranha/firmware/acceletrade-fpga.piranha-fw'
+alias c='sudo dmesg -c' 
+alias kk='sudo insmod piranha.ko'
+alias kkw='sudo insmod piranha.ko tx_wcrc=1'
+alias kknw='sudo insmod piranha.ko tx_wcrc=1 new_card=1'
+alias rr='sudo rmmod piranha'
+alias d='sudo dmesg'
+alias pdd='cd /home/piranha/firmware/acceletrade-fpga.piranha-fw/driver'
+alias md='mount -t debugfs none /sys/kernel/debug'
+alias pd='cd /sys/kernel/debug/piranha'
+alias dbg='cd /sys/kernel/debug'
+alias pd0h='cd /sys/kernel/debug/piranha/piranha0/hw'
+alias pd1h='cd /sys/kernel/debug/piranha/piranha1/hw'
+alias pd0sf='cd /sys/kernel/debug/piranha/piranha0/sw/filter'
+alias pd1sf='cd /sys/kernel/debug/piranha/piranha1/sw/filter'
+alias pd0s='cd /sys/kernel/debug/piranha/piranha0/sw'
+alias pd1s='cd /sys/kernel/debug/piranha/piranha1/sw'
+alias gdf='cd /home/piranha/firmware/acceletrade-fpga.gdf'
+alias gdfd='cd /home/piranha/firmware/acceletrade-fpga.gdf/driver'
+alias gbb='cd /home/piranha/firmware/acceletrade-fpga.gdf/sw/build'
+alias gkk='sudo insmod gdf.ko'
+alias grr='sudo rmmod gdf'
+alias gkkjw='grr; gkk sq_design=400 sq_txchnl_mode=0xFFF'
+alias gkkv='grr; gkk sq_design=400'
+alias sq0h='cd /sys/kernel/debug/sq/sq0/hw'
+alias sq1h='cd /sys/kernel/debug/sq/sq1/hw'
+alias sq0s='cd /sys/kernel/debug/sq/sq0/sw'
+alias sq1s='cd /sys/kernel/debug/sq/sq1/sw'
+
+
+
+ 
+
+
+
+
+
+
+   
+

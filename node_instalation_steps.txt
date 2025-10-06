@@ -1,0 +1,95 @@
+important packages install
+java install
+
+sudo apt-get install openjdk-8-jdk
+
+
+Node install in 
+
+
+Steps to download and install node in ubuntu
+
+Step 1: Download latest or recommended node .tar.xz file from https://nodejs.org/en/
+
+or you can download node version 14.15.5 (.tar.xz file) directly from here ->
+
+
+wget https://nodejs.org/dist/v14.17.2/node-v14.17.2-linux-x64.tar.gz
+https://nodejs.org/dist/v14.15.5/node-v14.15.5-linux-x64.tar.xz
+
+Step 2: Go to the directory in which (.tar.xz file) is downloaded.
+
+In my case --> /Download directory
+
+Step 3: Update System Repositories
+
+sudo apt update
+
+Step 4: Install the package xz-utils
+
+sudo apt install xz-utils
+
+Step 5: To Extract the .tar.xz file
+
+sudo tar -xvf name_of_file
+
+In my case --> sudo tar -xvf node-v14.17.2-linux-x64.tar.gz
+
+Step 6: sudo cp -r directory_name/{bin,include,lib,share} /usr/
+
+In my case --> sudo cp -r node-v14.17.2-linux-x64.tar.gz/{bin,include,lib,share} /usr/
+
+Step 7: Check the node version
+
+node --version
+
+Result In my case -> v14.17.2
+
+Option 2: Change the Global npm Directory
+You can configure npm to use a directory in your home folder for global installations, avoiding the need for sudo:
+
+Create a Global Directory in Your Home Folder:
+
+bash
+Copy code
+mkdir -p ~/.npm-global
+Configure npm to Use This Directory:
+
+bash
+Copy code
+npm config set prefix '~/.npm-global'
+Update the PATH Environment Variable: Add the following to your shell configuration file (~/.bashrc, ~/.zshrc, etc.):
+
+bash
+Copy code
+export PATH=~/.npm-global/bin:$PATH
+Apply the changes:
+
+bash
+Copy code
+source ~/.bashrc
+Retry the Installation: Install pm2 without sudo:
+
+bash
+Copy code
+npm install pm2 -g
+Option 3: Use npx to Run PM2 Without Installation
+You can run pm2 directly using npx without globally installing it:
+
+bash
+Copy code
+npx pm2
+Option 4: Fix Permissions for npm's Default Directory
+If you prefer using the default directory for global installations:
+
+Change Ownership of the Default npm Directory: Replace username with your current user:
+
+bash
+Copy code
+sudo chown -R $(whoami):$(whoami) /usr/lib/node_modules
+Retry the Installation:
+
+bash
+Copy code
+npm install pm2 -g
+

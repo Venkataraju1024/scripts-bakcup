@@ -1,0 +1,8 @@
+grep -i menuentry -A1000 /boot/grub/grub.cfg |grep -i menuentry
+vim /etc/default/grub
+grep "gnulinux-simple-887ff3c2-165a-4afa-91f6-b569a5cb1c4c>gnulinux-4.15.18-112-custom-advanced-887ff3c2-165a-4afa-91f6-b569a5cb1c4c" /etc/default/grub
+update-grub
+update-grub2
+
+
+"gnulinux-simple-a0509c13-1773-4cad-8175-aa0fc85949ae>gnulinux-4.15.18-112-custom-advanced-a0509c13-1773-4cad-8175-aa0fc85949ae"

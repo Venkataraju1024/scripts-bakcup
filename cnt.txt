@@ -1,0 +1,49 @@
+info for card 0
+           TX_NUM_BYTES_L :     0x00004c80    
+           TX_NUM_BYTES_U :     0x00000000    
+           RX_NUM_BYTES_L :     0xa960685b    
+           RX_NUM_BYTES_U :     0x00000017    
+           RX_ERR_FR_FR_L :     0x4780af5d    
+           RX_ERR_FR_FR_U :     0x00000000    
+          RX_BRD_CST_FR_L :     0x00000000    
+          RX_BRD_CST_FR_U :     0x00000000    
+          RX_MUL_CST_FR_L :     0x4780af5e    
+          RX_MUL_CST_FR_U :     0x00000000    
+          RX_CRC_ERR_FR_L :     0x00000000    
+          RX_CRC_ERR_FR_U :     0x00000000    
+       UDP_RX_PKT_COUNT_L :     0x175d5a58    
+       UDP_RX_PKT_COUNT_U :     0x00000000    
+       FLTR_TX_PKT_COUT_L :     0x1630a73d    
+       FLTR_TX_PKT_COUT_U :     0x00000000    
+                       MF :     0x175d4815    
+                       TL :     0x0b4cbc2a    
+                 FLTR_GNE :     0x13fbd8c2    
+
+                   STATUS :     0x00000003    0x00000000    0x00000000    0x00000000    
+             CNT_TICKS_IN :     0x05c9b2ca    0x00000000    0x00000000    0x00000000    
+      CNT_ORDERS_DISABLED :     0x01cdd46a    0x00000000    0x00000000    0x00000000    
+    CNT_ORDERS_UNSENDABLE :     0x00000d8a    0x00000000    0x00000000    0x00000000    
+   CNT_ORDERS_COND_FAILED :     0x1038c8b2    0x00000000    0x00000000    0x00000000    
+      CNT_ORDERS_LULU_NAK :     0x00000000    0x00000000    0x00000000    0x00000000    
+       CNT_ORDERS_OPS_NAK :     0x00000e09    0x00000000    0x00000000    0x00000000    
+         CNT_ORDERS_FIRED :     0x000027c2    0x00000000    0x00000000    0x00000000    
+              IPV4_ADDR_1 :     0x0aec1307    0x00000000    0x00000000    0x00000000    
+           TCP_SRC_PORT_1 :     0x0000545f    0x00000000    0x00000000    0x00000000    
+        TCP_DST_IP_ADDR_1 :     0xac130d7a    0x00000000    0x00000000    0x00000000    
+           TCP_DST_PORT_1 :     0x00002a44    0x00000000    0x00000000    0x00000000    
+    TCP_CONNECT_CONTROL_1 :     0x00000000    0x00000000    0x00000000    0x00000000    
+     TCP_CONNECT_STATUS_1 :     0x00000002    0x00000000    0x00000000    0x00000000    
+
+         NEW_ORDER_PKTS_3 :     0x0ce171d8    0x00000000    0x00000000    0x00000000    
+           CANSEND_PKTS_3 :     0x0000351b    0x00000000    0x00000000    0x00000000    
+            BYPASS_PKTS_3 :     0x00000191    0x00000000    0x00000000    0x00000000    
+            ENABLE_PKTS_3 :     0x000b3d99    0x00000000    0x00000000    0x00000000    
+           CONNECT_PKTS_3 :     0x00000002    0x00000000    0x00000000    0x00000000    
+             START_PKTS_3 :     0x00000001    0x00000000    0x00000000    0x00000000    
+           DROPPED_PKTS_3 :     0x00000000    0x00000000    0x00000000    0x00000000    
+          BYP_FIFO_FULL_3 :     0x00000000    0x00000000    0x00000000    0x00000000    
+       INVALID_TCODE_PKTS :     0x00000000    
+                LOCK_WAIT :     0x000006cb    
+                 SQN_CURR :     0x0cecee50    
+           SQN_LAST_VALID :     0x00000000    
+              SQN_NUM_ERR :     0x00000001

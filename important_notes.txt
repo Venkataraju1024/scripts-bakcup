@@ -1,0 +1,698 @@
+GCIR ID 11782995	Airtel	14-09-2020 OPG BLR-> NSE 	SR- 27547754
+CIR ID 12969272	Airtel	14-09-2020 JMF BLR-> NSE 	SR- 27547954
+
+ACT CIRCUIT ID
+102351899201
+
+TATA 2MB line 
+circuit id 091BENG623033551136
+TATA 4MB Line 
+circuit id 091BANG623033550820
+Spectra
+can (customer account Number) 197070
+FNO STATIC FILES PATH
+
+binary
+cd /faoftp/faocommon/Parameter
+
+CM STATIC FILES PATH 
+
+
+cd common/Varrate
+
+
+id,link,protocol,table_name_for_exchange_seg,server_username,server_password
+1,cme,ftp,cme_info,anonymous,chrome@example.com,
+2,iisl,sftpoverhttps,iis_info,Acceletrade,Acceletrade123,
+3,dgcx,ftp,dgcx_info,eosftp,eos1234,
+4,nsefno,simplehttp,nse_fno,,,
+5,nsecash,simplehttp,nse_cash,,,
+6,sftpmcx,sftpoverhttps,mcxsx_info,1095,Shankar@11,
+7,sftpmcx,sftpoverhttps,mcx_info,12820,Shankar@66,
+8,nse,ftp,nse_cash,09217,Om@66666,
+9,nse,ftp,nse_fno,F09217,Om@66666,
+10,nse,ftp,nse_cds,x09217,Om@66666,
+
+
+
+
+ 163  nohup tar cvzf home.tar.gz /home/ &
+  164  tail -f nohup.out 
+  165  ls -lrt
+  166  du -sh home.tar.gz
+  167  tail -f nohup.out 
+  168  nohup tar cvzf var.tar.gz /var/ &
+  169  tail -f nohup.out 
+  170  nohup tar cvzf usr.tar.gz /usr/ &
+  171  tail -f nohup.out 
+  172  nohup tar cvzf tmp.tar.gz /tmp/ &
+
+
+sudo arp -s 10.1.16.125 AC:CE:7E:65:61:08
+ CANCELLED
+ date format in sql --example 
+ https://www.simplilearn.com/tutorials/sql-tutorial/sql-date-format
+
+
+
+
+FBID01     bid_141_2
+FBID02     bid_141_2
+FBID03     bid_141_3
+FBID04     bid_141_3
+FBID05     bid_141_2
+FBID06     bid_141_3
+SP_1-SP_10 liner_db_141
+
+
+sudo systemctl stop zabbix-agent.service 
+sudo zabbix_agentd -c /etc/zabbix/zabbix_agentd.conf
+sudo systemctl start zabbix-agent.service 
+
+
+print the market book 
+
+java -jar sendThriftMessage.jar 127.0.0.1 9091 Contract.Store. print NSE_HDFCBANK_0_P_138000 2
+sudo java -jar sendThriftMessage.jar 127.0.0.1 9091 Contract.Store. print  NSE_NIFTY_SPD_0_1 5
+
+/home/piranha/bin/thrift_client 9091 Contract.Store. print NSE_AMBUJACEM_0_C_61000 2
+
+
+java -jar sendThriftMessage.jar localhost 9092 acce_piranha.IocUMManager. STOP_TRADING_ALL
+
+running time adding BXC and BXP startegy 
+
+java -jar sendThriftMessage.jar localhost 9092 acce_piranha.IocUMManager. ADD_STRATEGIES BXP
+
+
+check the feed at running Time 
+java -jar sendThriftMessage.jar localhost 9091 acce_feed.FeedAdaptersManager. STATUS_ALL 1 2>/dev/nul
+
+if not able to add strategy in pianha Data access Exception 
+
+ALTER TABLE `strategy_lookup_params`
+	ADD COLUMN `bidding_orb1_leg3_qty_expr` VARCHAR(1000) NOT NULL DEFAULT '0' AFTER `fut_token`,
+	ADD COLUMN `bidding_orb2_leg3_qty_expr` VARCHAR(1000) NOT NULL DEFAULT '0' AFTER `bidding_orb1_leg3_qty_expr`;
+
+
+
+
+94 2300 -CR
+   BFLY -1200
+
+161 2400 CR
+    1600 BFLY
+
+
+scp -r root@132.1.16.223:/home/atpldev/tulsyan/FTPSERVER/data/NSE-FNO/2020_08_27/in/fo_contract_stream_info.csv
+
+
+
+#!/bin/bash -x 
+mysql -uroot -predhat  contracts << EOF
+LOAD DATA LOCAL INFILE '$1' INTO TABLE fo_contract_stream_info FIELDS TERMINATED BY ',' LINES TERMINATED BY '\n' ignore 1 lines (@id,@stream,@strike,@type,@symbol,@expiry,@num,@opt_type) set id=@id, stream=@stream, strike=@strike, type=@type, symbol=@symbol, expiry=@expiry, num=@num, opt_type=@opt_type;
+EOF
+
+
+reloading exsock drivers 
+
+sudo rmmod exasock
+ansible@ubuntu155:~$ sudo rmmod exanic
+ansible@ubuntu155:~$ sudo modprobe exanic
+ansible@ubuntu155:~$ sudo modprobe exasock
+ansible@ubuntu155:~$
+
+
+
+
+ mysql -h "192.168.101.31" -u root -pfatut77 -e "select * from dropcopy_branch.trades where market_type='CM';" >> dropcopy.csv
+ wc -l dropcopy.csv
+ less dropcopy.csv| sed 's/\t/,/g' > out.csv
+ wc -l out.csv
+ less out.csv|cut -d, -f20|grep -v excha|less >> exchange_dropcop_number.txt 
+ less 10092020_09217.txt.gz >> ftp_file.csv
+ awk -F',' 'NR==FNR{F1[$1];next}$22 in F1{print}' /home/venkat/exchange_dropcop_number.txt /home/venkat/ftp_file.csv >> /home/venkat/filter_latest.csv
+ comm -13 /home/venkat/filter_latest.csv /home/venkat/ftp_file.csv >> diffrence_bw_dropcopy_ftp.csv
+ wc -l diffrence_bw_dropcopy_ftp.csv
+
+
+
+awk -F',' '$1 == 132146 || $1 == 132147 || $1 == 132148 || $1 == 132149 || $1 == 132150 || $1 == 242087 || $1 == 242088 || $1 == 242089 || $1 == 242090 {print $0}' FNO_trades_20250120_DC.txt
+
+
+
+
+ step1: scp the mcs file from 20 server to 167 server
+ step2: cd ~/prom_pgm in 167 server
+ step3: sudo ./fpga_pgm -ui -f ~/k7_filter_opt_live.mcs
+ step4: once the programming is done successfully, reboot the server
+
+
+
+
+
+
+
+
+
+
+
+1)For PM setup 
+     *You need pricing or non-pricing configuration: Pricing 
+    * Tap IP: 10.211.136.76
+     * CTCL, BOX-Id ,OPS,NNF-Number: 32759, 7521, 40, 110002001759000
+     *Its Pro or Client: Client, SQPL
+     *I need 2 10G IP for Multicast data, Touchline line data for PEH: 10.211.136.78, 10.211.136.79
+      *which build you need: Didn't understand?
+      *which strategy will you run in this app ..?: CR for stocks, BFLY for BankNifty Options
+       *Which streams should enable ..?: Answer in previous question
+ 2)UM setup 
+    * I need which strategy you need and its count: 2000 strategies. Why do you need count?
+     *I need a piranha DB, which map to 191 server: Create a DB
+
+
+-rwxrwxr-x 1 piranha piranha   352448 Oct 19 22:52 libsoci_mysql.so.3.2.2
+-rwxrwxr-x 1 piranha piranha  1403458 Oct 19 22:52 libsoci_core.so.3.2.2
+-rw-r--r-- 1 piranha piranha  3359328 Oct 19 22:54 libmysqlclient.so.18
+
+sudo cp libmysqlclient.so.18  /usr/lib/x86_64-linux-gnu/
+sudo cp  libsoci_mysql.so.3.2.2 libsoci_core.so.3.2.2 /usr/local/lib64/
+sudo cp libzlog.so.1.2 /usr/local/lib/libzlog.so.1.2
+
+sudo cp /home/piranha/libmysqlclient.so.18 /usr/lib/x86_64-linux-gnu/libmysqlclient.so.18 ;sudo cp /home/piranha/libsoci_mysql.so.3.2.2 /usr/local/lib64/libsoci_mysql.so.3.2.2 ; sudo cp /home/piranha/libzlog.so.1.2 /usr/local/lib/libzlog.so.1.2
+
+
+/root/kuncham/piranha
+ ansible-playbook piranha_user_create.yml --extra-vars "host=192.168.101.174"
+
+ansible-playbook user-dir-structure.yml --extra-vars "user=piranha host=192.168.101.174"
+
+ansible-playbook piranha_build.yml --extra-vars "build=acce-hft-main-2.6.0_LTP_2.2.2 
+
+#delete directory
+find /mnt/apps_ui_logs_backup/MCX -mindepth 1 -maxdepth 1 -type d -name '2025_01_*' -exec rm -rf {} \;
+
+
+
+
+https://www.youtube.com/c/DigitalAcademyOnline
+
+
+
+nmap -sP 192.168.101.0/24 > /tmp/nmap.txt
+grep "Host" /tmp/nmap.txt| cut -d' ' -f2 > /tmp/ip.txt
+for i in $(cat /tmp/ip.txt); do echo $i ; mac=`nmap -sP $i | grep MAC | cut -d' ' -f3`; echo $i,$mac >> /tmp/ip-mac.txt; done
+
+/home/ansible/user_orders_trades/asp_ops.sh
+
+
+
+HOW TO GIVE ONLY SELECT ACCESS TO PARTICULAR USER IN ,MYSQL FOR A PARTICULAR DATABASE?
+GRANT SELECT  ON rabbitmq_consolidated_trades.* TO 'rohit'@'%' identified by 'welcome123';
+
+
+
+startpos on 13
+mysql -uroot -pfatut77 strategy_position_rms -e"truncate table margin_tracking;"
+after that check todaynodedump
+then check contracts latest or not.
+after that start the app. nohup ./STRATPOS.sh &
+
+
+User:atpldev
+Password:@tplD3v@098
+
+
+whenever you see 1062 error while adding strategy, run this command on the db - 
+
+select max(strategy_id) as st, (select max(strategy_id) from strategy_positions) as sp, (select max(strategy_id) from strategy_rms_params) as rms, (select max(strategy_id) from strategy_runtime_params) as runtime, (select max(strategy_id) from strategy_parameters) as parameters from strategy_static_params;
+
+
+
+sudo apt-get update
+
+sudo apt-get install libxrender1 libxtst6 libxi6
+
+
+head -1 piranha.2020-11-24.log  |  cut -d, -f9,26,31,36
+StrategyName,OrderQty1,OrderQty2,OrderQty3
+
+ 0x01011101   here 011 101 
+take 2 at a time
+so 8c, 09, 09, 09
+first 2 always ignore
+so it can be 00 or 01 or 80 or 8c or 08 or literally anything
+next 3 sets of 2 should be having the LSB as 1
+which means 01 or 09 both are fine
+
+
+build compiled with which exanic version how to check ?
+strings acce-hft-main-2.6.0 | grep -i "DEXA"
+
+-DEXA_1.7.2;-g;-DPROFILING_LEVEL=1;-DDISABLE_RMS;-DENABLE_TICK_QUEUE;-DENABLE_PEHLIB
+
+
+Mostly i am sending mail for 3 cases.
+
+1. Power on server by just pressing power button. ( if we powered off server manually means we can send this)
+
+2. Reboot server (If server went down automatically means, we dono whether the server is powered off or it is stucked in-between so we send reboot mail) 
+
+3. Hard reboot server. (If the server is not coming up even after reboot means we are sending this)
+
+head -1 piranha.2020-11-24.log  |  cut -d, -f9,26,31,36
+
+
+
+
+select dropcopy_branch db.
+select u.user_id, u.login_id, u.broker, u.`client`, u.server_name, u.username, c.ctcl, c.`type`,. c.client_code  from  acceletrade_merged_master.users as u INNER JOIN dropcopy_branch.ctcl_mapping as c on u.user_id=c.user_id;
+
+
+When the platform log is more than 20GB, truncate the file using the below command. Run it only on 22 Server and not on other servers.
+
+echo /dev/null > platform.2020-05-13.log
+
+how to get s3 bucket location.
+aws s3api get-bucket-location --bucket sq-marketdatauploads --profile new_ops_rw
+{
+    "LocationConstraint": "ap-south-1"
+}
+
+
+acl's on bucket
+
+
+aws s3api get-bucket-acl --bucket sq-marketdatauploads-old-ap-southeast-1 --profile new_ops_rw                                                 
+{
+    "Grants": [
+        {
+            "Permission": "FULL_CONTROL",
+            "Grantee": {
+                "ID": "f1f3cc4590398f5da302320d4c239aef0bc13f1f6e5cb0eea5c0c0675b3caab1",
+                "DisplayName": "pm.arun",
+                "Type": "CanonicalUser"
+            }
+        }
+    ],
+    "Owner": {
+        "ID": "f1f3cc4590398f5da302320d4c239aef0bc13f1f6e5cb0eea5c0c0675b3caab1",
+        "DisplayName": "pm.arun"
+    }
+}
+-------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+To generate CDS contracts
+
+before start check:
+=>git log --pretty=oneline
+First line as to be:
+   "8568100ecbc87b81910aed9d4249d24869212d3c (HEAD -> update_calendar) Revert "NSECDS: Support Spread weekly future contracts"
+=> git reset -hard HEAD^
+=> git log --pretty=oneline
+   "0828aa123cf11af9a00092be4c2f8ab524f60f24 NSECDS: Support Spread weekly future contracts"
+=> $HOME/contracts_cron.sh nsecds
+=> git revert HEAD
+    "8568100ecbc87b81910aed9d4249d24869212d3c (HEAD -> update_calendar) Revert "NSECDS: Support Spread weekly future contracts"
+[8:14 PM] ambresh  [9:22 PM]
+Ignore the commit I'd...
+
+cd /home/contracts/work/gits/contract_management/
+git reset --hard HEAD^
+$HOME/contracts_cron.sh nsecds
+git revert 56b30555647
+------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+
+
+
+https://quantra.quantinsti.com/startCourseDetails?cid=66&section_no=1&unit_no=2#course_type=paid&unit_type=Video
+
+
+Next time when all counters are 0xffffffff, you can try resetting the PCie bus using the below command twice:
+echo 1 > /sys/bus/pci/devices/0000\:01\:00.0/reset
+lspci | grep Xil will give you the pcie number as it will e different for different systems...
+
+
+defalt encryption password 900150983cd24fb0d6963f7d28e17f72
+
+
+sudo tcpdump -i any port 8080 or port 3306 -s 0 -w 159um.pcap
+
+
+sudo innotop -uroot -pfatut77
+
+
+UPDATE userid_dbid_appid_map set database_id=32,app_id=20 WHERE(database_id='2218' AND app_id='2218')
+
+user id password
+Master_password  : = BlueWaffle to  ooge11Lyon  ans Iml4dri5 new admin password klmt09xs
+SELECT MD5('klmt09mxn')  new password ThorCandyArk
+a213ac46e8f7c81358291d22acefd235
+SELECT MD5('ThorCandyArk') 
+SELECT MD5('CandyArkDead')
+'BlueCandyWaffle'
+defalut_password : = abcd
+
+0psAdm!n
+
+ ps -o psr -p `ps -ef | grep acce-hft-main-2.6.0 | grep UM|awk '{print $2}'`|grep -v PSR
+
+sudo java -jar sendThriftMessage.jar localhost 9091 AUTOCR_Master. RISK_REDUCTION
+sudo java -jar sendThriftMessage.jar localhost 9091 AUTOCR_Master. NORMAL
+
+BETTER_ENUM(InteractiveAdapterErrorCode, uint32_t, None = 0,
+            InteractiveAdapterNotReady = 10,
+            InteractiveAdapterThrottlingError = 11, OrderTypeNotSupported = 12,
+            InteractiveAdapterMarketSegmentNotFound = 13,
+            InteractiveAdapterTraderInfoNotFound = 14,
+            InteractiveAdapterBusinessLevelReject = 15,
+            InteractiveAdapterSessionLevelReject = 16,
+            InteractiveAdapterPendingRequestConfirmation = 17,
+            DummyOrder = 18,
+            DprLimitBreach = 19)
+
+
+echo 0 | sudo tee /sys/devices/system/cpu/cpu1/online
+
+To enable it, use this command:
+
+echo 1 | sudo tee /sys/devices/system/cpu/cpu1/online
+
+observm 198 credentianl
+admin
+observadmin
+
+
+ LLDP  command will get return ouput when it connected to L3
+
+ sudo tcpdump -i eth0 ether proto 0x88cc -vvv -c1
+
+
+grep -A10000 submenu /boot/grub/grub.cfg |grep menuentry
+
+viexport http_proxy=http://132.1.16.1:3128
+export https_proxy=http://132.1.16.1:3128
+export ftp_proxy=ftp://132.1.16.1:3128
+
+
+
+To Install Java
+
+Login to 192.168.101.11
+
+Step 1:
+
+cd /root/mukul/operations/playbooks/java_installation/
+
+
+Step2:
+
+
+ansible-playbook install_java.yml --extra-vars "host=192.168.101.80"
+
+
+change the ip on where you want to install it
+
+
+mysql -h 192.168.101.98 –u root –p  piranha_g10_4 < piranha_g10_4
+
+validating xml file 
+xmlstarlet val -e file_name
+
+
+FPGA-X3 DSFPs-Channel Mapping
+Up Ports        Channel
+P2                    0
+P3                    1
+
+Down Ports   Channel
+P2                     2
+P3                     3
+
+
+
+  174  sudo apt install rabbitmq-server 
+  175  sudo rabbitmqctl status
+  176  rabbitmqctl add_user test1 test1
+  177  sudo rabbitmqctl add_user test1 test1
+  178  sudo rabbitmqctl set_user_tags test1 administrator
+  179  sido rabbitmqctl set_permissions -p / test1 ".*" ".*" ".*"
+  180  sudo rabbitmqctl set_permissions -p / test1 ".*" ".*" ".*"
+  181  sudo rabbitmq-plugins enable rabbitmq_management
+  182  cd kafka_2.13-3.0.0/
+  183  ls -lrt
+  184  screen -ls
+  185  screen -S zookeeper
+  186  screen -S broker
+  187  screen -ls
+  188  disown -h
+  189  sudo apt install  python3-confluent-kafka 
+
+
+xb
+sudo ./gdf_isp <primary_mcs> <secondary_msc> 0x4800
+
+for U50 cards
+./gdf_isp_new u50 u50_p3.1_latest_r60251006.mcs 
+
+sudo ./gdf_isp_multi_no_iprog U50 u50_32streams_v3.1_live_r60051409.mcs fast 0 
+                                                                             (image) 
+
+
+Colo Proxy useage
+export https_proxy=http://132.1.16.1:3128
+export http_proxy=http://132.1.16.1:3128
+npm config set https-proxy http://132.1.16.1:3128
+sudo pip3 install  package_name --proxy=https://132.1.16.1:3128
+wget -e user_proxy=yes -e http://132.1.16.1:3128 url
+wget -e use_proxy=yes -e http://132.1.16.1:3128 ur
+
+chmod 755 /etc/udev/rules.d/59-net.ring.rules
+sudo udevadm control --reload-rules && udevadm trigger
+
+
+ip pim rp-address 172.19.1.201 group-list 239.70.70.49/32
+ip pim rp-address 172.19.1.201 group-list 239.70.70.50/32
+
+ip pim rp-address 172.19.1.101 group-list 239.70.70.39/32
+ip pim rp-address 172.19.1.101 group-list 239.70.70.40/32
+
+
+sudo route add -net 192.168.101.0 netmask 255.255.255.0 gw 132.1.16.254
+
+
+ptp is workking fine on 92 @Venkatarajau just check all servers and only enable SW ptp, Change ptp4.conf and run the below commands blindly no problem. Please refer 92 server.
+after config change run daemon-reload
+
+
+sudo systemctl daemon-reload
+sudo systemctl stop ntp.service
+sudo systemctl disable ntp.service
+sudo systemctl stop systemd-timesyncd
+sudo systemctl disable systemd-timesyncd
+sudo systemctl stop phc2sys.service
+sudo systemctl disable phc2sys.service
+
+Finally, enable and start ptp.
+
+sudo systemctl enable ptp4l.service
+sudo systemctl start ptp4l.service
+
+
+
+NOTE: Please do not make any changes to 161 server.
+
+SW PTP Config 
+
+
+# SW timestamping
+ExecStart=/bin/bash -c "/usr/sbin/ptp4l -f /etc/linuxptp/ptp4l.conf -s -i eth3 -q -m -S 2>&1 | ts >> /var/log/ptp4l.console.log"
+
+
+
+
+
+For easy findings, do
+ps -ef|grep -i ptp
+
+you will see capital S letter in config, that means it is running SW ptp,...
+
+do not miss to run the above-given commands. if don't stop those unwanted services properly, time sync wont work.
+
+after ptp restart, please wait for 10 to 15min to get sync.
+
+
+
+nmap -sP 192.168.101.0/24|grep Nmap|cut -d' ' -f5 >used_ip_feb1.csv
+
+
+#!/bin/bash
+
+for i in $(cat ~/ip_c6.txt)
+do
+	ssh ansible@$i ip a|grep 10.230 >> ~/c6_10GIP.txt
+done
+
+python2.7 -m pip install pandas --proxy 132.1.20.10:3128
+python2.7 -m pip install pytz --proxy 132.1.16.1:3128
+python2.7 -m pip install datetime --proxy 132.1.20.10:3128
+
+python -m pip install SqlAlchemy==1.4.0  --proxy 132.1.16.1:3128
+python -m pip install -r ~/requirements.txt --proxy=http://132.1.16.1:3128
+
+view state 
+
+({selected:null,field:"[{name:\"activeStatus\",width:21,autoFitWidth:true},{name:\"childUserId\",width:20},{name:\"futLtp\",width:48},{name:\"orb1ImplDelta\",width:53},{name:\"orb2ImplDelta\",width:53},{name:\"strategy\",width:271},{name:\"Quad1orb1Param1\",width:51},{name:\"Quad1orb1Quantity\",width:37},{name:\"Quad1tradedQty1\",width:56},{name:\"Quad1adParam1\",width:43},{name:\"Quad1orb2Param1\",width:48},{name:\"Quad1orb2Quantity\",width:38},{name:\"Quad1tradedQty2\",width:46},{name:\"Quad1adParam2\",width:49},{name:\"posNetDq\",width:37},{name:\"posNetMq\",width:49},{name:\"update\",width:66},{name:\"orb1FailedQ\",width:20},{name:\"orb2FailedQ\",width:20},{name:\"costing\",width:46},{name:\"hide\",width:21,autoFitWidth:true}]",sort:"({fieldName:null,sortDir:true})",hilite:null,group:""})
+
+
+
+
+interface Vlan822
+  description ##### INTRACTIVE VLAN ######
+  no shutdown
+  ip address 10.230.21.129/25
+  ip pim sparse-mode
+  ip igmp version 2
+  ip igmp query-interval 60
+  ip arp 10.230.21.130 ACCE.7E65.0C08
+  ip arp 10.230.21.143 ACCE.343D.A808
+  ip arp 10.230.21.146 643F.5F01.FC19
+  ip arp 10.230.21.149 ACCE.7E65.0C08
+
+
+exanic-fwupdate -d exanic1 exanic_x10_20180409.fw
+exanic-fwupdate -r
+exanic-fwupdate -d exanic_x10_20180409.fw
+exanic-fwupdate exanic_x10_20210604.fw
+
+
+[3:22 pm, 15/07/2022] Sriharsha_acceletrade: source .cshrc
+[3:22 pm, 15/07/2022] Sriharsha_acceletrade: vivado -source vivado_lab_u50_u55n.tcl -mode batch
+
+
+imprtant commands
+sh int vlan 308
+sh int status
+sh ip int brie
+
+adding arp entry 
+
+1)config terminal
+2)interface vlan822
+3)ip arp 10.230.21.130 ACCE.7E65.0C80
+
+
+
+#REGEX,date(mm-dd-yyyy) before,qty multiplier, strike multiplier, price multiplier,settlement,nameChange,dividend
+BEL,14092022,3,1/3,1/3,0,0,0
+
+
+cd STRATPOS/
+ cp oldtradefile/consolidated_trades_20220728.txt positionfile/g_july.txt temp/
+ python ~/scripts_for_rms/generatePosition.py temp/ ~/STRATPOS/contractFiles/NSE_FNO_CONTRACT_MASTER.csv > positionfile/g_Aug.txt
+  mv oldtradefile/consolidated_trades_20220728.txt positionfile/g_july.txt backuptrades/consolidated/20220728/
+
+python ~/scripts_for_rms/corporateAction.py RECLTD positionfile/recltd_adjust_g_Aug.txt contractFiles/NSE_FNO_CONTRACT_MASTER.csv > positionfile/recltd_adjust_g_Aug.txt
+
+
+vim /usr/share/zabbix/include/defines.inc.php
+
+
+Does anyone know why my hostname keeps being changed when I reboot it? I’m using this command:
+
+sudo hostnamectl set-hostname aml-s905x-comp1
+/etc/cloud/cloud.cfg
+
+
+
+
+
+
+/usr/share/zabbix/include/defines.inc.php
+
+
+
+
+
+---for checking hyperthreading is enbled or not
+printf 'Hyperthreading ';sed -e s/1/enabled/ -e s/0/disabled/ /sys/devices/system/cpu/smt/active
+
+was define('ZBX_MAX_TABLE_COLUMNS', 50);
+
+now define('ZBX_MAX_TABLE_COLUMNS', 500);
+
+
+lsusb 
+sudo apt-get install ifuse 
+ifuse
+mkdir ~/iphone
+ifuse ~/iphone
+
+
+If you're not happy with leaving an older version somewhere, then simply open the file at /var/lib/cloud/seed/nocloud-net/user-data, and change your hostname at the line:
+
+hostname: cm-lc-nc
+
+
+telnet 192.168.101.53  10401
+getRank -c NSECM_PARACABLES -o 1200000000002703
+
+telnet 192.168.101.53  10409
+
+@opsfolk. 
+--> Navigate to /home/aditya/ using the superpowers granted to you by ansible/opsadmin.
+--> Go to /home/aditya/phabricator-2019.50-0
+--> Run ./ctlscript.sh start
+
+Some additional work. Please set up a zabbix monitor for output of ./ctlscript.sh status
+
+redis instaltion
+https://www.digitalocean.com/community/tutorials/how-to-install-redis-from-source-on-ubuntu-18-04
+https://www.digitalocean.com/community/tutorials/how-to-install-and-secure-redis-on-ubuntu-18-04
+
+confluent instalation
+https://docs.confluent.io/4.0.1/installation/installing_cp.html#debian-and-ubuntu
+
+switch mac address 
+show mac address-table vlan 100
+
+
+TRUNCATE dropcopy.trades;
+TRUNCATE dropcopy_branch.trades;
+TRUNCATE dropcopy_test.trades;
+
+when user went Risk Reduction Mode
+
+#SELECT strategy_id FROM strategy_static_params WHERE user_id = 31427;
+UPDATE strategy_rms_params SET orb1_qty_hv = 20, orb2_qty_hv= 20 where  strategy_id IN ()
+
+
+permissin check
+
+stat -c "%a %n" 20230907-NSECDS-CONTRACTMASTER.csv
+
+
+
+zabbix_get -s 192.168.101.90 -p 10050 -k "net.udp.listen[15013]"
+
+config port A15 packet-dump raw|tcpdump -r - -n -vvv -x
+
+grep FUTSTK /tmp/NSE_FNO_CONTRACT_MASTER.csv | grep ",20250731," | awk -F',' '{if (($44 == "15" || $44 == "18" || $44 ~ /^[A-Za-z]/) && substr($4,1,1) ~ /^[BEJKIF]$/) print substr($4,1,1)}'|sort -u|paste -sd","
+
+grep FUTSTK /tmp/NSE_FNO_CONTRACT_MASTER.csv | grep ",20250731," | awk -F',' '{if (($44 == "15" || $44 == "18" || $44 ~ /^[A-Za-z]/) && substr($4,1,1) ~ /^[BEJKIF]$/) print substr($4,1,1)}'|wc -l|paste -sd","
+
+grep FUTSTK /tmp/NSE_FNO_CONTRACT_MASTER.csv | grep ",20250731," | awk -F',' '{if (($44 == "17" || $44 == "18" || $44 ~ /^[A-Za-z]/) && substr($4,1,1) ~ /^[NTUWMY]$/) print substr($4,1,1)}'|sort -u|paste -sd","
+M,N,T,U,W,Y
+
+grep FUTSTK /tmp/NSE_FNO_CONTRACT_MASTER.csv | grep ",20250731," | awk -F',' '{if (($44 == "17" || $44 == "18" || $44 ~ /^[A-Za-z]/) && substr($4,1,1) ~ /^[NTUWMY]$/) print substr($4,1,1)}'|wc -l
+
+
+cpu utlization 
+
+mpstat 1 1 | awk '/Average:/ && $12 ~ /[0-9.]+/ {print 100 - $12}'
+
+sed -i '1 r /tmp/new_lines.txt' gen_filter.sh
+
+
+CPUCOUNT=$(/usr/bin/lscpu | grep -w "CPU(s):" | grep -v NUMA | awk -F':' '{print $2}' | xargs)
+mpstat -P ALL 1 1 | awk -v cores="$CPUCOUNT" '/Average/ && $2 ~ /[0-9]/ {usage+=$3+$5} END {print "Normalized CPU Usage: " usage/cores "%"}'
+Normalized CPU Usage: 83.1683%

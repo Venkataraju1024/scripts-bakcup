@@ -1,0 +1,28 @@
+##########################master clenup if client code is changed ######################################################################
+
+UPDATE aliases SET pan='AADCC0475B', settlor='90234',accountNumber='BCT1' WHERE alias BETWEEN 176 AND 189;
+UPDATE engines_list SET strategy_count=0  WHERE group_id IN (SELECT group_id FROM userid_groupid_map WHERE user_id IN(SELECT user_id FROM users WHERE user_id BETWEEN 161 AND 180));
+DELETE  FROM userid_rowid_componentid_lookup WHERE user_id BETWEEN 161 AND 180;
+DELETE  FROM userid_rowid_strategyid_map WHERE user_id BETWEEN 161 AND 180;
+
+
+################################################for apps db ################################################################################
+TRUNCATE bidding_cycle;
+TRUNCATE logging_table;
+TRUNCATE message_notifier; 
+TRUNCATE strategy_trades;
+TRUNCATE trades;
+TRUNCATE trades_detail;
+TRUNCATE triggered_trades;
+TRUNCATE orders;
+TRUNCATE strategy_contract_positions;
+TRUNCATE requests;
+TRUNCATE schema_version;
+delete from strategy_runtime_params where strategy_id in (select strategy_id from strategy_static_params where user_id BETWEEN 161 AND 180);
+delete from strategy_rms_params where strategy_id in (select strategy_id from strategy_static_params where user_id BETWEEN 161 AND 180);
+delete from strategy_positions where strategy_id in (select strategy_id from strategy_static_params where user_id BETWEEN 161 AND 180);
+delete from strategy_parameters where strategy_id in (select strategy_id from strategy_static_params where user_id BETWEEN 161 AND 180);
+delete from strategy_lookup_params where strategy_name in (select strategy_name from strategy_static_params where user_id BETWEEN 161 AND 180);
+delete from strategy_trades_month where strategy_id in (select strategy_id from strategy_static_params where where user_id BETWEEN 161 AND 180);
+delete from strategy_static_params where user_id BETWEEN 161 AND 180;
+delete from strategy_contract_positions_month where user_id BETWEEN 161 AND 180;

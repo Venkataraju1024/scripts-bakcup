@@ -1,0 +1,24 @@
+228  sudo umount /home/prod
+  229  sudo lsof +D /home/prod
+  230  sudo umount /home/prod
+  231  ls /home/prod
+  232  df -h
+  233  sudo mount /dev/sda3 /home/prod
+  234  sudo lvdisplay
+  235  df -h
+  236  sudo lvdisplay
+  237  sudo vgchange -ay
+  238  sudo lvdisplay
+  239  df -h
+  240  sudo lvdisplay
+  241  sudo mount -a
+  242  df -h
+  243  sudo lvdisplay
+  244  rsync -avz ansible@192.168.101.133:~/backup/ /home/prod/
+  245  ls -lr
+  246  ps -ef|grep -i rsync
+  247  ls -lrt /home/prod/
+  248  sudo chown -R prod:prod /home/prod
+  249  ls -lrt /home/prod/
+  250  sudo chmod -R 755 /home/prod
+

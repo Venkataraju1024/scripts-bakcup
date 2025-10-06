@@ -1,0 +1,46 @@
+hostname EXABLAZE-CC1
+management address static 192.168.101.19 255.255.255.0
+auto-config enable
+session-timeout 600
+port A1
+  description NSE_PRI_UPLINK
+patch B1 B3
+tap B1 B10
+tap B1 B11
+tap B1 B12
+tap B1 B13
+tap B1 B14
+tap B1 B15
+tap B1 B16
+tap B1 B2
+tap B1 B4
+tap B1 B5
+tap B1 B6
+tap B1 B7
+tap B1 B8
+tap B1 B9
+mux MY_MUX_OE
+  mode raw
+  no mac-address-learning
+  port upstream A1
+  port A10
+  port A11
+  port A12
+  port A13
+  port A14
+  port A15
+  port A16
+  port A2
+  port A3
+  port A4
+  port A5
+  port A6
+  port A7
+  port A8
+  port A9
+  igmp snooping version 2
+module X
+  function mux
+telnet enable
+http enable
+

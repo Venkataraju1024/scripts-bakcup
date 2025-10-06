@@ -1,0 +1,28 @@
+delete from strategy_parameters where strategy_id in (select strategy_id from strategy_static_params where visible = 0);
+delete from strategy_rms_params where strategy_id in (select strategy_id from strategy_static_params where visible = 0);
+delete from strategy_runtime_params where strategy_id in (select strategy_id from strategy_static_params where visible = 0);
+delete from strategy_positions where strategy_id in (select strategy_id from strategy_static_params where visible = 0);
+delete from strategy_static_params where visible = 0;
+delete from strategy_lookup_params where strategy_name not in (select distinct(strategy_name) from strategy_static_params);
+
+
+
+
+
+
+
+
+
+
+delete from strategy_parameters 
+	where strategy_id in 
+		(select strategy_id from strategy_positions where net_qty_month =0 and net_qty = 0 
+                 and 
+		 strategy_id in (select strategy_id from strategy_static_params where visible = 0)
+		 );
+		 
+delete from strategy_rms_params where strategy_id in (select strategy_id from strategy_positions where net_qty_month =0 and net_qty = 0 and strategy_id in (select strategy_id from strategy_static_params where visible = 0));
+delete from strategy_runtime_params where strategy_id in (select strategy_id from strategy_positions where net_qty_month =0 and net_qty = 0 and strategy_id in (select strategy_id from strategy_static_params where visible = 0));
+delete from strategy_positions where strategy_id in (select strategy_id from strategy_positions where net_qty_month =0 and net_qty = 0 and strategy_id in (select strategy_id from strategy_static_params where visible = 0));
+delete from strategy_static_params where strategy_id in (select strategy_id from strategy_positions where net_qty_month =0 and net_qty = 0 and strategy_id in (select strategy_id from strategy_static_params where visible = 0));
+delete from strategy_lookup_params where strategy_name not in (select distinct(strategy_name) from strategy_static_params);

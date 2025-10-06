@@ -1,0 +1,77 @@
+VenkatAmmu@123
+
+What is IAM?
+
+AWS IAM is a service that lets you control access to AWS resources securely. With IAM, you can:
+
+Create users for people or applications.
+
+Assign permissions to control who can access what.
+
+Manage roles for temporary access.
+
+Use policies to define fine-grained access rules.
+
+Key Components of IAM
+
+Users
+
+Represents a person or application.
+
+Can have credentials: passwords, access keys, or both.
+
+Example: venkat_admin user.
+
+Groups
+
+A collection of users.
+
+Easier to manage permissions for multiple users.
+
+Example: Developers group with S3 read/write access.
+
+Roles
+
+Temporary permissions that can be assumed by users, applications, or AWS services.
+
+Common for EC2 instances or Lambda functions.
+
+Example: EC2 role with S3 access.
+
+Policies
+
+JSON documents that define permissions.
+
+Can be attached to users, groups, or roles.
+
+Example:
+
+{
+  "Version": "2012-10-17",
+  "Statement": [
+    {
+      "Effect": "Allow",
+      "Action": "s3:*",
+      "Resource": "*"
+    }
+  ]
+}
+
+
+Access Keys
+
+Used for programmatic access (CLI, SDKs).
+
+Consists of Access Key ID and Secret Access Key.
+
+Best Practices
+
+Use groups to assign permissions instead of individual users.
+
+Enable MFA (Multi-Factor Authentication) for extra security.
+
+Follow least privilege principle: only give the permissions necessary.
+
+Use roles for applications and services instead of embedding credentials.
+
+Rotate access keys regularly.

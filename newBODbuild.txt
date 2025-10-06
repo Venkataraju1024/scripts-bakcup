@@ -1,0 +1,5 @@
+usage of new clenaup scripts 
+python3.6 NewBlazeClenaup.py  blaze_app_7 blaze_master_new 132.1.16.131 /tmp/mysql_clenaup.log
+
+for master clenaup
+python3.6 NewBlazeMasterCleanup.py blaze_master_new 132.1.16.131 /tmp/mysql_clenaup.log 

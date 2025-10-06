@@ -1,0 +1,54 @@
+SELECT * FROM userid_rowid_componentid_lookup WHERE user_id IN (SELECT user_id FROM userid_groupid_map WHERE group_id=5);
+SELECT * FROM userid_rowid_strategyid_map WHERE user_id IN (SELECT user_id FROM userid_groupid_map WHERE group_id=5);
+SELECT DISTINCT(db_name) FROM engines_list WHERE group_id=5;
+UPDATE engines_list SET strategy_count=0 WHERE group_id=5;
+UPDATE aliases SET pan='ABFFR0584C', settlor='Y08930000076',accountNumber='BRA1' WHERE alias BETWEEN 301 AND 325;
+pm2 start getData.js --name getData --namespace dev --log /home/prod/.pm2/logs/getData.log --log-date-format 'YYYYMMDD HH:mm:ss.SSS'
+
+for i in $(cat lists/db_test.list); do echo $i; mysql -h192.168.101.43 -uroot -pfatut77 $i -e "ALTER TABLE strategy_static_params ENGINE=INNODB, CHANGE COLUMN strategy_id strategy_id BIGINT(50) NOT NULL AUTO_INCREMENT AFTER group_id;"; done
+
+for i in $(cat lists/db_test.list); do echo $i; mysql -h192.168.101.43 -uroot -pfatut77 $i -e "ALTER TABLE strategy_static_params ENGINE=INNODB, CHANGE COLUMN strategy_id strategy_id BIGINT(50) NOT NULL AUTO_INCREMENT AFTER group_id;"; done
+
+if you created new databse add in db enret in below list  
+/home/prod/BlazeBodScripts/lists/db_live.list
+
+
+  cd BlazeBodScripts/lists/
+   cd BlazeBodScripts/
+ pm2 stop all 
+ cd
+ cd confluent-7.3.1/
+ ./start_confluent.sh 
+ source export_vars.sh 
+ cd ../BlazeBodScripts/
+ cd lists/
+ ksql -f ksql_live.list
+ ksql
+ ./runBlazeInMarket.sh 
+
+
+
+checking redis
+redis-cli 
+127.0.0.1:6379> keys *
+
+
+
+ksql restart during market hours
+
+How to restart ksql in between market.
+PATH : /home/prod/confluent-7.3.1
+Logout all users
+Stop pm2 micro-services
+Kill  ksql process
+ps -aef | grep ksql-server.properties
+Take previous logs backup
+Start ksql service
+nohup /home/prod/confluent-7.3.1/bin/ksql-server-start /home/prod/confluent-7.3.1/etc/ksqldb/ksql-server.properties &> <current logs directory>/ksql-server.stdout &
+
+
+pm2 start ksqlSocket.js --name ksqlSocketTest --namespace test --log /home/prod/.pm2/logs/ksql_socket_test.log --log-date-format 'YYYYMMDD HH:mm:ss.SSS'
+
+pm2 start ksqlGet.js --name ksqlGetTest --namespace test --log /home/prod/.pm2/logs/ksql_get_test.log --log-date-format 'YYYYMMDD HH:mm:ss.SSS'
+
+

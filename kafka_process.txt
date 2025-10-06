@@ -1,0 +1,85 @@
+1RUNNING SYSTEM config:
+  Rabbit mq is running on 98
+  Kafka running on 98 
+  Rmq to kafka process running on 98 
+  Kafka to file and DB data running on 24
+    DB writing trades are in 171
+    DB users reference in 31
+    File generation in 24
+
+
+Restarting process steps; 
+steps to cleanup samba_opt
+
+1) stop running process 98
+  ps -ef | grep rmqToKafka
+
+  kill -9 <pid>  // rmqToKafka
+
+2) stop running process 24
+  ps -ef | grep checkProcess2
+
+  kill -9 <PID> // checkProcess2
+
+3) purge kafka queue web
+
+  http://192.168.101.98:15672/#/queues
+  test1
+  test1
+
+  purge kafka queue
+
+4) truncate trades table on 171
+  TRUNCATE trades;
+
+mysql -h192.168.101.171 -uroot -pfatut77 rabbitmq_consolidated_trades_98 -e "truncate table trades"
+
+5) clear kafka topic on 98
+  cd /home/ansible/kafka_2.13-3.0.0/bin
+ 
+  ./kafka-topics.sh --bootstrap-server 192.168.101.98:9092 --delete --topic   consolidated_hprms_exchange_test_kafka
+
+6) create kafka topic on 98
+  ./kafka-topics.sh --create --bootstrap-server 192.168.101.98:9092 --replication-factor 1 --partitions 1 --topic consolidated_hprms_exchange_test_kafka
+
+
+./kafka-run-class.sh kafka.tools.GetOffsetShell --broker-list 192.168.101.98:9092 --topic consolidated_hprms_exchange_test_kafka
+
+7) start rmq to kafka on 98
+
+  cd /home/ansible/samba_opt/rabbitMqToKafka
+ 
+  run
+  ./start_rmqNode.sh
+
+8) take backup of old log file on 24
+   cd samba_opt/rabbitMqToKafka
+   
+   mv nohup.out nohup.out_YYYYMMDD
+
+9) start samba_opt_process on 24
+ 
+ cd  /home/ansible/samba_opt/rabbitMqToKafka
+   nohup node modules/checkProcess2.js &
+
+
+
+# Create a screen session named 'zookeeper'
+screen -S zookeeper bin/zookeeper-server-start.sh config/zookeeper.properties
+
+# Detach zookeeper session by pressing ctrl + a + d
+ctrl + a + d
+
+# Create a screen session named broker
+screen -S broker bin/kafka-server-start.sh config/server.properties
+
+# Detach broker session by pressing ctrl + a + d
+ctrl + a + d
+
+screen -ls
+
+
+verification
+/home/ansible/samba_opt/rabbitMqToKafka/check_share
+
+

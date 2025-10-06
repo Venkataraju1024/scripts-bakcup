@@ -1,0 +1,782 @@
+Test Market
+https://phabricator.acceletrade.com/w/infrastructure/testing/nse_uat_environment/
+
+
+ASP Deploy Builds
+
+Path:
+
+./deploy_jenkins_build.sh sagung.pai v4.3.8 20200407_teamasp_cm 192.168.101.236
+
+
+./deploy_jenkins_build.sh  sagung.pai v4.3.8 20200408_teamasp_fno2_fno3 192.168.101.236 192.168.101.168
+
+Feed:
+
+https://phabricator.acceletrade.com/w/it_operations/live_environment/deployment_steps/exa_feed_configuration/
+
+
+Rizwan Logs Analysis S3 Copy (Upload Log File to S3)
+
+
+For Rizwan Analysis Log files should be copied to this S3 bucket from Local Server 16.199
+- Use this on 16.199
+
+aws s3 --profile altaws cp ENGINE.302.transactions_20200408.log s3://sqtplrizwan.hudda/logs/debug_logs/ 
+
+
+Rizwan Scripts Phabricator Link
+
+https://phabricator.acceletrade.com/w/it_operations/live_environment/deployment_steps/rizwan/
+
+
+Rizwan Opt
+
+https://phabricator.acceletrade.com/w/it_operations/live_environment/deployment_steps/rizwan/rizwan_opt/
+
+Rizwan CM FUT
+
+https://phabricator.acceletrade.com/w/it_operations/live_environment/deployment_steps/rizwan/cm_fut/
+
+Phabricator alignment
+https://secure.phabricator.com/book/phabricator/article/remarkup/
+
+
+
+213 TWS LFT LINK
+http://tws-lft.acceletrade.com/static/
+
+
+ASP TWS LINK
+
+http://tws-asp.acceletrade.com/static
+
+ASP LINKS
+
+https://phabricator.acceletrade.com/w/it_operations/live_environment/deployment_steps/asp/#general-note-about-qr-co
+
+https://phabricator.acceletrade.com/w/it_operations/live_environment/deployment_steps/asp/
+
+https://phabricator.acceletrade.com/w/it_operations/live_environment/deployment_steps/asp/asp_apps_list/
+
+
+Handling Limits for New Deploments
+
+https://phabricator.acceletrade.com/w/it_operations/live_environment/deployment_steps/handling_limits_for_new_deployments/
+
+
+Asp config file
+
+/home/prod/var/sqtpl/qr/config_data/strategy/teamasp/strategy.fno3.1.univ.xml
+
+/home/prod/var/sqtpl/qr/config_data/strategy/teamasp/teamasp.fno3.strategy.1.univ.xml
+
+Asp aws
+--profile altaws2
+
+
+
+
+STS
+
+https://phabricator.acceletrade.com/w/infrastructure/platform/performance/sts_setup/
+
+
+S3
+https://phabricator.acceletrade.com/w/it_operations/aws/s3/
+
+S3 nse UPLOADS
+https://phabricator.acceletrade.com/w/infrastructure/data/nse_uploads/
+
+
+
+
+grep -nr ALKYL ../cfg
+
+Removing ASM Contracts on Rizwan Servers
+
+If checksum_zabbix monitors is not matching
+
+Run checksum_zabbix_alt script to find asm contracts.
+Then go to the relevant server and open engine.xml config file.
+
+Open /home/prod/var/sqtpl/platform/cfg/engine_xxx/engine_xxx.xml
+
+Comment the following two lines assuming that NAM-INDIA is in asm contracts.
+
+
+<!--<strategy>#/home/prod/var/sqtpl/platform/cfg/strategy_nodes/engine_alpha_mixed_strategy.nsecmstock.NAM-INDIA.xml</strategy>-->
+
+ <!--<contract>NSECM_NAM-INDIA</contract>-->
+
+cd ~/var/sqtpl/logs/strategy_engines/
+grep -nr NAM_INDIA engine_xx*
+
+Remove from strategy_contract_list log file also
+
+Login to 192.168.101.232 as prod user 
+
+cd /home/prod/work/crons 
+
+Remove NAM-INDIA entry from Short_Term_ASM.csv file.
+
+
+Now do 
+./stop-all.sh 
+./start-all.sh 
+
+Now check for checksum_zabbix
+
+
+
+Phabrictor edit
+**Removing ASM Contracts
+**
+If checksum_zabbix monitors is not matching
+
+Run checksum_zabbix_alt script to find asm contracts list.
+Then go to the relevant server and open engine.xml config file.
+
+Open /home/prod/var/sqtpl/platform/cfg/engine_xxx/engine_xxx.xml
+
+Comment the following two lines assuming that NAM-INDIA is in asm contracts.
+
+
+<!--<strategy>#/home/prod/var/sqtpl/platform/cfg/strategy_nodes/engine_alpha_mixed_strategy.nsecmstock.NAM-INDIA.xml</strategy>-->
+
+ <!--<contract>NSECM_NAM-INDIA</contract>-->
+
+Remove from strategy_contract_list log file also
+
+cd ~/var/sqtpl/logs/strategy_engines/
+grep -nr NAM_INDIA engine_xx*
+
+
+
+Login to 192.168.101.232 as prod user 
+
+cd /home/prod/work/crons 
+
+Remove NAM-INDIA entry from Short_Term_ASM.csv file.
+
+
+Now do 
+./stop-all.sh 
+./start-all.sh 
+
+Now check for checksum_zabbix
+
+
+
+
+
+
+
+
+
+
+[[[[[[[[[[[
+
+cat /home/prod/var/sqtpl/platform/cfg/contracts/cm.xml /home/prod/var/sqtpl/platform/cfg/contracts/fo.xml  | grep -oE "NSECM[^<]*|NSEFNO[^<]*" | sed 's:{E0}:K20:' | sed 's:{E1}:M20:' | sed 's:\&amp\;:\&:' | sort -u > f1
+ 3638  May 08 Fri 08:41:26 cat /home/prod/var/sqtpl/logs/strategy_engines/engine_*/strategy_contract_list*$(date +"%Y%m%d")* | grep -v contract_id | sed 's:[0-9]*,::' | sort -u > f2
+
+]]]]]]]]]]
+
+kuncham@AOL0080:~$ nslookup tws-asp.acceletrade.com
+Server:		127.0.0.53
+Address:	127.0.0.53#53
+Non-authoritative answer:
+Name:	tws-asp.acceletrade.com
+Address: 192.168.101.221
+;; connection timed out; no servers could be reached
+kuncham@AOL0080:~$ nslookup rhtws.acceletrade.com
+Server:		127.0.0.53
+Address:	127.0.0.53#53
+Non-authoritative answer:
+Name:	rhtws.acceletrade.com
+Address: 192.168.101.232
+;; connection timed out; no servers could be reached
+kuncham@AOL0080:~$ nslookup tws-lft.acceletrade.com
+Server:		127.0.0.53
+Address:	127.0.0.53#53
+Non-authoritative answer:
+Name:	tws-lft.acceletrade.com
+Address: 192.168.101.211
+
+
+
+
+
+
+[11:08, 14/5/2020] Rizwan/ATPL: I would suggest following:
+1) platform level significant  changes are tested in a test exec in live
+2) strategy level significant changes (new strategy, asset class, new feature etc) are tested with 0 limits or low limits
+3) regular /small changes to config and exec are pushed with no change to limits
+[11:08, 14/5/2020] Rizwan/ATPL: Our changes are 90% in 3rd category.
+
+
+
+########################
+
+you have to update engine ip in engines  table. Doing it now.
+8:36
+update engines set engine_ip = '192.168.1you have to update engine ip in engines  table. Doing it now.
+8:36
+update engines set engine_ip = '192.168.101.170' where engine_id = 6000;
+8:36
+Also you need to restart TWS after any changes.01.170' where engine_id = 6000;
+8:36
+Also you need to restart TWS after any changes.
+
+
+
+| Strategy Name  | TWS Name  | ENGINE ID   | ENGINE IP|
+| -----  | -----  | -----   | -----
+| CM  | teamasp.nse.live.1 | 4000 | 170
+| CM1 | teamasp.nsecm.1.live.1 | 8000 | 168
+| FNO1 | teamasp.nsefno.live.1 | 6000 | 170
+| FNO2 | teamasp.nsefno.2.live.1 | 7000 | 168
+| FNO3 | teamasp.nsefno.3.live.1 | 3000 | 236
+| FNO4 | teamasp.nsefno.4.live.1 | 2000 | 236
+
+
+
+
+I have made these changes for 140 in engine_302.xml for platform version 4.4.4
+
+<costing_config_paths>
+<costing_config_path>/home/prod/var/sqtpl/ref_data/costs/costs.$(run_date).csv</costing_config_path>
+</costing_config_paths>
+
+<type>RoundRobinRoutingAdapter</type>
+<name>RoundRobinRoutingAdapter</name>
+
+
+<book_updaters>
+<book_updater data_source="NSECM_DATA">NSEBookUpdaterUsingTrade</book_updater>
+<book_updater data_source="NSEFNO_DATA">NSEBookUpdaterUsingTrade</book_updater>
+</book_updaters>
+
+ 
+
+
+
+
+
+
+140 4.4.1 build supports two routing
+
+RoundRobinRoutingAdapter
+MaxUtilizationRoutingAdapter
+
+
+
+
+
+Core Dump of New Platform Build
+
+
+gdb --args ./engine_xx/acc* ....
+catch throw
+r
+bt
+
+Rsync
+
+rsync --append --append-verify --partial -avz --progress ansible@192.168.101.189:some_path/ ./
+
+
+
+Rizwan Perf Check
+
+find ~/var/sqtpl/logs/strategy_engines/ | grep perf.*bin
+
+Copy perf script to all
+
+
+
+To start perf capture
+
+#cd /home/prod/var/sqtpl/platform/bin
+
+
+#bash start-perf-capture.sh 302 false start
+
+After starting perf capture , please verify perf*.bin file should increase in the following location.
+To start perf capture 
+213 server
+bash start-perf_capture.sh true 905 false                      ----->correct	
+bash start-perf_capture.sh false 905 false              ----> To stop capture 
+Example:
+~/var/sqtpl/logs/strategy_engines/engine_302/perf_20200527_122713.bin
+
+wait for 5 to 10min, then stop perf capture
+
+
+#bash start-perf-capture.sh 302 false stop
+
+#cd /home/prod/perf_scripts 
+
+#bash -x ./generate_perf.sh ~/var/sqtpl/logs/strategy_engines/engine_302/perf_20200526_122952.bin inprocess rh_302
+
+#cat rh_302_20200527.log.inprocess.times.percentile | column -s',' -t
+bash -x ./generate_perf.sh ~/var/sqtpl/logs/strategy_engines/engine_302/perf_20200526_122952.bin inprocess rh_302
+
+cat rh_302_20200526.log.inprocess.times.percentile | column -t -s
+
+| column -s',' -t
+
+
+Open orders
+
+tail -q -n 1  *pnl_20200526* | awk -F, '{print $12}' | uniq 
+
+
+
+
+tail -q -n 1  *pnl_20200526* | awk -F, '{print $10","$11","$12}' | gre│·····································
+p -v ,0$ | wc -l
+\
+
+granular point strategy , if they need to calc use mask 15
+bash start-perf_capture.sh true 905 false 15
+
+/etc/security/limits.conf
+
+
+Rsync via ssh
+rsync --append --append-verify --partial -avz --progress -e "ssh -p 922" prod@115.248.8.145:/home/prod/colo_logs/archive/*.gz .
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+Removed Line of checksum doc
+
+Login to 192.168.101.232 as prod user 
+
+//cd /home/prod/work/crons //
+
+Remove NAM-INDIA entry from Short_Term_ASM.csv file.
+
+
+Login to 192.168.101.232 as prod user 
+
+//cd /home/prod/work/crons// 
+
+Check for NAM-INDIA entry from Short_Term_ASM.csv file.
+
+//grep NAM-INDIA Short_Term_ASM.csv
+//
+
+
+
+Validate xml files
+
+xmlstarlet val -e
+If command not found
+sudo apt-get install xmlstarlet
+
+NEW PLATFORM TWS ENTRIES
+
+psql -U pnlserver -p 5432 -d prod_pnlserver
+
+
+update strategy_config set is_active = FALSE where engine_id = 303;
+update strategy_config set is_active = TRUE where engine_id = 6000;
+ TWS restart is NOT needed when setting is_active = FALSE
+
+In case of engine_6000:
+Remember to revert set is_active = TRUE when the engine starts running again.
+When you set is_active = TRUE - TWS restart is needed.
+
+
+
+TLP
+You can restart tlps on 221/211/232 anytime - they are not critical for trading.	
+
+
+NEW PLATFORM TWS ENTRIES
+
+update strategy_config set is_active = FALSE where engine_id = 303;
+
+TWS restart is NOT needed when setting is_active = FALSE
+
+In case of engine_6000:
+Remember to revert set is_active = TRUE when the engine starts running again.
+When you set is_active = TRUE - TWS restart is needed.
+select * from strategy_config where engine_id = 6000;
+update strategy_config set is_active = FALSE where engine_id = 6000;
+update strategy_config set is_active = TRUE where engine_id = 6000;
+aws s3 --profile altaws2 cp s3://atplasp/prodfiles/20200616/strategy_params.teamasp.nse.20200616.xml.enc .
+
+update strategy_config set is_active = TRUE where internal_strategy_id = 934;
+
+In case of jenkins build failures:
+Goto https://jenkins.acceletrade.com/computer/jenkins_office/ and mark node as offline.
+Go the build page and try rebuild option.
+
+
+
+Other links
+https://phabricator.acceletrade.com/w/it_operations/phabricator/
+IT AND OPS
+https://phabricator.acceletrade.com/w/it_operations/
+
+FNO1
+note: currently that ctcl in rms mapped to auto cr i will update when they start that time.
+
+
+
+
+100 VNC rizwan vnc restart
+vncserver -kill :1 && vncserver -geometry 1920x1080 :1
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+ASP PAPER Apps config
+
+Please create paper configs for all ASP engines on 176. Steps:
+Copy qr and engine xmls for 168/170/236
+Rename engine (add 100) ->eg: 4000 -> 4100 is already present
+Rename strategy id in engine.xml ->eg: 4000 -> 4100 is already present
+Rename strategy name (add .paper ) - check how it is done for 4000
+You will also need to rename qr config files - try to start apps, platform log will tell you what is missing. Same rules as in https://phabricator.acceletrade.com/w/it_operations/live_environment/deployment_steps/asp/
+Update core_id in all engine.xml so that they don't overlap
+Update cron on 232 to run even on paper box.
+
+
+ADDING TWS
+
+To update TWS - I ran these:
+psql -U pnlserver -p 5432 -d prod_pnlserver
+
+
+insert into strategy_config VALUES (2100, 'teamasp.nsefno.4.paper.1', 3, 8 ,10, 3000, 6000, 'MUMBAI_EXCPLAZA', 1, 2100, 2100, TRUE, 'TEST');
+
+insert into strategy_config VALUES (3100, 'teamasp.nsefno.3.paper.1', 3, 8 ,10, 3000, 6000, 'MUMBAI_EXCPLAZA', 1, 3100, 3100, TRUE, 'TEST');
+
+insert into strategy_config VALUES (7100, 'teamasp.nsefno.2.paper.1', 3, 8 ,10, 3000, 6000, 'MUMBAI_EXCPLAZA', 1, 7100, 7100, TRUE, 'TEST');
+
+insert into engines VALUES (2100, '192.168.101.176', 12100);
+
+insert into engines VALUES (7100, '192.168.101.176', 17100);
+
+insert into engines VALUES (3100, '192.168.101.176', 13100);
+
+
+
+insert into strategy_config VALUES (102, 'teamasp.b3.paper2', 3, 8 ,10, 3000, 6000, 'SAOPAULO_B3', 1, 102, 102, TRUE, 'TEST');
+
+insert into engines VALUES (102, '10.230.73.2', 10102);
++++
+insert into strategy_config VALUES (103, 'zepto.b3.103', 3, 8 ,10, 103, 103, 'SAOPAULO_B3', 1, 103, 103, TRUE, 'TEST');
+insert into engines VALUES (103, '10.230.73.6', 10103);
++++
+---
+insert into strategy_config VALUES (9005, 'option_quoter_strategy_aggr.nse.BANKNIFTY.0.paper', 3, 8 ,10, 3000, 6000, 'MUMBAI_EXCPLAZA', 1, 9005, 9005, TRUE, 'TEST');
+
+insert into engines VALUES (9005, '192.168.101.23', 19005);
+
+insert into strategy_config VALUES (9005, 'option_quoter_strategy_aggr.nse.BANKNIFTY.0.paper', 3, 8 ,10, 3000, 6000, 'MUMBAI_EXCPLAZA', 1, 9005, 9005, TRUE, 'TEST');
+
+insert into engines VALUES (9005, '192.168.101.23', 19005);
+---
+
+232 tws query
+```
+insert into strategy_config VALUES (9005, 'option_quoter_strategy_aggr.nse.BANKNIFTY.0.paper', 3, 8 ,10, 3000, 6000, 'MUMBAI_EXCPLAZA', 1, 9005, TRUE, 'TEST');
+
+```
+(3, 8, 10) indicate paper.
+
+(3000, 6000) are don't care.
+'TEST' and 'MUMBAI_EXCPLAZA' are common for all.
+Added TWS entry for short gamma strategy
+insert into strategy_config VALUES (702, 'short_gamma_strategy_short_gamma.nse.BANKNIFTY.0', 3, 4 ,17, 2, 5, 'MUMBAI_EXCPLAZA', 1, 704, 't', 'TEST', 'f');
+
+Remaining ones are obvious by the column names;
+
+1
+TO update IP in TWS
+update engines SET engine_ip = '10.230.73.6' WHERE engine_id = 101;
+update strategy_config SET strategy_instance=’zepto.b3.101’ WHERE engine_id = 101;
+
+To disable strategy in tws
+update strategy_config set is_active = FALSE where internal_strategy_id = 914;
+
+vncserver -kill :4 && vncserver -geometry 1920x1080 :4
+
+Mode Change
+bash -x /home/prod/var/sqtpl/platform/bin/change_engine_mode.sh STOP_TRADING
+bash -x /home/prod/var/sqtpl/platform/bin/change_engine_mode.sh NORMAL
+bash -x /home/prod/var/sqtpl/platform/bin/change_engine_mode.sh RISK_REDUCTION
+
+
+
+PERF HELP
+telnet 192.168.101.213 10905 help -c perf_module
+telnet: invalid option -- 'c'
+Usage: telnet [-4] [-6] [-8] [-E] [-L] [-a] [-d] [-e char] [-l user]
+	[-n tracefile] [ -b addr ] [-r] [host-name [port]]
+[  1]prod@acceletrade213:~/var/sqtpl/platform/bin$ telnet 192.168.101.213 10905
+Trying 192.168.101.213...
+Connected to 192.168.101.213.
+Escape character is '^]'.
+help -c perf_module
+Enable/Disable perf capture
+Usage:
+perf_module:
+  -s [ --start ] arg (=0)              Enable : true/false
+  -m [ --mask ] arg (=3)               Mask
+  -f [ --all_frames ] arg (=0)         Capture all : true/false
+  -o [ --output_file ] arg (=perf.bin) Name of the output file
+
+
+Invalid command : 
+^]
+telnet> Connection closed.
+
+
+
+
+Rizwan logs uploads bucket
+aws s3 ls --profile ops_cauvery s3://sq-rz-ext-deployments/daily_logs/rizwan.hudda/2
+
+
+
+PostgreSQL 
+sudo su - postgres
+createuser pnlserver
+createdb -O pnlserver prod_pnlserver
+psql -c "ALTER USER pnlserver WITH PASSWORD 'DEMO'"
+psql prod_pnlserver < /home/pnlserver/prod_pnlserver.sql
+Exit
+
+
+
+
+
+Checking Positions
+
+SELECT
+	SUM(
+		CASE
+			WHEN buy_sell = 'SELL' THEN (trade_qty * -1.0)
+			WHEN buy_sell = 'BUY' THEN trade_qty * 1
+		ELSE 0
+		END
+	)
+FROM dropcopy_branch.trades
+WHERE trader_id IN (26856);
+
+
+
+SELECT * FROM
+(
+SELECT
+token, market_type, symbol, 
+    SUM(
+CASE
+        WHEN buy_sell = 'SELL' THEN (trade_qty * -1.0)
+        WHEN buy_sell = 'BUY' THEN trade_qty * 1
+        ELSE 0
+END
+) as position
+FROM
+dropcopy_branch.trades
+WHERE
+trader_id in (33010)
+GROUP BY
+market_type, symbol
+) as A
+WHERE A.position !=  0 ORDER BY  position;
+
+
+
+
+
+
+
+
+
+SELECT * FROM
+(
+SELECT
+token, market_type, symbol, 
+    SUM(
+CASE
+        WHEN buy_sell = 'SELL' THEN (trade_qty * -1.0)
+        WHEN buy_sell = 'BUY' THEN trade_qty * 1
+        ELSE 0
+END
+) as position
+FROM
+dropcopy_branch.trades
+WHERE
+trader_id in (38100, 38101, 35393)
+-- trader_id in (38100,38101,6273,35393, 35412, 26911,5297,15603, 30077,38099,38102,40098, 40151, 40156, 40200)
+-- trader_id in (38100,38101,6273,35393)
+-- trader_id in (16193, 4596, 33010, 12286)
+-- trader_id in (33093, 5104, 30077)
+GROUP BY
+market_type, token
+) as A
+WHERE A.position !=  0 ORDER BY  position;
+
+
+
+
+cat engine_20*/*overnight*20200917* | sort -u | grep -v cont | awk -F, '{print $NF" "$(NF-1)}' | sed 's:SELL :-:' | sed 's:BUY ::' |         gawk '{ sum += $1 }; END { print sum }' `
+
+
+
+SELECT
+	SUM(
+		CASE
+			WHEN buy_sell = 'SELL' THEN (trade_qty * -1.0)
+			WHEN buy_sell = 'BUY' THEN trade_qty * 1
+		ELSE 0
+		END
+	)
+FROM dropcopy_branch.trades
+WHERE trader_id IN (5297, 26911, 15603);
+
+
+cat file.txt | (head; tail)
+
+
+
+
+
+
+
+
+TO verify Positions
+
+find | grep -E "\.pnl_$(date +'%Y%m%d')" | xargs -IXXX sh -c "echo 'XXX' ; tail -n 1 'XXX' | awk -F, '{print \$10,\$11}'" | xargs -d'\n' -n2
+
+More filtering
+find | grep -E "\.pnl_$(date +'%Y%m%d')" | xargs -IXXX sh -c "echo 'XXX' ; tail -n 1 'XXX' | awk -F, '{print \$10,\$11}'" | xargs -d'\n' -n2 | awk '{if ($2 != $3) print $0}'
+More filtering for positions loaded or not after restart.
+
+
+find | grep -E "\.pnl_$(date +'%Y%m%d')" | xargs -IXXX sh -c "echo 'XXX' ; tail -n 3 'XXX' | awk -F, '{print \$10,\$11}'" | xargs -d'\n' -n4 | awk '{if ($2 != $3) print $0}'
+
+
+
+
+
+
+
+
+23 paper engine 9004/9024
+out folder copy to live
+
+rsync -azm /home/prod/rizwan_options_configurations/out_banknifty_9004/* /home/prod/var/sqtpl/ --stats
+
+rsync -azm /home/prod/rizwan_options_configurations/out_nifty_9024/* /home/prod/var/sqtpl/ --stats
+
+
+<contract>NSEFNO_DUMMY819500_Z17</contract>
+
+
+
+
+Run tick data copy script in aws	
+
+USE_SECONDARY=asdasdasd bash -x /home/contracts/work/copy_tick/copy_tick.sh 20200922
+
+
+
+S3 downloads
+aws --profile new_ops_ro  s3 sync s3://sq-marketdatauploads-old-ap-southeast-1/data/NSE-CM/MCT_ONLINE/  /nas_drive/primary_data/tick_data/data/NSE-CM/MCT_ONLINE --exclude '*'  --include '*2016*' --include '*2015*'
+
+
+
+
+
+#git revert <hasnumber>
+
+
+
+TWS Setup Links
+https://phabricator.acceletrade.com/w/it_operations/live_environment/tws/setup/
+
+
+
+
+140 - ENGINE - 604    - 16-12-2020
+Build Details 
+/home/prod/Releases/v4.4.7/20201125_rizwan_options_v4.4.7_latency_imp/acce-all_strategies-inprocess
+
+
+ insert^Cnto engines VALUES (704, '192.168.101.23', 10704);  
+
+
+
+Database Backup
+#!/bin/bash -x
+cd $(dirname "$0")
+mysql -uroot -pfatut77 -h192.168.101.12 -e " show databases ;" | grep -v 'mysql\|performance_schema\|temp_master\|information_schema\|Database' > ~/12_db_backup/db_list
+dbs=$(cat ~/12_db_backup/db_list)
+for x in $dbs
+do
+       echo "dumping for $x"
+        mysqldump -u root -h192.168.101.12 -pfatut77 --routines $x | gzip -9 > $x.gz
+done
+
+
+
+/home/pnlserver/TWS/PnL/tws_server/
+To use without ldap
+cp application.py_no_ldap application.py
+To use with ldap
+cp application.py.with_ldap application.py
+
+
+
+
+
+
+
+Interactive error code
+
+
+
+BETTER_ENUM(InteractiveAdapterErrorCode, uint32_t, None = 0,
+            InteractiveAdapterNotReady = 10,
+            InteractiveAdapterThrottlingError = 11, OrderTypeNotSupported = 12,
+            InteractiveAdapterMarketSegmentNotFound = 13,
+            InteractiveAdapterTraderInfoNotFound = 14,
+            InteractiveAdapterBusinessLevelReject = 15,
+            InteractiveAdapterSessionLevelReject = 16,
+            InteractiveAdapterPendingRequestConfirmation = 17,
+            DummyOrder = 18,
+            DprLimitBreach = 19)
+

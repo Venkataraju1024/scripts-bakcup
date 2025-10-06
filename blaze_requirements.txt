@@ -1,0 +1,38 @@
+Please create new 12 dbs in 72
+10 users need to map to 192.168.101.183
+Only index will run
+portno:9094,9095,9096,9097,9098,9099,9100,9101,9102,9103,9104,9105
+streamno:1,2,3,4,5,6,7,8,9,10,11,12
+IBFLY,IB143,IB341,IB132,IB231,ISCB1,ISCB2,ISPB1,ISPB2,IODR,IB253,IB352,IBXC,IBXP,IBXWC,IBXWP,IB321
+
+NIFTY
+NIFTY
+NIFTY|FINNIFTY 
+BANKIFTY|MIDCPNIFTY
+BANKIFTY|MIDCPNIFTY 
+BANKIFTY
+BANKIFTY
+BANKIFTY
+BANKIFTY
+NIFTY|FINNIFTY
+NIFTY
+NIFTY
+
+
+rabbitMqToKafka_ContractPositions/bin/config.js:  PORT: 5116,
+rabbitMqToKafka_StrategyParameter/bin/config.js:  PORT: 5117,
+rabbitMqToKafka_StrategyPositions/bin/config.js:  PORT: 5118,
+rabbitMqToKafka_StrategyRmsParams/bin/config.js:  PORT: 5122,
+rabbitMqToKafka_StrategyStaticParams/bin/config.js:  PORT: 5119,
+rabbitMqToKafka_StrategyTrades/bin/config.js:  PORT: 5120,
+rabbitMqToKafka_UIStrategyLookup/bin/config.js:  PORT: 5121,:
+
+
+rabbitMqToKafka_ContractPositions/bin/config.json:  "PORT": 5116,
+rabbitMqToKafka_StrategyParameter/bin/config.json:  "PORT": 5117,
+rabbitMqToKafka_StrategyPositions/bin/config.json:  "PORT": 5118,
+rabbitMqToKafka_StrategyRmsParams/bin/config.json:  "PORT": 5122,
+rabbitMqToKafka_StrategyStaticParams/bin/config.json:  "PORT": 5119,
+rabbitMqToKafka_StrategyTrades/bin/config.json:  "PORT": 5120,
+rabbitMqToKafka_UIStrategyLookup/bin/config.json:  "PORT": 5121,
+

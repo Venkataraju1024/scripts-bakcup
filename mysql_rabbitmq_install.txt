@@ -1,0 +1,96 @@
+wget https://dev.mysql.com/get/Downloads/MySQL-5.5/mysql-5.5.62-linux-glibc2.12-x86_64.tar.gz
+sudo apt list --installed | grep -i mysql
+sudo groupadd mysql
+sudo useradd -r -g mysql -s /bin/false mysql
+sudo cd /usr/local
+sudo tar zxvf /home/sk/mysql-5.5.62-linux-glibc2.12-x86_64.tar.gz
+sudo ln -s mysql-5.5.62-linux-glibc2.12-x86_64 mysql
+ls -lrt 
+cd /usr/local/mysql
+sudo chown -R mysql
+sudo chgrp -R mysql
+sudo ./scripts/mysql_install_db --user=mysql
+sudo apt-get install libaio1 libaio-dev
+sudo ./scripts/mysql_install_db --user=mysql
+sudo chgrp -R mysql .
+sudo chown -R mysql data
+sudo cp support-files/my-medium.cnf /etc/my.cnf
+sudo bin/mysql_safe --user=mysql &
+sudo cp support-files/mysql.server /etc/init.d/mysql.server 
+sudo vim /etc/my.cnf
+bind-address = 0.0.0.0
+skip-host-cache
+skip-name-resolve
+secure-file-priv = ""
+local-infile=1
+
+sudo /etc/init.d/mysql.server restart
+sudo cpan install DBI
+sudo cpan install DBI::mysql
+sudo cpan install DateTime
+vim /etc/ bash.bashrc
+export PATH=$PATH:/usr/local/mysql/bin
+d
+apt install mysql-client-core-5.7
+apt install mariadb-client-core-10.1
+mysql
+sudo  mysql
+GRANT ALL PRIVILEGES ON . TO 'root'@'localhost' IDENTIFIED BY 'fatut77' WITH GRANT OPTION;
+CREATE USER root@'%' IDENTIFIED BY 'fatut77'; 
+GRANT ALL PRIVILEGES ON . TO 'root'@'%' WITH GRANT OPTION;
+FLUSH PRIVILEGES;
+
+
+
+
+
+
+
+INSTALLING RAbbitmq plugin
+
+sudo apt install librabbitmq4 pkg-config libbsd-dev libtool 
+wget https://github.com/alanxz/rabbitmq-c/archive/refs/tags/v0.9.0.tar.gz
+wget https://github.com/ssimicro/lib_mysqludf_amqp/releases/download/v2.0.0/lib_mysqludf_amqp-2.0.0.tar.gz 
+
+tar -xvaf v0.9.0.tar.gz lib_mysqludf_amqp-2.0.0.tar.gz 
+cd rabbitmq-c-0.9.0/
+mkdir build 
+cd build
+    	cmake ..
+    	cmake --build . --config Release
+	cmake -DCMAKE_INSTALL_PREFIX=/usr/local ..
+ 	cmake .. -DENABLE_SSL_SUPPORT=False
+cmake .. -DENABLE_SSL_SUPPORT=False
+sudo cmake --build . --target install
+
+Output would be like this :-
+Install the project...
+-- Install configuration: "Release"
+-- Installing: /usr/local/lib/x86_64-linux-gnu/pkgconfig/librabbitmq.pc
+-- Installing: /usr/local/lib/x86_64-linux-gnu/librabbitmq.so.4.3.0
+-- Installing: /usr/local/lib/x86_64-linux-gnu/librabbitmq.so.4
+-- Installing: /usr/local/lib/x86_64-linux-gnu/librabbitmq.so
+-- Installing: /usr/local/lib/x86_64-linux-gnu/librabbitmq.a
+-- Installing: /usr/local/include/amqp.h
+-- Installing: /usr/local/include/amqp_framing.h
+-- Installing: /usr/local/include/amqp_tcp_socket.h
+
+
+sudo ldconfig
+
+cd ../lib_mysqludf_amqp-2.0.0
+export PATH=$PATH:/usr/local/mysql/bin
+	./configure
+	make
+	sudo make install
+	sudo systemctl restart mysql.server.service
+ 	make installdb
+
+
+
+INSTALL DBD MYSQL MODULE 
+sudo apt install libdbd-mysql-perl
+GRANT ALL PRIVILEGES ON . TO 'root'@'localhost' IDENTIFIED BY 'fatut77' WITH GRANT OPTION;
+CREATE USER root@'%' IDENTIFIED BY 'fatut77'; 
+GRANT ALL PRIVILEGES ON . TO 'root'@'%' WITH GRANT OPTION;
+FLUSH PRIVILEGES;

@@ -1,0 +1,70 @@
+- configure for other exchanges
+ - logrotate for app logs - max 7 days logs 
+ - move central backup creation from ansible to other user   -- done 
+ - install ftp service and provide access to users - only download permission --done 
+ - contract master and raw files  backup 82 and 89(local ) after contarct master generation post-gress sql backup and push to central systems 
+ - daily incremental backup to NAS - 192.168.4.12 ( user -ansible password - ? path - yet to decide)
+install ftp service and provide access to users - only download permission
+1. Install vsftpd (Very Secure FTP Daemon)
+sudo apt update
+sudo apt install vsftpd -y
+2. Edit vsftpd Configuration
+sudo vim /etc/vsftpd.conf
+	anonymous_enable=NO
+	local_enable=YES
+	write_enable=NO
+	allow_writeable_chroot=NO
+        chroot_local_user=YES
+	allow_writeable_chroot=NO
+	local_root=/mnt/apps_ui_logs_backup
+
+3. Restart the FTP Service
+sudo systemctl restart vsftpd
+sudo systemctl enable vsftpd
+
+4. Create FTP Users
+Create a user group for FTP access:
+sudo groupadd ftpusers
+sudo useradd -m -s /usr/sbin/nologin -g ftpusers ftpuser1
+sudo passwd ftpuser1
+sudo chmod 555 /home/ftpuser1
+ftpmaster
+Master@123
+
+ftp://ftpmaster:Master@123@192.168.101.133
+
+132.1.16.189
+
+readlink -f /opt/contracts/platform_csv/*/old_platform/2024_11_25*
+
+/opt/contracts/platform_csv/bsecm/old_platform/2024_11_25_BSE_CM_CONTRACT_MASTER.csv
+/opt/contracts/platform_csv/bsecm/old_platform/2024_11_25_BSE_CM_CONTRACT_MASTER.csv.org.csv
+/opt/contracts/platform_csv/bsefno/old_platform/2024_11_25_BSE_FNO_CONTRACT_MASTER.csv
+/opt/contracts/platform_csv/bsefno/old_platform/2024_11_25_BSE_FNO_CONTRACT_MASTER.csv.org.csv
+/opt/contracts/platform_csv/mcxfno/old_platform/2024_11_25_MCX_FNO_CONTRACT_MASTER.csv
+/opt/contracts/platform_csv/mcxfno/old_platform/2024_11_25_MCX_FNO_CONTRACT_MASTER.csv.org.csv
+/opt/contracts/platform_csv/nsecds/old_platform/2024_11_25_NSE_CDS_CONTRACT_MASTER.csv
+/opt/contracts/platform_csv/nsecds/old_platform/2024_11_25_NSE_CDS_CONTRACT_MASTER.csv.org.csv
+/opt/contracts/platform_csv/nsecm/old_platform/2024_11_25_NSE_CM_CONTRACT_MASTER.csv
+/opt/contracts/platform_csv/nsecm/old_platform/2024_11_25_NSE_CM_CONTRACT_MASTER.csv.org.csv
+/opt/contracts/platform_csv/nsefno/old_platform/2024_11_25_NSE_FNO_CONTRACT_MASTER.csv
+/opt/contracts/platform_csv/nsefno/old_platform/2024_11_25_NSE_FNO_CONTRACT_MASTER.csv.org.csv
+
+/opt/contracts/platform_csv/bsecm/20241126-BSECM-CONTRACTMASTER.csv
+/opt/contracts/platform_csv/bsefno/20241126-BSEFNO-CONTRACTMASTER.csv
+/opt/contracts/platform_csv/bsefno/20241126-BSEFNONEW-CONTRACTMASTER.csv
+/opt/contracts/platform_csv/mcxfno/20241126-MCXFNO-CONTRACTMASTER.csv
+/opt/contracts/platform_csv/mcxfno/20241126-MCXFNONEW-CONTRACTMASTER.csv
+/opt/contracts/platform_csv/nsecds/20241126-NSECDS-CONTRACTMASTER.csv
+/opt/contracts/platform_csv/nsecm/20241126-NSECM-CONTRACTMASTER.csv
+/opt/contracts/platform_csv/nsefno/20241126-NSEFNO-CONTRACTMASTER.csv
+
+
+
+	/20241126
+/opt/contracts/downloaded_data/bsefno/20241126
+/opt/contracts/downloaded_data/mcxfno/20241126
+/opt/contracts/downloaded_data/nsecds/20241126
+/opt/contracts/downloaded_data/nsecm/20241126
+/opt/contracts/downloaded_data/nsefno/20241126
+

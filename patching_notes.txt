@@ -1,0 +1,284 @@
+1. Installation Scenarios
+
+UEFI vs Legacy BIOS: You need to install Ubuntu on a new server with UEFI firmware. How do you ensure the system boots correctly, and what partitions do you create for /boot/efi?
+
+Offline Installation: You must install Ubuntu on a server without internet. How do you handle package dependencies and ensure LAMP stack installation works offline?
+
+Disk Issues During Installation: Installation fails because the disk has existing RAID metadata. How do you safely prepare the disks for Ubuntu?
+
+Custom Kernel Requirement: The application requires a custom kernel not available in Ubuntu repos. How do you install Ubuntu with this kernel?
+
+2. Patching & Updates Scenarios
+
+Critical Security Patch: Ubuntu releases a critical OpenSSL patch. You have 30 servers running production services. How do you deploy it quickly while minimizing downtime?
+
+Kernel Upgrade Failure: After applying a kernel upgrade, the server fails to boot. How do you recover without reinstalling Ubuntu?
+
+Unattended Upgrades Conflicts: Automatic security updates break a service. How do you identify the problematic package and prevent future conflicts?
+
+Partial Upgrade Issues: Running apt upgrade fails due to held or broken packages. How do you fix this safely?
+
+3. Troubleshooting Scenarios
+
+Service Fails After Update: After updating packages, Nginx fails to start. How do you identify the root cause and restore service?
+
+Disk Full During Upgrade: An upgrade fails due to insufficient disk space on /var. How do you resolve it and safely resume the upgrade?
+
+Library Dependency Issues: A new application requires libssl1.1, but your Ubuntu version has libssl3. How do you install the application without breaking the system?
+
+Networking Breakage After Patch: A patch updates netplan configuration, and the server loses network connectivity. How do you restore it?
+
+4. Networking & Connectivity Scenarios
+
+Static IP Misconfiguration: After setting a static IP via netplan, the server cannot reach other network devices. How do you debug and fix it?
+
+Firewall Blocking Services: After a patch, services fail to connect externally. How do you check if ufw or iptables rules are causing the issue?
+
+DNS Resolution Issue: Ubuntu servers cannot resolve domain names after patching. How do you identify and fix the DNS problem?
+
+5. Advanced / Kernel & System Scenarios
+
+Bootloop After Kernel Update: GRUB shows multiple kernels. How do you select a working kernel and remove the faulty one permanently?
+
+Swap Misconfiguration: During installation, swap is too small. After patching, performance drops. How do you safely resize swap on a running system?
+
+Package Corruption: A package database is corrupted (dpkg errors). How do you repair dpkg and resume normal operations?
+
+Automated Deployment: You need to deploy updates to 50 servers in parallel, some with Ubuntu LTS, some with the latest release. How do you manage this efficiently?
+
+Logs Full After Patch: /var/log fills up after patching due to verbose systemd logs. How do you rotate logs and prevent this in the future?
+
+If you want, I can also write a “mini answer guide” for each scenario with step-by-step solutions and commands for Ubuntu, which will make it perfect for interview prep.
+
+Do you want me to do that next?
+
+You said:
+If you want, I can also write a “mini answer guide” for each scenario with step-by-step solutions and commands for Ubuntu, which will make it perfect for interview prep.
+
+yes
+ChatGPT said:
+
+Perfect! I’ve created a mini answer guide for each of the 20 Ubuntu scenarios. Each answer includes steps, commands, and key points to mention in an interview.
+
+1. Installation Scenarios
+
+1. UEFI vs Legacy BIOS
+
+Ensure boot mode is UEFI in BIOS.
+
+Create partitions:
+
+/boot/efi → 512MB, FAT32, EFI System Partition  
+/ → 50-100GB, ext4  
+/home → remaining space, ext4  
+swap → 2-4GB or according to RAM
+
+
+Use Ubuntu Server ISO with UEFI boot.
+
+2. Offline Installation
+
+Download Ubuntu ISO with required packages.
+
+Mount ISO as repository:
+
+sudo mount -o loop ubuntu.iso /mnt
+sudo apt-cdrom add
+sudo apt update
+sudo apt install <packages>
+
+
+3. Disk Issues During Installation
+
+Remove old RAID metadata:
+
+sudo mdadm --zero-superblock /dev/sdX
+sudo wipefs -a /dev/sdX
+
+
+Proceed with partitioning and LVM.
+
+4. Custom Kernel Requirement
+
+Download kernel .deb packages.
+
+Install manually:
+
+sudo dpkg -i linux-headers-*.deb linux-image-*.deb
+sudo update-grub
+
+2. Patching & Updates Scenarios
+
+5. Critical Security Patch
+
+Update apt:
+
+sudo apt update
+sudo apt install --only-upgrade openssl
+
+
+Test on staging before production.
+
+Automate with Ansible for multiple servers.
+
+6. Kernel Upgrade Failure
+
+Reboot → select previous kernel in GRUB.
+
+Remove faulty kernel:
+
+sudo apt remove linux-image-<faulty>
+sudo update-grub
+
+
+7. Unattended Upgrades Conflicts
+
+Check logs: /var/log/unattended-upgrades/unattended-upgrades.log
+
+Hold conflicting package:
+
+sudo apt-mark hold <package>
+
+
+8. Partial Upgrade Issues
+
+Fix broken dependencies:
+
+sudo apt --fix-broken install
+sudo dpkg --configure -a
+sudo apt update && sudo apt upgrade
+
+3. Troubleshooting Scenarios
+
+9. Service Fails After Update
+
+Check status:
+
+systemctl status nginx
+journalctl -xe
+
+
+Rollback if needed or reinstall:
+
+sudo apt reinstall nginx
+
+
+10. Disk Full During Upgrade
+
+Check disk: df -h
+
+Clean logs / cache:
+
+sudo apt clean
+sudo journalctl --vacuum-size=200M
+
+
+Resume upgrade: sudo apt upgrade
+
+11. Library Dependency Issues
+
+Check available versions: apt-cache policy libssl1.1
+
+Download .deb manually if required, install with dpkg -i.
+
+12. Networking Breakage After Patch
+
+Check netplan config: /etc/netplan/*.yaml
+
+Apply changes:
+
+sudo netplan try
+sudo netplan apply
+
+4. Networking & Connectivity Scenarios
+
+13. Static IP Misconfiguration
+
+Check YAML syntax in netplan.
+
+Apply: sudo netplan apply
+
+Test connectivity: ping <gateway>
+
+14. Firewall Blocking Services
+
+Check status:
+
+sudo ufw status
+sudo iptables -L
+
+
+Allow required ports: sudo ufw allow 80/tcp
+
+15. DNS Resolution Issue
+
+Check /etc/resolv.conf or systemd-resolved:
+
+systemd-resolve --status
+
+
+Restart networking: sudo systemctl restart systemd-resolved
+
+5. Advanced / Kernel & System Scenarios
+
+16. Bootloop After Kernel Update
+
+Boot older kernel → remove faulty one:
+
+sudo apt remove linux-image-<faulty>
+sudo update-grub
+
+
+17. Swap Misconfiguration
+
+Resize swap without reboot:
+# 1. Turn off all swap temporarily so we can modify or create a new swap
+sudo swapoff -a
+
+# 2. Create a new swap file of desired size (example: 4G)
+#    if=/dev/zero     -> fill file with zeros
+#    of=/swapfile     -> output file path
+#    bs=1M            -> block size 1 megabyte
+#    count=4096       -> number of blocks (4096 * 1M = 4G)
+sudo dd if=/dev/zero of=/swapfile bs=1M count=4096
+
+# 3. Set correct permissions so only root can read/write the swap file
+sudo chmod 600 /swapfile
+
+# 4. Format the file as swap space
+sudo mkswap /swapfile
+
+# 5. Enable the swap immediately
+sudo swapon /swapfile
+
+# 6. Verify swap is active
+swapon --show
+free -h
+
+# 7. Make the swap permanent by adding it to /etc/fstab
+#    This ensures swap is enabled automatically at boot
+echo '/swapfile none swap sw 0 0' | sudo tee -a /etc/fstab
+
+
+18. Package Corruption
+
+Repair dpkg:
+
+sudo dpkg --configure -a
+sudo apt --fix-broken install
+
+
+19. Automated Deployment
+
+Use Ansible playbook or parallel SSH (pssh) for updates:
+
+ansible all -m apt -a "upgrade=dist update_cache=yes"
+
+
+20. Logs Full After Patch
+
+Rotate logs: sudo logrotate -f /etc/logrotate.conf
+
+Reduce journal size:
+
+sudo journalctl --vacuum-size=500M

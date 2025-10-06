@@ -1,0 +1,401 @@
+BEGIN
+	declare ratio_var VARCHAR(50);
+	declare lotsize_var VARCHAR(50);
+	declare price_var float(50);
+	declare qty_var VARCHAR(51);
+	declare net_qty_var VARCHAR(50);
+	declare net_qty_month_var VARCHAR(50);
+	declare net_qty_multiplier_var VARCHAR(50);
+	declare strategy_name_var VARCHAR(100);
+	declare buy_qty_var VARCHAR(50);
+   declare sell_qty_var VARCHAR(50);
+   declare avg_buy_price_var VARCHAR(50);
+   declare avg_sell_price_var VARCHAR(50);
+   declare buy_value_var VARCHAR(50);
+   declare sell_value_var VARCHAR(50);
+   declare ratio_var_leg1 VARCHAR(50);
+	declare lotsize_var_leg1 VARCHAR(50);
+	declare price_var_leg1 float(50);
+	declare qty_var_leg1 VARCHAR(51);
+	declare strike_price_leg1 VARCHAR(51);
+	declare avg_price float(50);
+	declare total_traded_qty VARCHAR(51);
+	declare price1_temp VARCHAR(50);
+	declare qty1_temp VARCHAR(50);
+	declare lock_result INT(10);
+	declare lock_name VARCHAR(100);
+	declare bidding_cycle_status_var VARCHAR(100);
+   declare ref1_var VARCHAR(50);
+   declare ref2_var VARCHAR(50);
+   declare ref3_var VARCHAR(50);
+   declare ref4_var VARCHAR(50);
+   declare order_param_var VARCHAR(50);
+   declare strategy_param_var VARCHAR(50);
+   DECLARE orb1_action1_var VARCHAR(50);
+   DECLARE orb1_action2_var VARCHAR(50);
+   DECLARE orb1_action3_var VARCHAR(50);
+   DECLARE orb1_action4_var VARCHAR(50);
+   DECLARE orb2_action1_var VARCHAR(50);
+   DECLARE orb2_action2_var VARCHAR(50);
+   DECLARE orb2_action3_var VARCHAR(50);
+   DECLARE orb2_action4_var VARCHAR(50);
+   DECLARE leg_action_var VARCHAR(50);
+   declare hash_value varchar(50);
+   DECLARE leg_reversal_loss_var FLOAT(50);
+   DECLARE engine_id_var INT(10);
+  	DECLARE CONTINUE HANDLER FOR SQLEXCEPTION 
+	  begin 
+		  select release_lock(lock_name) into lock_result;
+	  end;
+	select concat(database(),'.cycleID.',new.order_cycle_id) into lock_name;
+	if(get_lock(lock_name,5)=1) then
+		SELECT sl.orb1_action1, sl.orb1_action2, sl.orb1_action3, sl.orb1_action4, sl.orb2_action1, sl.orb2_action2, sl.orb2_action3, sl.orb2_action4, ss.engine_id INTO orb1_action1_var, orb1_action2_var, orb1_action3_var, orb1_action4_var, orb2_action1_var, orb2_action2_var, orb2_action3_var, orb2_action4_var, engine_id_var FROM strategy_lookup_params sl, strategy_static_params ss WHERE ss.strategy_id=NEW.strategy_id AND ss.strategy_name = sl.strategy_name; 
+		if(select count(*) = 0 from triggered_trades tr where tr.id = new.id ) then 
+			if( !ISNULL(new.order_cycle_id) and new.order_cycle_id != 0 and !ISNULL(new.user_id) and new.user_id != 0 and !ISNULL(new.strategy_id) and new.strategy_id != 0 and !ISNULL(new.leg) and new.leg != 0) then 
+							select 0,NEW.strategy_param into order_param_var, strategy_param_var;
+						
+						if (select count(*) > 0 from strategy_contract_positions_month where user_id=new.user_id and token=new.token) then
+						   if (new.buy_sell = 'BUY') then
+								select buy_qty, avg_buy_price, buy_value into buy_qty_var, avg_buy_price_var, buy_value_var from strategy_contract_positions_month where user_id=new.user_id and token=new.token;
+								update strategy_contract_positions_month set buy_qty=buy_qty_var+new.trade_qty, avg_buy_price=((avg_buy_price_var*buy_qty_var)+(new.trade_qty*new.trade_price))/(new.trade_qty+buy_qty_var), buy_value=buy_value_var+new.trade_qty*new.trade_price where user_id=new.user_id and token=new.token;
+						  else
+							select sell_qty, avg_sell_price, sell_value into sell_qty_var, avg_sell_price_var, sell_value_var from strategy_contract_positions_month where user_id=new.user_id and token=new.token;
+							 update strategy_contract_positions_month set sell_qty=sell_qty_var+new.trade_qty, avg_sell_price=((avg_sell_price_var*sell_qty_var)+(new.trade_qty*new.trade_price))/(new.trade_qty+sell_qty_var), sell_value=sell_value_var+(new.trade_qty*new.trade_price) where user_id=new.user_id and token=new.token;
+						  end if;
+					   else
+						if (new.buy_sell = 'BUY') then
+							insert into strategy_contract_positions_month set user_id=new.user_id, token=new.token, buy_qty=new.trade_qty, avg_buy_price=new.trade_price, buy_value=new.trade_qty*new.trade_price, engine_id=engine_id_var ;
+						  else
+							insert into strategy_contract_positions_month set user_id=new.user_id, token=new.token, sell_qty=new.trade_qty, avg_sell_price=new.trade_price, sell_value=new.trade_qty*new.trade_price, engine_id=engine_id_var;
+						  end if;
+						end if;
+
+						if (select count(*) > 0 from strategy_contract_positions where user_id=new.user_id and token=new.token) then
+						   if (new.buy_sell = 'BUY') then
+							select buy_qty, avg_buy_price, buy_value into buy_qty_var, avg_buy_price_var, buy_value_var from strategy_contract_positions where user_id=new.user_id and token=new.token;
+							 update strategy_contract_positions set buy_qty=buy_qty_var+new.trade_qty, avg_buy_price=((avg_buy_price_var*buy_qty_var)+(new.trade_qty*new.trade_price))/(new.trade_qty+buy_qty_var), buy_value=buy_value_var+new.trade_qty*new.trade_price where user_id=new.user_id and token=new.token;
+						  else
+							select sell_qty, avg_sell_price, sell_value into sell_qty_var, avg_sell_price_var, sell_value_var from strategy_contract_positions where user_id=new.user_id and token=new.token;
+							 update strategy_contract_positions set sell_qty=sell_qty_var+new.trade_qty, avg_sell_price=((avg_sell_price_var*sell_qty_var)+(new.trade_qty*new.trade_price))/(new.trade_qty+sell_qty_var), sell_value=sell_value_var+(new.trade_qty*new.trade_price) where user_id=new.user_id and token=new.token;
+						  end if;
+					   else
+						if (new.buy_sell = 'BUY') then
+							insert into strategy_contract_positions set user_id=new.user_id, token=new.token, buy_qty=new.trade_qty, avg_buy_price=new.trade_price, buy_value=new.trade_qty*new.trade_price, engine_id=engine_id_var;
+						  else
+							insert into strategy_contract_positions set user_id=new.user_id, token=new.token, sell_qty=new.trade_qty, avg_sell_price=new.trade_price, sell_value=new.trade_qty*new.trade_price, engine_id=engine_id_var;
+						  end if;
+					   end if;
+						
+						if (new.leg = 1) then
+							select l.strategy_name, l.ratio1, l.net_qty_multiplier, l.lotsize1 into strategy_name_var, ratio_var, net_qty_multiplier_var, lotsize_var from strategy_lookup_params l, strategy_static_params s where s.strategy_id=new.strategy_id and s.strategy_name=l.strategy_name;
+							
+							if (select count(*)>0 from strategy_trades where order_cycle_id=new.order_cycle_id and strategy_id = new.strategy_id) then
+								select price1,qty1 into price_var,qty_var from strategy_trades where order_cycle_id=new.order_cycle_id and strategy_id = new.strategy_id;
+								if (NEW.strategy_orb_id =1) then
+									if (NEW.buy_sell = orb1_action1_var) then
+										update strategy_trades set strike_price1=new.strike_price,qty1=(qty_var+new.trade_qty/(1*lotsize_var)),price1=(((qty_var*1*lotsize_var*price_var)+new.trade_qty*new.trade_price)/((qty_var*1*lotsize_var)+new.trade_qty)),trade_time=NOW(),order_param=order_param_var,strategy_param=strategy_param_var where order_cycle_id=new.order_cycle_id and strategy_id = new.strategy_id;
+									else
+										update strategy_trades set strike_price1=new.strike_price,qty1=(qty_var-new.trade_qty/(1*lotsize_var)),price1 = CASE WHEN (qty_var*lotsize_var)-NEW.trade_qty != 0 THEN ((price_var + (price_var - new.trade_price)*NEW.trade_qty/lotsize_var)) ELSE (price_var - new.trade_price)/ratio_var END,trade_time=NOW(),order_param=order_param_var,strategy_param=strategy_param_var where order_cycle_id=new.order_cycle_id and strategy_id = new.strategy_id;
+									END if;	
+								else
+									if (NEW.buy_sell = orb2_action1_var) then
+										update strategy_trades set strike_price1=new.strike_price,qty1=(qty_var+new.trade_qty/(1*lotsize_var)),price1=(((qty_var*1*lotsize_var*price_var)+new.trade_qty*new.trade_price)/((qty_var*1*lotsize_var)+new.trade_qty)),trade_time=NOW(),order_param=order_param_var,strategy_param=strategy_param_var where order_cycle_id=new.order_cycle_id and strategy_id = new.strategy_id;
+									else
+										update strategy_trades set strike_price1=new.strike_price,qty1=(qty_var-new.trade_qty/(1*lotsize_var)),price1 = CASE WHEN (qty_var*lotsize_var)-NEW.trade_qty != 0 THEN ((price_var + (price_var - new.trade_price)*NEW.trade_qty/lotsize_var)) ELSE (price_var - new.trade_price)/ratio_var END,trade_time=NOW(),order_param=order_param_var,strategy_param=strategy_param_var where order_cycle_id=new.order_cycle_id and strategy_id = new.strategy_id;
+									END if;	
+								END if;		
+								update strategy_trades_month set strike_price1=new.strike_price,qty1=(qty_var+new.trade_qty/(1*lotsize_var)),price1=(((qty_var*1*lotsize_var*price_var)+new.trade_qty*new.trade_price)/((qty_var*1*lotsize_var)+new.trade_qty)),trade_time=NOW(),order_param=order_param_var,strategy_param=strategy_param_var  where order_cycle_id=new.order_cycle_id and strategy_id = new.strategy_id;
+							else
+							   INSERT INTO logging_table (log_message) VALUES('INSERTED TRADE .. 1');
+								insert into strategy_trades set user_id=new.user_id, strategy_id=new.strategy_id, 
+									strategy_orb_id=new.strategy_orb_id, order_cycle_id=new.order_cycle_id, strike_price1=new.strike_price,
+									qty1=new.trade_qty/(1*lotsize_var),price1=new.trade_price,tbt_sequence_number=new.tbt_sequence_number,trade_number=new.trade_number,trade_recvd_timestamp=new.trade_recvd_timestamp,
+									trade_time=NOW(),order_param=order_param_var,strategy_param=strategy_param_var;
+								INSERT INTO logging_table (log_message) VALUES('INSERTED TRADE .. 2');	 
+								insert into strategy_trades_month set user_id=new.user_id, strategy_id=new.strategy_id, 
+									strategy_orb_id=new.strategy_orb_id, order_cycle_id=new.order_cycle_id, strike_price1=new.strike_price,
+									qty1=new.trade_qty/(1*lotsize_var),price1=new.trade_price,tbt_sequence_number=new.tbt_sequence_number,trade_number=new.trade_number,trade_recvd_timestamp=new.trade_recvd_timestamp,
+									trade_time=NOW(),order_param=order_param_var,strategy_param=strategy_param_var ;
+							end if;
+							if (new.strategy_orb_id = 1) then
+								select orb1_price1, orb1_qty1, net_qty, net_qty_month, orb1_ref_price1, orb1_ref_price2, orb1_ref_price3, orb1_ref_price4 into price_var, qty_var,net_qty_var, net_qty_month_var, ref1_var, ref2_var, ref3_var, ref4_var from strategy_positions where user_id=new.user_id and strategy_id=new.strategy_id;
+								SELECT (price_var - new.trade_price)*NEW.trade_qty INTO leg_reversal_loss_var;
+								if (NEW.buy_sell = orb1_action1_var) then
+									update strategy_positions 
+										SET 
+											orb1_price1=(((qty_var*1*lotsize_var*price_var)+new.trade_qty*new.trade_price)/((qty_var*1*lotsize_var)+new.trade_qty)),
+											orb1_qty1=(qty_var+new.trade_qty/(1*lotsize_var)),
+											orb1_strike_price1=new.strike_price,
+											net_qty=net_qty_var-(net_qty_multiplier_var)*(new.trade_qty/(1*lotsize_var)),
+											net_qty_month=net_qty_month_var-(net_qty_multiplier_var)*(new.trade_qty/(1*lotsize_var)),
+											orb1_ref_price1=((ref1_var*qty_var*lotsize_var+new.trade_qty*new.ref_price1)/((qty_var*1*lotsize_var)+new.trade_qty)),
+											orb1_ref_price2=((ref2_var*qty_var*lotsize_var+new.trade_qty*new.ref_price2)/((qty_var*1*lotsize_var)+new.trade_qty)),
+											orb1_ref_price3=((ref3_var*qty_var*lotsize_var+new.trade_qty*new.ref_price3)/((qty_var*1*lotsize_var)+new.trade_qty)),
+											orb1_ref_price4=((ref4_var*qty_var*lotsize_var+new.trade_qty*new.ref_price4)/((qty_var*1*lotsize_var)+new.trade_qty)) 
+										where user_id=new.user_id and strategy_id=new.strategy_id;
+								ELSE
+									update strategy_positions 
+										SET orb1_price1 = CASE WHEN (qty_var*lotsize_var)-NEW.trade_qty != 0 THEN price_var + leg_reversal_loss_var/((qty_var*lotsize_var)-NEW.trade_qty) ELSE 0 END,
+											 orb1_qty1=(qty_var-new.trade_qty/(1*lotsize_var)),
+											 orb1_strike_price1=new.strike_price,
+											 net_qty=net_qty_var+(net_qty_multiplier_var)*(new.trade_qty/(1*lotsize_var)),
+											 net_qty_month=net_qty_month_var+(net_qty_multiplier_var)*(new.trade_qty/(1*lotsize_var)),
+											 orb1_ref_price1=((ref1_var*qty_var*lotsize_var+new.trade_qty*new.ref_price1)/((qty_var*1*lotsize_var)+new.trade_qty)),
+											 orb1_ref_price2=((ref2_var*qty_var*lotsize_var+new.trade_qty*new.ref_price2)/((qty_var*1*lotsize_var)+new.trade_qty)),
+											 orb1_ref_price3=((ref3_var*qty_var*lotsize_var+new.trade_qty*new.ref_price3)/((qty_var*1*lotsize_var)+new.trade_qty)),
+											 orb1_ref_price4=((ref4_var*qty_var*lotsize_var+new.trade_qty*new.ref_price4)/((qty_var*1*lotsize_var)+new.trade_qty)) 
+										where user_id=new.user_id and strategy_id=new.strategy_id;
+								END if;	
+
+							else
+								select orb2_price1, orb2_qty1, net_qty, net_qty_month, orb1_ref_price1, orb1_ref_price2, orb1_ref_price3, orb1_ref_price4 into price_var, qty_var,net_qty_var, net_qty_month_var,  ref1_var, ref2_var, ref3_var, ref4_var from strategy_positions  where user_id=new.user_id and strategy_id=new.strategy_id;
+								SELECT (price_var - new.trade_price)*NEW.trade_qty INTO leg_reversal_loss_var;
+								if (NEW.buy_sell = orb2_action1_var) then
+									update strategy_positions 
+										SET orb2_price1=(((qty_var*1*lotsize_var*price_var)+new.trade_qty*new.trade_price)/((qty_var*1*lotsize_var)+new.trade_qty)),
+											 orb2_qty1=(qty_var+new.trade_qty/(1*lotsize_var)),
+											 orb2_strike_price1=new.strike_price,
+											 net_qty=net_qty_var+(net_qty_multiplier_var)*(new.trade_qty/(1*lotsize_var)),
+											 net_qty_month=net_qty_month_var+(net_qty_multiplier_var)*(new.trade_qty/(1*lotsize_var)),
+											 orb2_ref_price1=((ref1_var*qty_var*lotsize_var+new.trade_qty*new.ref_price1)/((qty_var*1*lotsize_var)+new.trade_qty)),
+											 orb2_ref_price2=((ref2_var*qty_var*lotsize_var+new.trade_qty*new.ref_price2)/((qty_var*1*lotsize_var)+new.trade_qty)),
+											 orb2_ref_price3=((ref3_var*qty_var*lotsize_var+new.trade_qty*new.ref_price3)/((qty_var*1*lotsize_var)+new.trade_qty)),
+											 orb2_ref_price4=((ref4_var*qty_var*lotsize_var+new.trade_qty*new.ref_price4)/((qty_var*1*lotsize_var)+new.trade_qty)) 
+										where user_id=new.user_id and strategy_id=new.strategy_id;
+								ELSE
+									update strategy_positions 
+										SET orb2_price1 = CASE WHEN (qty_var*lotsize_var)-NEW.trade_qty != 0 THEN price_var + leg_reversal_loss_var/((qty_var*lotsize_var)-NEW.trade_qty) ELSE 0 END,
+											 orb2_qty1=(qty_var-new.trade_qty/(1*lotsize_var)),
+											 orb2_strike_price1=new.strike_price,
+											 net_qty=net_qty_var-(net_qty_multiplier_var)*(new.trade_qty/(1*lotsize_var)),
+											 net_qty_month=net_qty_month_var-(net_qty_multiplier_var)*(new.trade_qty/(1*lotsize_var)),
+											 orb2_ref_price1=((ref1_var*qty_var*lotsize_var+new.trade_qty*new.ref_price1)/((qty_var*1*lotsize_var)+new.trade_qty)),
+											 orb2_ref_price2=((ref2_var*qty_var*lotsize_var+new.trade_qty*new.ref_price2)/((qty_var*1*lotsize_var)+new.trade_qty)),
+											 orb2_ref_price3=((ref3_var*qty_var*lotsize_var+new.trade_qty*new.ref_price3)/((qty_var*1*lotsize_var)+new.trade_qty)),
+											 orb2_ref_price4=((ref4_var*qty_var*lotsize_var+new.trade_qty*new.ref_price4)/((qty_var*1*lotsize_var)+new.trade_qty)) 
+										where user_id=new.user_id and strategy_id=new.strategy_id;
+								END if;
+							end if;
+						elseif(new.leg = 2) then
+							select l.strategy_name, l.ratio2, l.net_qty_multiplier, l.lotsize2 into strategy_name_var, ratio_var, net_qty_multiplier_var, lotsize_var from strategy_lookup_params l, strategy_static_params s where s.strategy_id=new.strategy_id and s.strategy_name=l.strategy_name;
+							if (select count(*)>0 from strategy_trades where order_cycle_id=new.order_cycle_id and strategy_id = new.strategy_id) then
+								select price2, qty2 into price_var,qty_var from strategy_trades where order_cycle_id=new.order_cycle_id and strategy_id = new.strategy_id;
+								if (NEW.strategy_orb_id =1) then
+									if (NEW.buy_sell = orb1_action2_var) then
+										update strategy_trades set strike_price2=new.strike_price,qty2=(qty_var+new.trade_qty/(1*lotsize_var)),price2=(((qty_var*1*lotsize_var*price_var)+new.trade_qty*new.trade_price)/((qty_var*1*lotsize_var)+new.trade_qty)),trade_time=NOW(),order_param=order_param_var,strategy_param=strategy_param_var where order_cycle_id=new.order_cycle_id and strategy_id = new.strategy_id;
+									else
+										update strategy_trades set strike_price2=new.strike_price,qty2=(qty_var-new.trade_qty/(1*lotsize_var)),price2 = CASE WHEN (qty_var*lotsize_var)-NEW.trade_qty != 0 THEN ((price_var + (price_var - new.trade_price)*NEW.trade_qty/lotsize_var)) ELSE (price_var - new.trade_price)/ratio_var END,trade_time=NOW(),order_param=order_param_var,strategy_param=strategy_param_var where order_cycle_id=new.order_cycle_id and strategy_id = new.strategy_id;
+									END if;	
+								else
+									if (NEW.buy_sell = orb2_action2_var) then
+										update strategy_trades set strike_price2=new.strike_price,qty2=(qty_var+new.trade_qty/(1*lotsize_var)),price2=(((qty_var*1*lotsize_var*price_var)+new.trade_qty*new.trade_price)/((qty_var*1*lotsize_var)+new.trade_qty)),trade_time=NOW(),order_param=order_param_var,strategy_param=strategy_param_var where order_cycle_id=new.order_cycle_id and strategy_id = new.strategy_id;
+									else
+										update strategy_trades set strike_price2=new.strike_price,qty2=(qty_var-new.trade_qty/(1*lotsize_var)),price2= CASE WHEN (qty_var*lotsize_var)-NEW.trade_qty != 0 THEN ((price_var + (price_var - new.trade_price)*NEW.trade_qty/lotsize_var)) ELSE (price_var - new.trade_price)/ratio_var END,trade_time=NOW(),order_param=order_param_var,strategy_param=strategy_param_var where order_cycle_id=new.order_cycle_id and strategy_id = new.strategy_id;
+									END if;	
+								END if;		
+											
+								update strategy_trades_month set strike_price2=new.strike_price,qty2=(qty_var+new.trade_qty/(1*lotsize_var)),price2=(((qty_var*1*lotsize_var*price_var)+new.trade_qty*new.trade_price)/((qty_var*1*lotsize_var)+new.trade_qty)),trade_time=NOW(),order_param=order_param_var,strategy_param=strategy_param_var where order_cycle_id=new.order_cycle_id and strategy_id = new.strategy_id;			
+							else
+								insert into strategy_trades set user_id=new.user_id, strategy_id=new.strategy_id, 
+									strategy_orb_id=new.strategy_orb_id, order_cycle_id=new.order_cycle_id, strike_price2=new.strike_price,
+									qty2=new.trade_qty/(1*lotsize_var),price2=new.trade_price,tbt_sequence_number=new.tbt_sequence_number,trade_number=new.trade_number,trade_recvd_timestamp=new.trade_recvd_timestamp,
+									trade_time=NOW(),order_param=order_param_var,strategy_param=strategy_param_var ; 
+								insert into strategy_trades_month set user_id=new.user_id, strategy_id=new.strategy_id, 
+									strategy_orb_id=new.strategy_orb_id, order_cycle_id=new.order_cycle_id, strike_price2=new.strike_price,
+									qty2=new.trade_qty/(1*lotsize_var),price2=new.trade_price,tbt_sequence_number=new.tbt_sequence_number,trade_number=new.trade_number,trade_recvd_timestamp=new.trade_recvd_timestamp,
+									trade_time=NOW(),order_param=order_param_var,strategy_param=strategy_param_var ; 
+							end if;
+							if (new.strategy_orb_id = 1) then
+								select orb1_price2,orb1_qty2 into price_var,qty_var from strategy_positions where user_id=new.user_id and strategy_id=new.strategy_id;
+								SELECT (price_var - new.trade_price)*NEW.trade_qty INTO leg_reversal_loss_var;
+								if (NEW.buy_sell = orb1_action2_var) then
+									update strategy_positions 
+										SET orb1_price2=(((qty_var*1*lotsize_var*price_var)+new.trade_qty*new.trade_price)/((qty_var*1*lotsize_var)+new.trade_qty)),
+											 orb1_qty2=(qty_var+new.trade_qty/(1*lotsize_var)),
+											 orb1_strike_price2=new.strike_price
+										where user_id=new.user_id and strategy_id=new.strategy_id;
+								ELSE
+									update strategy_positions 
+										SET orb1_price2 = CASE WHEN (qty_var*lotsize_var)-NEW.trade_qty != 0 THEN price_var + leg_reversal_loss_var/((qty_var*lotsize_var)-NEW.trade_qty) ELSE 0 END,
+											 orb1_qty2=(qty_var-new.trade_qty/(1*lotsize_var)),
+											 orb1_strike_price2=new.strike_price
+										where user_id=new.user_id and strategy_id=new.strategy_id;
+								END if;
+							else
+								select orb2_price2,orb2_qty2 into price_var,qty_var from strategy_positions  where user_id=new.user_id and strategy_id=new.strategy_id;
+								SELECT (price_var - new.trade_price)*NEW.trade_qty INTO leg_reversal_loss_var;
+								if (NEW.buy_sell = orb2_action2_var) then
+									update strategy_positions 
+										SET orb2_price2=(((qty_var*1*lotsize_var*price_var)+new.trade_qty*new.trade_price)/((qty_var*1*lotsize_var)+new.trade_qty)),
+											 orb2_qty2=(qty_var+new.trade_qty/(1*lotsize_var)),
+											 orb2_strike_price2=new.strike_price
+										where user_id=new.user_id and strategy_id=new.strategy_id;
+								ELSE
+									update strategy_positions 
+										SET orb2_price2 = CASE WHEN (qty_var*lotsize_var)-NEW.trade_qty != 0 THEN price_var + leg_reversal_loss_var/((qty_var*lotsize_var)-NEW.trade_qty) ELSE 0 END,
+											 orb2_qty2=(qty_var-new.trade_qty/(1*lotsize_var)),
+											 orb2_strike_price2=new.strike_price 
+										where user_id=new.user_id and strategy_id=new.strategy_id;
+								END if;
+							end if;	
+						elseif(new.leg = 3) then
+							select l.strategy_name, l.ratio3, l.net_qty_multiplier, l.lotsize3 into strategy_name_var, ratio_var, net_qty_multiplier_var, lotsize_var from strategy_lookup_params l, strategy_static_params s where s.strategy_id=new.strategy_id and s.strategy_name=l.strategy_name;
+							
+							if (select count(*)>0 from strategy_trades where order_cycle_id=new.order_cycle_id and strategy_id = new.strategy_id) then
+								select price3,qty3 into price_var,qty_var from strategy_trades where order_cycle_id=new.order_cycle_id and strategy_id = new.strategy_id;
+								if (NEW.strategy_orb_id =1) then
+									if (NEW.buy_sell = orb1_action3_var) then
+										update strategy_trades set strike_price3=new.strike_price,qty3=(qty_var+new.trade_qty/(1*lotsize_var)),price3=(((qty_var*1*lotsize_var*price_var)+new.trade_qty*new.trade_price)/((qty_var*1*lotsize_var)+new.trade_qty)),trade_time=NOW(),order_param=order_param_var,strategy_param=strategy_param_var where order_cycle_id=new.order_cycle_id and strategy_id = new.strategy_id;
+									else
+										update strategy_trades set strike_price3=new.strike_price,qty3=(qty_var-new.trade_qty/(1*lotsize_var)),price3 = CASE WHEN (qty_var*lotsize_var)-NEW.trade_qty != 0 THEN ((price_var + (price_var - new.trade_price)*NEW.trade_qty/lotsize_var)) ELSE (price_var - new.trade_price)/ratio_var END,trade_time=NOW(),order_param=order_param_var,strategy_param=strategy_param_var where order_cycle_id=new.order_cycle_id and strategy_id = new.strategy_id;
+									END if;	
+								else
+									if (NEW.buy_sell = orb2_action3_var) then
+										update strategy_trades set strike_price3=new.strike_price,qty3=(qty_var+new.trade_qty/(1*lotsize_var)),price3=(((qty_var*1*lotsize_var*price_var)+new.trade_qty*new.trade_price)/((qty_var*1*lotsize_var)+new.trade_qty)),trade_time=NOW(),order_param=order_param_var,strategy_param=strategy_param_var where order_cycle_id=new.order_cycle_id and strategy_id = new.strategy_id;
+									else
+										update strategy_trades set strike_price3=new.strike_price,qty3=(qty_var-new.trade_qty/(1*lotsize_var)),price3 = CASE WHEN (qty_var*lotsize_var)-NEW.trade_qty != 0 THEN ((price_var + (price_var - new.trade_price)*NEW.trade_qty/lotsize_var)) ELSE (price_var - new.trade_price)/ratio_var END,trade_time=NOW(),order_param=order_param_var,strategy_param=strategy_param_var where order_cycle_id=new.order_cycle_id and strategy_id = new.strategy_id;
+									END if;	
+								END if;
+								update strategy_trades_month set strike_price3=new.strike_price,qty3=(qty_var+new.trade_qty/(1*lotsize_var)),price3=(((qty_var*1*lotsize_var*price_var)+new.trade_qty*new.trade_price)/((qty_var*1*lotsize_var)+new.trade_qty)),trade_time=NOW(),order_param=order_param_var,strategy_param=strategy_param_var where order_cycle_id=new.order_cycle_id and strategy_id = new.strategy_id;			
+							else
+								insert into strategy_trades set user_id=new.user_id, strategy_id=new.strategy_id, strategy_orb_id=new.strategy_orb_id, 
+								order_cycle_id=new.order_cycle_id, strike_price3=new.strike_price,
+								qty3=new.trade_qty/(1*lotsize_var),price3=new.trade_price,tbt_sequence_number=new.tbt_sequence_number,trade_number=new.trade_number,trade_recvd_timestamp=new.trade_recvd_timestamp,
+									trade_time=NOW(),order_param=order_param_var,strategy_param=strategy_param_var ;
+								insert into strategy_trades_month set user_id=new.user_id, strategy_id=new.strategy_id, strategy_orb_id=new.strategy_orb_id, 
+								order_cycle_id=new.order_cycle_id, strike_price3=new.strike_price,
+								qty3=new.trade_qty/(1*lotsize_var),price3=new.trade_price,tbt_sequence_number=new.tbt_sequence_number,trade_number=new.trade_number,trade_recvd_timestamp=new.trade_recvd_timestamp,
+									trade_time=NOW(),order_param=order_param_var,strategy_param=strategy_param_var ; 				
+							end if;
+							if (new.strategy_orb_id = 1) then
+								select orb1_price3,orb1_qty3 into price_var,qty_var from strategy_positions where user_id=new.user_id and strategy_id=new.strategy_id;
+								SELECT (price_var - new.trade_price)*NEW.trade_qty INTO leg_reversal_loss_var;
+								if (NEW.buy_sell = orb1_action3_var) then
+									update strategy_positions 
+										SET orb1_price3=(((qty_var*1*lotsize_var*price_var)+new.trade_qty*new.trade_price)/((qty_var*1*lotsize_var)+new.trade_qty)),
+											 orb1_qty3=(qty_var+new.trade_qty/(1*lotsize_var)),
+											 orb1_strike_price3=new.strike_price
+										where user_id=new.user_id and strategy_id=new.strategy_id;
+								ELSE
+									update strategy_positions 
+										SET orb1_price3 = CASE WHEN (qty_var*lotsize_var)-NEW.trade_qty != 0 THEN price_var + leg_reversal_loss_var/((qty_var*lotsize_var)-NEW.trade_qty) ELSE 0 END,
+											 orb1_qty3=(qty_var-new.trade_qty/(1*lotsize_var)),
+											 orb1_strike_price3=new.strike_price
+										where user_id=new.user_id and strategy_id=new.strategy_id;
+								END if;
+							else
+								select orb2_price3,orb2_qty3 into price_var,qty_var from strategy_positions  where user_id=new.user_id and strategy_id=new.strategy_id;
+								SELECT (price_var - new.trade_price)*NEW.trade_qty INTO leg_reversal_loss_var;
+								if (NEW.buy_sell = orb2_action3_var) then
+									update strategy_positions 
+										SET orb2_price3=(((qty_var*1*lotsize_var*price_var)+new.trade_qty*new.trade_price)/((qty_var*1*lotsize_var)+new.trade_qty)),
+											 orb2_qty3=(qty_var+new.trade_qty/(1*lotsize_var)),
+											 orb2_strike_price3=new.strike_price
+										where user_id=new.user_id and strategy_id=new.strategy_id;
+								ELSE
+									update strategy_positions 
+										SET orb2_price3 = CASE WHEN (qty_var*lotsize_var)-NEW.trade_qty != 0 THEN price_var + leg_reversal_loss_var/((qty_var*lotsize_var)-NEW.trade_qty) ELSE 0 END,
+											 orb2_qty3=(qty_var-new.trade_qty/(1*lotsize_var)),
+											 orb2_strike_price3=new.strike_price
+										where user_id=new.user_id and strategy_id=new.strategy_id;
+								END if;
+							end if;
+						elseif(new.leg = 4) then
+							select l.strategy_name, l.ratio4, l.net_qty_multiplier, l.lotsize4 into strategy_name_var, ratio_var, net_qty_multiplier_var, lotsize_var from strategy_lookup_params l, strategy_static_params s where s.strategy_id=new.strategy_id and s.strategy_name=l.strategy_name;
+							
+							if (select count(*)>0 from strategy_trades where order_cycle_id=new.order_cycle_id and strategy_id = new.strategy_id) then
+								select price4,qty4 into price_var,qty_var from strategy_trades where order_cycle_id=new.order_cycle_id and strategy_id = new.strategy_id;
+								if (NEW.strategy_orb_id =1) then
+									if (NEW.buy_sell = orb1_action4_var) then
+										update strategy_trades set strike_price4=new.strike_price,qty4=(qty_var+new.trade_qty/(1*lotsize_var)),price4=(((qty_var*1*lotsize_var*price_var)+new.trade_qty*new.trade_price)/((qty_var*1*lotsize_var)+new.trade_qty)),trade_time=NOW(),order_param=order_param_var,strategy_param=strategy_param_var where order_cycle_id=new.order_cycle_id and strategy_id = new.strategy_id;
+									else
+										update strategy_trades set strike_price4=new.strike_price,qty4=(qty_var-new.trade_qty/(1*lotsize_var)),price4 = CASE WHEN (qty_var*lotsize_var)-NEW.trade_qty != 0 THEN ((price_var + (price_var - new.trade_price)*NEW.trade_qty/lotsize_var)) ELSE (price_var - new.trade_price)/ratio_var END,trade_time=NOW(),order_param=order_param_var,strategy_param=strategy_param_var where order_cycle_id=new.order_cycle_id and strategy_id = new.strategy_id;
+									END if;	
+								else
+									if (NEW.buy_sell = orb2_action4_var) then
+										update strategy_trades set strike_price4=new.strike_price,qty4=(qty_var+new.trade_qty/(1*lotsize_var)),price4=(((qty_var*1*lotsize_var*price_var)+new.trade_qty*new.trade_price)/((qty_var*1*lotsize_var)+new.trade_qty)),trade_time=NOW(),order_param=order_param_var,strategy_param=strategy_param_var where order_cycle_id=new.order_cycle_id and strategy_id = new.strategy_id;
+									else
+										update strategy_trades set strike_price4=new.strike_price,qty4=(qty_var-new.trade_qty/(1*lotsize_var)),price4 = CASE WHEN (qty_var*lotsize_var)-NEW.trade_qty != 0 THEN ((price_var + (price_var - new.trade_price)*NEW.trade_qty/lotsize_var)) ELSE (price_var - new.trade_price)/ratio_var END,trade_time=NOW(),order_param=order_param_var,strategy_param=strategy_param_var where order_cycle_id=new.order_cycle_id and strategy_id = new.strategy_id;
+									END if;	
+								END if;
+								update strategy_trades_month set strike_price4=new.strike_price,qty4=(qty_var+new.trade_qty/(1*lotsize_var)),price4=(((qty_var*1*lotsize_var*price_var)+new.trade_qty*new.trade_price)/((qty_var*1*lotsize_var)+new.trade_qty)),trade_time=NOW(),order_param=order_param_var,strategy_param=strategy_param_var  where order_cycle_id=new.order_cycle_id and strategy_id = new.strategy_id;			
+							else
+								insert into strategy_trades set user_id=new.user_id, strategy_id=new.strategy_id, 
+									strategy_orb_id=new.strategy_orb_id, order_cycle_id=new.order_cycle_id, strike_price4=new.strike_price,
+									qty4=new.trade_qty/(1*lotsize_var),price4=new.trade_price,tbt_sequence_number=new.tbt_sequence_number,trade_number=new.trade_number,trade_recvd_timestamp=new.trade_recvd_timestamp,
+									trade_time=NOW(),order_param=order_param_var,strategy_param=strategy_param_var ; 
+								insert into strategy_trades_month set user_id=new.user_id, strategy_id=new.strategy_id, 
+									strategy_orb_id=new.strategy_orb_id, order_cycle_id=new.order_cycle_id, strike_price4=new.strike_price,
+									qty4=new.trade_qty/(1*lotsize_var),price4=new.trade_price,tbt_sequence_number=new.tbt_sequence_number,trade_number=new.trade_number,trade_recvd_timestamp=new.trade_recvd_timestamp,
+									trade_time=NOW(),order_param=order_param_var,strategy_param=strategy_param_var ; 
+							end if;
+							if (new.strategy_orb_id = 1) then
+								select orb1_price4,orb1_qty4 into price_var,qty_var from strategy_positions where user_id=new.user_id and strategy_id=new.strategy_id;
+								SELECT (price_var - new.trade_price)*NEW.trade_qty INTO leg_reversal_loss_var;
+								if (NEW.buy_sell = orb1_action4_var) then
+									update strategy_positions 
+										SET orb1_price4=(((qty_var*1*lotsize_var*price_var)+new.trade_qty*new.trade_price)/((qty_var*1*lotsize_var)+new.trade_qty)),
+											 orb1_qty4=(qty_var+new.trade_qty/(1*lotsize_var)),
+											 orb1_strike_price4=new.strike_price
+										where user_id=new.user_id and strategy_id=new.strategy_id;
+								ELSE
+									update strategy_positions 
+										SET orb1_price4 = CASE WHEN (qty_var*lotsize_var)-NEW.trade_qty != 0 THEN price_var + leg_reversal_loss_var/((qty_var*lotsize_var)-NEW.trade_qty) ELSE 0 END, 
+											 orb1_qty4=(qty_var-new.trade_qty/(1*lotsize_var)),
+											 orb1_strike_price4=new.strike_price
+										where user_id=new.user_id and strategy_id=new.strategy_id;
+								END if;
+							else
+								select orb2_price4,orb2_qty4 into price_var,qty_var from strategy_positions  where user_id=new.user_id and strategy_id=new.strategy_id;
+								SELECT (price_var - new.trade_price)*NEW.trade_qty INTO leg_reversal_loss_var;
+								if (NEW.buy_sell = orb2_action4_var) then
+									update strategy_positions 
+										SET orb2_price4=(((qty_var*1*lotsize_var*price_var)+new.trade_qty*new.trade_price)/((qty_var*1*lotsize_var)+new.trade_qty)),
+											 orb2_qty4=(qty_var+new.trade_qty/(1*lotsize_var)),
+											 orb2_strike_price4=new.strike_price
+										where user_id=new.user_id and strategy_id=new.strategy_id;
+								ELSE
+									update strategy_positions 
+										SET orb2_price4 = CASE WHEN (qty_var*lotsize_var)-NEW.trade_qty != 0 THEN price_var + leg_reversal_loss_var/((qty_var*lotsize_var)-NEW.trade_qty) ELSE 0 END,
+											 orb2_qty4=(qty_var-new.trade_qty/(1*lotsize_var)),
+											 orb2_strike_price4=new.strike_price
+										where user_id=new.user_id and strategy_id=new.strategy_id;
+								END if;
+							end if;		
+
+					end if;
+					insert into triggered_trades (id, triggerer, info) values 
+						(new.id, 'insert trigger', concat('user_id = ',new.user_id, ' strategy_id = ',new.strategy_id,' leg = ', new.leg, ' orb = ', new.strategy_orb_id, ' price = ',new.trade_price, ' qty = ', new.trade_qty, ' lock_name = ', lock_name));
+					
+				end if; 
+			end if; 
+		select release_lock(lock_name) into lock_result;
+	end if; 
+	select lib_mysqludf_amqp_sendstring('amqp://test1:test1@192.168.101.192:5672', 'kafka', '',
+        CONCAT_WS(',',
+          coalesce(new.trade_number,''),
+          coalesce(new.buy_sell,''),
+          coalesce(new.symbol,''),
+          coalesce(new.inst_type,''),
+          coalesce(new.opt_type,''),
+          coalesce(new.expiry,''),
+          coalesce(new.strike_price,''),
+          coalesce(new.trade_qty,''),
+          coalesce(new.trade_price,''),
+          coalesce(new.trader_id,''),
+          coalesce(new.broker_id,''),
+          coalesce(new.strategy_id,''),
+          coalesce(strategy_name_var,''),
+          coalesce(new.user_id,''),
+          coalesce(new.token,''),
+          coalesce(SUBSTRING_INDEX(new.exchange_info, '_', 1),''),
+          coalesce(SUBSTRING_INDEX(SUBSTRING_INDEX(new.exchange_info, '_', 2),'_',-1),''),
+          coalesce(new.exchange_order_number,''),
+          coalesce(new.leg,''),
+          coalesce(new.strategy_orb_id),
+          coalesce(new.order_cycle_id),
+          coalesce(new.physical_trade_id),
+          coalesce('BLAZE_F2F')
+        )
+) into hash_value;
+END

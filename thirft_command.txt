@@ -1,0 +1,34 @@
+  789  Jan 14 Fri 14:41:21 ./shared_memory_client -n acceletrade_shm_cds acce_core.ExternalOrderSender. NEW_IOC 0 NSE_USDINR_0 S 750000000 1
+  797  Jan 14 Fri 14:42:13 ./shared_memory_client -n acceletrade_shm_cds acce_core.ExternalOrderSender. NEW_IOC 0 NSE_USDINR_6 S 750000000 1
+  798  Jan 14 Fri 14:42:21 ./shared_memory_client -n acceletrade_shm_cds acce_core.ExternalOrderSender. NEW_IOC 0 NSE_USDINR_6 S 750000000 10
+  799  Jan 14 Fri 14:42:25 ./shared_memory_client -n acceletrade_shm_cds acce_core.ExternalOrderSender. NEW_IOC 0 NSE_USDINR_6 S 750000000 10000
+  800  Jan 14 Fri 14:42:39 ./shared_memory_client -n acceletrade_shm_cds acce_core.ExternalOrderSender. NEW_IOC 0 NSE_USDINR_6 S 75000 1
+  807  Jan 14 Fri 14:43:28 ./shared_memory_client -n acceletrade_shm_cds acce_core.ExternalOrderSender. NEW_IOC 0 NSE_USDINR_6 S 78000 1
+  808  Jan 14 Fri 14:43:31 ./shared_memory_client -n acceletrade_shm_cds acce_core.ExternalOrderSender. NEW_IOC 0 NSE_USDINR_6 S 76000 1
+  809  Jan 14 Fri 14:43:35 ./shared_memory_client -n acceletrade_shm_cds acce_core.ExternalOrderSender. NEW_IOC 0 NSE_USDINR_6 S 71000 1
+  810  Jan 14 Fri 14:43:51 ./shared_memory_client -n acceletrade_shm_cds acce_core.ExternalOrderSender. NEW_IOC 0 NSE_USDINR_6 S 75000 1
+  811  Jan 14 Fri 14:44:01 ./shared_memory_client -n acceletrade_shm_cds acce_core.ExternalOrderSender. NEW_LIMIT 0 NSE_USDINR_6 S 75000 1
+  812  Jan 14 Fri 14:44:09 ./shared_memory_client -n acceletrade_shm_cds acce_core.ExternalOrderSender. NEW_LIMIT 0 NSE_USDINR_6 B 74000 1
+  815  Jan 14 Fri 14:44:27 ./shared_memory_client -n acceletrade_shm_cds acce_core.ExternalOrderSender. NEW_LIMIT 0 NSE_USDINR_1 B 75000 1
+  818  Jan 14 Fri 14:45:03 ./shared_memory_client -n acceletrade_shm_cds acce_core.ExternalOrderSender. NEW_LIMIT 0 NSE_USDINR_101_P_670000000 S 75000 1
+  819  Jan 14 Fri 14:45:12 ./shared_memory_client -n acceletrade_shm_cds acce_core.ExternalOrderSender. NEW_LIMIT 0 NSE_USDINR_101_P_670000000 S 74500 1
+  821  Jan 14 Fri 14:45:22 ./shared_memory_client -n acceletrade_shm_cds acce_core.ExternalOrderSender. NEW_LIMIT 0 NSE_USDINR_1 B 75000 1
+  827  Jan 14 Fri 14:46:05 ./shared_memory_client -n acceletrade_shm_cds acce_core.ExternalOrderSender. NEW_LIMIT 0 NSE_USDINR_2 B 75000 1
+  828  Jan 14 Fri 14:46:08 ./shared_memory_client -n acceletrade_shm_cds acce_core.ExternalOrderSender. NEW_LIMIT 0 NSE_USDINR_6 B 75000 1
+  829  Jan 14 Fri 14:46:12 ./shared_memory_client -n acceletrade_shm_cds acce_core.ExternalOrderSender. NEW_LIMIT 0 NSE_USDINR_3 B 75000 1
+  832  Jan 14 Fri 14:46:34 ./shared_memory_client -n acceletrade_shm_cds acce_core.ExternalOrderSender. NEW_IOC 0 NSE_USDINR_3 B 75000 1
+  833  Jan 14 Fri 14:46:39 ./shared_memory_client -n acceletrade_shm_cds acce_core.ExternalOrderSender. NEW_IOC 0 NSE_USDINR_3 B 0 1
+  840  Jan 14 Fri 14:48:12 ./shared_memory_client -n acceletrade_shm_cds acce_core.ExternalOrderSender. NEW_IOC 0 NSE_USDINR_6 B 750000 1
+  841  Jan 14 Fri 14:48:15 ./shared_memory_client -n acceletrade_shm_cds acce_core.ExternalOrderSender. NEW_IOC 0 NSE_USDINR_6 B 75000 1
+  846  Jan 14 Fri 14:48:43 ./shared_memory_client -n acceletrade_shm_cds acce_core.ExternalOrderSender. NEW_IOC 0 NSE_USDINR_1 B 75000 1
+  847  Jan 14 Fri 14:48:47 ./shared_memory_client -n acceletrade_shm_cds acce_core.ExternalOrderSender. NEW_IOC 0 NSE_USDINR_1 s 75000 1
+  848  Jan 14 Fri 14:48:52 ./shared_memory_client -n acceletrade_shm_cds acce_core.ExternalOrderSender. NEW_IOC 0 NSE_USDINR_1 S 75000 1
+  852  Jan 14 Fri 14:49:32 ./shared_memory_client -n acceletrade_shm_cds acce_core.ExternalOrderSender. NEW_IOC 0 NSE_USDINR_6 S 75000 1
+  856  Jan 14 Fri 14:49:52 ./shared_memory_client -n acceletrade_shm_cds acce_core.ExternalOrderSender. NEW_IOC 0 NSE_USDINR_6 S 750000 1
+  879  Jan 14 Fri 14:53:46 ./shared_memory_client -n acceletrade_shm_cds acce_core.OMService. START_SENDING_ORDERS
+  888  Jan 14 Fri 14:56:01 ./shared_memory_client -n acceletrade_shm_cds  acce_core.ExternalOrderSender. NEW_IOC 0 1131 NSE_CDS 0 1
+  892  Jan 14 Fri 14:56:59 ./shared_memory_client -n acceletrade_shm_cds  acce_core.ExternalOrderSender. NEW_IOC 0 1131 CDS 0 1
+  893  Jan 14 Fri 14:57:28 ./shared_memory_client -n acceletrade_shm_cds  acce_core.ExternalOrderSender. NEW_IOC 0 1131 CDS B 0 1
+  894  Jan 14 Fri 14:57:51 ./shared_memory_client -n acceletrade_shm_cds  acce_core.ExternalOrderSender. NEW_IOC 0 1131 NSE_CDS B 0 1
+  895  Jan 14 Fri 14:58:48 ./shared_memory_client -n acceletrade_shm_cds  acce_core.ExternalOrderSender. NEW_IOC 0 1131 NSE_CDS B 0 1000
+  927  Jan 14 Fri 15:07:57 ./shared_memory_client -n acceletrade_shm_cds acce_core.ExternalOrderSender. NEW_IOC 0 NSE_USDINR_1 S 75000 1

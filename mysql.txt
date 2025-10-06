@@ -1,0 +1,47 @@
+# Tested on 18.04
+
+## Download MySQL 5.5.62 
+#### https://downloads.mysql.com/archives/community/
+#### (Linux Generic & All) - x86, 64-bit version
+
+wget https://dev.mysql.com/get/Downloads/MySQL-5.5/mysql-5.5.62-linux-glibc2.12-x86_64.tar.gz 
+
+## Make sure nothing mysql related is installed via APT
+#### Following should return nothing
+sudo apt list --installed | grep -i mysql
+
+
+## Run following as root
+sudo groupadd mysql
+sudo useradd -r -g mysql -s /bin/false mysql
+sudo cd /usr/local
+sudo tar zxvf /path/to/mysql-VERSION-OS.tar.gz
+sudo ln -s full-path-to-mysql-VERSION-OS mysql
+sudo cd mysql
+sudo chown -R mysql .
+sudo chgrp -R mysql .
+sudo ./scripts/mysql_install_db --user=mysql
+sudo chgrp -R mysql .
+sudo chown -R mysql data
+sudo cp support-files/my-medium.cnf /etc/my.cnf
+sudo bin/mysqld_safe --user=mysql &
+sudo cp support-files/mysql.server /etc/init.d/mysql.server
+sudo /etc/init.d/mysql.server restart
+
+## To listen on all or specific interface edit /etc/my.cnf
+### Change 'bind-address = 0.0.0.0' under 'mysqld' section
+
+
+## Perl support for MySQL 5.5.62 (Don't use apt-get)
+sudo cpan install DBI
+sudo cpan install DBD::mysql
+sudo cpan install DateTime
+
+or
+
+## Using apt get install MySQL Perl 
+sudo apt-get install -y libdbd-mysql-perl
+
+## Login from Remote 
+GRANT ALL PRIVILEGES ON *.* TO 'root'@'%' IDENTIFIED BY 'password' WITH GRANT OPTION;
+FLUSH PRIVILEGES;

@@ -1,0 +1,16 @@
+# This file describes the network interfaces available on your system
+# For more information, see netplan(5).
+network:
+  version: 2
+  renderer: networkd
+  ethernets:
+    eno1:
+      addresses: [ 192.168.101.229/24 ]
+      gateway4: 192.168.101.1
+      nameservers:
+          addresses:
+              - "192.168.101.1"
+    enp4s0:
+      addresses: [ 10.33.39.230/30, 10.237.32.11/25 ]
+    enp4s0d1:
+      addresses: [ 10.32.39.230/30, 10.237.32.10/25 ] 

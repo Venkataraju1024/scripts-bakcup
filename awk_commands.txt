@@ -1,0 +1,47 @@
+piranha_apps=`ps -ef|grep -i "acce-hft-main-2.6.0 --config_folder=config"|grep -v grep|wc -l`; new_platform=`ps -ef|grep -i "acce_engine"|grep -v grep |wc -l`;if [ "$piranha_apps" -eq 2 ]; then echo "piranha_apps" ;elif [ "$new_platform" -gt 0 ]; then echo "New-pltform-apps" ; elif [ "$new_platform" -eq 0 ] && [ "$piranha_apps" -eq 0 ] ; then echo "non-trading-sytems";fi
+
+
+
+awk '!/<!--/ && !/-->/ && /<exa_info\>/,/<\/exa_info>/' /home/piranha/amazon/config-PM/infra.config.xml|grep -Po '(?<=<port>).*(?=</port>)'|sort -u > /home/piranha/exanic_feed_filtering_live/port_no.txt
+awk '!/<!--/ && !/-->/ && /<exa_info\>/,/<\/exa_info>/' /home/piranha/amazon/config-PM/infra.config.xml|grep -Po '(?<=<stream_id>).*(?=</stream_id>)'|sort -u > /home/piranha/exanic_feed_filtering_live/streams.txt
+
+
+therads are using for market book building 
+awk '!/<!--/ && !/-->/ && /<feed>/,/<\/feed>/ { if (match($0, /<bind_core_[0-9]+>([^<]+)<\/bind_core_[0-9]+>/, arr)) print arr[1] }' /home/piranha/amazon/config-PM/infra.config.xml|paste -sd","
+
+order thread 
+awk '!/<!--/ && !/-->/ && /<piranha_adapter>/,/<\/piranha_adapter>/ { if (match($0, /<bind_core_[0-9]+>([^<]+)<\/bind_core_[0-9]+>/, arr)) print arr[1] }' /home/piranha/amazon/config-PM/infra.config.xml|paste -sd","
+
+pm running core 
+
+awk '!/<!--/ && !/-->/ && /<common_config>/,/<\/common_config>/ { if (match($0, /<bind_core>([^<]+)<\/bind_core>/, arr)) print arr[1] }' /home/piranha/amazon/config-PM/infra.config.xml|paste -sd","
+
+pm reading feed from nic 
+
+awk '!/<!--/ && !/-->/ && /<common_config>/,/<\/common_config>/ { if (match($0, /<bind_core_feed>([^<]+)<\/bind_core_feed>/, arr)) print arr[1] }' /home/piranha/amazon/config-PM/infra.config.xml|paste -sd","
+
+UM-apps_running core 
+awk '!/<!--/ && !/-->/ && /<common_config>/,/<\/common_config>/ { if (match($0, /<bind_core>([^<]+)<\/bind_core>/, arr)) print arr[1] }' /home/piranha/UM/config-UM/infra.config.xml|paste -sd","
+
+total CPU 
+lscpu |grep "On-line CPU(s) list:"|awk -F':' '{print $2}'
+
+isolated cpu info 
+cat /etc/default/grub|grep 'isolcpus='|awk -F'=' '{print $6}'|awk '{print $1}'
+
+total threads 
+
+awk '!/<!--/ && !/-->/ && /<feed>/,/<\/feed>/ { if (match($0, /<no_of_threads>([^<]+)<\/no_of_threads>/, arr)) print arr[1] }' /home/piranha/amazon/config-PM/infra.config.xml|paste -sd","
+
+stream info 
+awk 'BEGIN{printf("[")} !/<!--/&&!/-->/&&/<exa_info>/,/<\/exa_info>/{if(match($0,/<stream_id>([^<]+)<\/stream_id>/,arr)){if(core_count>0){printf(",%s",arr[1])}else{printf("%s",arr[1])}core_count++}} END{printf("]\n")}' /home/piranha/amazon/config-PM/infra.config.xml
+
+stream_info=$(awk '!/<!--/ && !/-->/ && /<exa_info>/,/<\/exa_info>/ { if (match($0, /<stream_id>([^<]+)<\/stream_id>/, arr)) print arr[1] }' /home/piranha/amazon/config-PM/infra.config.xml | paste -sd","); if [[ "$stream_info" =~ ^(13|14|15|16|17|18)(,|$) ]]; then echo "STOCKS"; elif [[ "$stream_info" =~ ^(1|2|3|10|11|12)(,|$) ]]; then echo "NIFTY|FINNIFTY|NIFTYNXT50" ; elif [[ "$stream_info" =~ ^(4|5|6|7|8|9)(,|$) ]]; then echo "BANKNIFTY|MIDCPNIFTY" ; fi
+
+
+output=`/home/piranha/check_exanic_core.sh`;if [[ -n $output ]]; then     printf -- "%s\n" "$output"; else     printf -- "0\n"; fi
+
+cpu_range=$(lscpu | grep "On-line CPU(s) list:" | awk -F': ' '{print $2}' | sed 's/-/ /g' | xargs seq | paste -sd','); apps_core=$(awk '!/<!--/ && !/-->/ { if (match($0, /<(bind_core(_[0-9]+)?|bind_core_feed)>([^<]+)<\/(bind_core(_[0-9]+)?|bind_core_feed)>/,arr)) print arr[3] }' /home/piranha/amazon/config-PM/infra.config.xml /home/piranha/UM/config-UM/infra.config.xml | sort -n | paste -sd','); ar3=$(echo " ${apps_core}, ${cpu_range}" | tr ',' '\n' | sort -n |sed 's/^[   ]*//;s/[    ]*$//'| uniq -u | paste -sd,);echo $ar3
+
+diff cores 
+cpu_range=$(lscpu | grep "On-line CPU(s) list:" | awk -F': ' '{print $2}' | sed 's/-/ /g' | xargs seq | paste -sd','); apps_core=$(awk '!/<!--/ && !/-->/ { if (match($0, /<(bind_core(_[0-9]+)?|bind_core_feed)>([^<]+)<\/(bind_core(_[0-9]+)?|bind_core_feed)>/,arr)) print arr[3] }' /home/piranha/amazon/config-PM/infra.config.xml /home/piranha/UM/config-UM/infra.config.xml | sort -n | paste -sd',');output=`/home/piranha/check_exanic_core.sh`;if [[ -n $output ]]; then  apps_core+=echo '$output'; else apps_core+=`echo ',0'`; fi; ar3=$(echo " ${apps_core}, ${cpu_range}" | tr ',' '\n' | sort -n |sed 's/^[   ]*//;s/[    ]*$//'| uniq -u | paste -sd,);echo $ar3

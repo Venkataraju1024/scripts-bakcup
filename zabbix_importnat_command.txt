@@ -1,0 +1,1 @@
+zabbix_get -s 192.168.101.189 -k "system.run[if systemctl status redis.service | grep -q \"active (running)\"; then echo 1; else echo 0; fi]"

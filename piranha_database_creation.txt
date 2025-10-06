@@ -1,0 +1,66 @@
+DB parts for piranha apps
+
+SHOW DATABASES ; 
+create databases first ;
+CREATE DATABASE IF NOT EXISTS your_database_name;
+Master db is in 192 acceletrade_merged_master
+-->add entry in app_list 
+id is auto_increment #it should repeate 
+piranha apps will run at 8080 port 
+for cheking last id number on apps_list tables 
+	SELECT DISTINCT id FROM apps_list ORDER BY id desc LIMIT 1;
+sample query to insert to apps_list
+INSERT INTO `apps_list` (`id`, `app_ip`, `port`, `name`, `include_for_blocking_squareoff`, `status`, `show_orders`, `info`) VALUES (46, '$appliacation_IP', '8080', 'acceletrade', 'YES', 'RUNNING', 'YES', 'Piranha_apps');
+
+-->add entry in database_list 
+create db_name which is not present on database 
+	SELECT DISTINCT id FROM database_list ORDER BY id desc LIMIT 1;
+id is auto_increment #it should repeate 
+INSERT INTO `database_list` (`id`, `db_ip`, `db_port`, `db_name`, `db_username`, `db_password`, `db_alias`, `terminal_id`) VALUES (46, '192.168.101.192', '3306', '$your_database_name', 'root', 'fatut77', 'piranha_v3', '000');
+
+
+-->create the users 
+user_id is auto_increment #it should repeate
+username should uniq accross the tables 
+SELECT DISTINCT user_id FROM users ORDER BY user_id desc LIMIT 1;
+#before ensure user_id and username 
+per servers we should create 30 users in incremenatl order 
+
+sample insert query 
+
+INSERT INTO `users` (`user_id`, `login_id`, `username`, `password`, `password_changed_date`, `last_login_time`, `user_strategy_permissions`, `bidding_user`, `user_type`, `super_password`, `max_failed_attempt_count`, `current_failed_attempt_count`, `password_change_required`, `status`, `server_name`, `backup_file`, `bkp_user_strategy_permissions`, `busy`, `branch`, `broker`, `group_name`, `exchange`, `update_time_restrictions`, `client`, `master`, `mirror_user`, `hierarchy_id`, `view_state`, `max_cycles`, `risk_mode`) VALUES (31478, 'TD778', 'TD778', 'cac83c3b05882ff70e2716ae8668e5c9', '2024-10-22', '2024-10-28 08:39:21', '[CR]_[*]_[*]_[300]_[2]_[20]_[20]', 0, 'IOC_USER', '2995028b43c1f66fe7d45cd79f47dd39', 3, 0, 'NO', 'FREE', 'OPT', NULL, NULL, 0, 'ALI_p', 'Growth', NULL, 'NSE_FNO', 'NO', 'BHUMI', 'merged_master', 'NO', 3004, '({selected:null,field:"[{name:\\"activeStatus\\",width:45},{name:\\"childUserId\\",width:44},{name:\\"futLtp\\",width:null},{name:\\"orb1ImplDelta\\",width:null},{name:\\"orb2ImplDelta\\",width:null},{name:\\"strategy\\",width:199},{name:\\"Quad1orb1Param1\\",width:null},{name:\\"Quad1orb1Quantity\\",width:null},{name:\\"Quad1tradedQty1\\",width:58},{name:\\"Quad1adParam1\\",width:65},{name:\\"Quad1orb2Param1\\",width:null},{name:\\"Quad1orb2Quantity\\",width:null},{name:\\"Quad1tradedQty2\\",width:64},{name:\\"Quad1adParam2\\",width:null},{name:\\"posNetDq\\",width:60},{name:\\"posNetMq\\",width:58},{name:\\"update\\",width:null},{name:\\"orb1FailedQ\\",width:62},{name:\\"orb2FailedQ\\",width:52},{name:\\"costing\\",width:29},{name:\\"hide\\",width:21,autoFitWidth:true}]",sort:"({fieldName:null,sortDir:true})",hilite:null,group:""})', 75, 'NORMAL');
+
+-->
+map user_id db_id and app_id in userid_dbid_appid_map tables 
+
+example insert query 
+
+INSERT INTO `userid_dbid_appid_map` (`user_id`, `database_id`, `app_id`, `manual_app_id`, `ghost_mapping`) VALUES (9052, 84, 84, NULL, 'NO');
+
+for piranha db creation take any live database dump 
+and create database and load the backup dump to database ---without data 
+
+
+check all tables entry should null
+truncate table strategy_lookup_params;
+truncate table strategy_static_params;
+truncate table strategy_parameters;
+truncate table strategy_positions;
+truncate table strategy_rms_params;
+truncate table strategy_runtime_params;
+truncate table strategy_trades_month;
+truncate table strategy_trades;
+truncate table strategy_orders;
+truncate table strategy_contract_positions;
+truncate table strategy_contract_positions_month;
+truncate table orders;
+truncate table order_requests;
+truncate table trades;
+truncate table rms_strategy_runtime_params;
+truncate table bidding_cycle;
+truncate table message_notifier;
+truncate table triggered_trades;
+truncate table alert_messages;
+select (select count(*) from strategy_static_params) as strategy_count, (select count(*) from strategy_positions) as pos_cnt, 
+(select count(*) from strategy_rms_params) as rms_cnt, (select count(*) from strategy_runtime_params) as runtime_cnt, (select count(*) from orders) as order_count, 
+(select count(*) from strategy_trades) as strategy_trade_count,(select count(*) from strategy_orders) as strategy_order_count, (select count(*) from trades) as trade_count, count(*) as lookup_cnt from strategy_lookup_params;

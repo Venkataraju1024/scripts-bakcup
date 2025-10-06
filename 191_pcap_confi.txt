@@ -1,0 +1,11 @@
+current infra.....191 server 
+
+X3522p
+UP port : P2 cable B4 port 
+             : P3 cable A11
+
+Down port : P3 cable exanic up port 
+                 : P2 cable not connected 
+
+exanic up : P3 up port from X3 down port 
+exanic down : 10G cable switch port A16

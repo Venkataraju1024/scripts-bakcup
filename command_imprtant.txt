@@ -1,0 +1,51 @@
+
+
+apt command	the command it replaces	function of the command
+apt install	apt-get install	Installs a package
+apt remove	apt-get remove	Removes a package
+apt purge	apt-get purge	Removes package with configuration
+apt update	apt-get update	Refreshes repository index
+apt upgrade	apt-get upgrade	Upgrades all upgradable packages
+apt autoremove	apt-get autoremove	Removes unwanted packages
+apt full-upgrade	apt-get dist-upgrade	Upgrades packages with auto-handling of dependencies
+apt search	apt-cache search	Searches for the program
+apt show	apt-cache show	Shows package details
+apt has a few commands of its own as well.
+
+new apt command	function of the command
+apt list	Lists packages with criteria (installed, upgradable etc)
+apt edit-sources	Edits sources list
+
+
+
+
+List of storage engines
+MySQL supported storage engines:
+
+InnoDB
+MyISAM
+Memory
+CSV
+Merge
+Archive
+Federated
+Blackhole
+Example
+
+Mdm command examples
+
+
+
+
+sudo mdadm -Es >> /etc/mdadm/mdadm.conf
+Now edit lines added to /etc/mdadm/mdadm.conf in the following way. Delete everything, but the basic parts. It should look like
+
+ARRAY /dev/md5 UUID=031cea92:50a7a28c:6b077fe7:8817092a
+ARRAY /dev/md6 UUID=53454954:4044eb66:9169d1ed:40905643
+Note: you can choose X in mdX to your convenience.
+
+Find maximum temparature on core 
+printf '%d°\n' $(sensors | grep 'Core ' | awk '{ print $3 }') 2>/dev/null|sort -nu|tail -1
+
+last isolated cores 
+grep -v ^# /etc/default/grub|grep isolcpus |sed -e 's/isolcpus=/\n/g'|tail -1| cut -c3

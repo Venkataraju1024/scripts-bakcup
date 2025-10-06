@@ -1,0 +1,1 @@
+SELECT ip,platform  FROM monitoring.inventory WHERE DATE=CURDATE()+0;
